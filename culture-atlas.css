@@ -174,7 +174,8 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
  .masthead .title{flex:1 1 auto}.status{order:-0;align-self:flex-end;padding-bottom:4px;font-size:11px}.filters{flex:1 1 100%;order:3}
  .filters{gap:22px}
  .atlas-main{display:flex;flex-direction:column}
- .cartography{order:0;height:min(92vw,380px);margin:0 -8px}
+ .cartography{order:0;height:min(92vw,380px);margin:0}
+ html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;max-width:100%}
  .cartography>figcaption{left:20px;right:20px;bottom:4px;font-size:10.5px}
  .folio{order:1;overflow:visible;padding:8px 20px 28px}.folio:after{display:none}
  .folio h2{font-size:34px}

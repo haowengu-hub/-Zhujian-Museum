@@ -221,6 +221,7 @@ button:focus-visible,a:focus-visible{outline:1px solid rgba(var(--lamp),.7);outl
 .obj .sh{transition:stroke .25s,fill .25s,filter .25s,opacity .28s}
 .obj.has-photo:hover .relic-photo,.obj.has-photo:focus .relic-photo{opacity:1}
 .obj.has-photo:hover .sh,.obj.has-photo:focus .sh{opacity:0}
+@media(hover:none){.obj.cutp .relic-photo{opacity:1}.obj.cutp .sh{opacity:0}}
 @media(prefers-reduced-motion:reduce){.obj .relic-photo,.obj .sh{transition:none}}
 
 /* Borderless relief: the terrain fades into the surrounding night. */
@@ -667,8 +668,13 @@ async function ensureRelicPhoto(o,g){
   const photo=await hoverPhotos.get(o.k);
   if(!photo){hoverPhotos.delete(o.k);return}
   if(!g.isConnected)return;
-  image.setAttribute('href',photo.src);image.setAttribute('preserveAspectRatio',photo.cut?'none':'xMidYMid meet');g.classList.add('has-photo');
+  image.setAttribute('href',photo.src);image.setAttribute('preserveAspectRatio',photo.cut?'none':'xMidYMid meet');g.classList.add('has-photo');if(photo.cut)g.classList.add('cutp');
 }
+/* 手机、平板没有悬停：地层一打开，就把抠好的器物全部显示出来；电脑上仍然悬停才显示 */
+const noHover=matchMedia('(hover:none)');
+let showAllT=0;
+function showAllCuts(){if(!noHover.matches)return;$('#secin').querySelectorAll('.obj:not(.has-photo)').forEach(g=>ensureRelicPhoto(O.find(x=>x.k===g.dataset.k),g))}
+new MutationObserver(()=>{clearTimeout(showAllT);showAllT=setTimeout(showAllCuts,60)}).observe($('#secin'),{childList:true,subtree:false});
 const stip=$('#stip');
 $('#secin').addEventListener('pointerover',e=>{const g=e.target.closest('.obj');if(!g)return;const o=O.find(x=>x.k===g.dataset.k);ensureRelicPhoto(o,g);const r=g.getBoundingClientRect();stip.textContent=o.n;stip.style.left=r.left+r.width/2+'px';stip.style.top=r.top+'px';stip.classList.add('on')});
 $('#secin').addEventListener('focusin',e=>{const g=e.target.closest('.obj');if(g)ensureRelicPhoto(O.find(x=>x.k===g.dataset.k),g)});

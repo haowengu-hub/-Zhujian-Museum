@@ -562,6 +562,18 @@ dl.f dd button{text-decoration:none}dl.f dd button:hover{text-decoration:underli
 .home .stats{font-size:clamp(13px,.7vw,20px)}.home .stats b{font-size:clamp(19px,1.15vw,34px)}.doors{gap:clamp(12px,.8vw,26px)}.door .dl{left:1.3vw;bottom:1vw}}
 @media(max-width:960px){.doors{grid-column:1/-1}}
 @media(max-width:760px){.doors{gap:8px}.door{aspect-ratio:4/3}.door .dl{left:10px;right:10px;bottom:8px}.door .dl b{font-size:17px;letter-spacing:.08em}.door .dl em{font-size:11px}.dhall{grid-template-columns:1fr}.dhall .dh{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}}
+
+/* 首页标题：大字为题，签名作落款——缩小、落在底部，下钤一方小印 */
+.hid .lk{display:flex;flex-direction:column;align-items:center;gap:calc(var(--tf)*.22)}
+.hseal{display:none}
+@media(min-width:761px){
+.hid{--tf:clamp(64px,11vh,128px);align-items:flex-end;gap:clamp(18px,2.2vw,44px)}
+.home .t{font-size:var(--tf)}
+.home .sig.sv{height:calc(var(--tf)*2.35);opacity:.72;margin:0}
+.hseal{display:block;width:calc(var(--tf)*.36);height:auto;opacity:.92}
+}
+@media(min-width:1600px){.hid{--tf:clamp(96px,12.5vh,210px)}}
+@media(max-width:760px){.hid .lk{display:contents}}
 </style>
 
 <div class="app">
@@ -655,7 +667,7 @@ dl.f dd button{text-decoration:none}dl.f dd button:hover{text-decoration:underli
   </section>
   <section class="home" id="home" hidden>
     <div class="hin">
-      <div class="hid"><h1 class="t">竹间光影</h1><img class="sig sv" src="assets/sign.png" alt="竹间浑人"><img class="sig sh" src="assets/sign-h.png" alt="竹间浑人"></div>
+      <div class="hid"><h1 class="t">竹间光影</h1><span class="lk"><img class="sig sv" src="assets/sign.png" alt="竹间浑人"><img class="hseal" src="assets/seal.png" alt=""></span><img class="sig sh" src="assets/sign-h.png" alt="竹间浑人"></div>
       <div class="txt">
         <p class="lead">一个人，一台相机，<span>把走过的博物馆</span><span>拍成一座馆。</span></p><p>这里是我七年来在国内外博物馆拍下的四百多件文物：新石器时代的玉，商周的青铜，汉唐的金银与陶俑，宋元明清的瓷器、漆器与首饰，也有流散海外的中国古物。</p><p>你可以顺着颜色、文化、足迹与题材四条路进来，也可以直接走进展厅，按颜色、类别、工艺、年代或博物馆，一面墙一面墙地看。</p><p class="en">An online museum of cultural relics photographed in person by Zhujian Hunren — more than four hundred objects from over sixty museums in China and abroad.</p>
         <div class="stats" id="stats"></div>
