@@ -1446,6 +1446,7 @@ function opening(){
 opening();
 const cjObjs=()=>D.map(o=>({key:o.key,no:o.no,name:o.name,era:o.era,mus:o.mus,culture:o.culture,description:o.description,th:o.imgs[0]?thumbSrc(o,o.imgs[0][0]):'',ar:o.imgs[0]&&o.imgs[0][2]?o.imgs[0][1]/o.imgs[0][2]:1}));
 addEventListener('message',e=>{const cj=document.getElementById('cjf');if(cj&&e.source===cj.contentWindow&&e.data&&e.data.zjNeed){cj.contentWindow.postMessage({zjObjs:cjObjs()},'*');return}
+  if(cj&&e.source===cj.contentWindow&&e.data&&['era','color','category','craft','museum'].includes(e.data.zjGo)){setView(e.data.zjGo,true);return}
   const f=[document.getElementById('xj'),cj].find(x=>x&&e.source===x.contentWindow);if(!f||!e.data||!e.data.zjOpen)return;const o=(typeof order!=='undefined'&&order.find?order.find(x=>x.key===e.data.zjOpen):null)||D.find(x=>x.key===e.data.zjOpen);if(o)openLB(o)});
 const go=()=>{setView(init==='spectrum'?'home':init,false);if(init==='spectrum')openAtlas();const m=h.match(/^o(\d+)$/);if(m){const o=D.find(o=>o.no===+m[1]);if(o)setTimeout(()=>openLB(o),300)}};
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();

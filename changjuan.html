@@ -67,6 +67,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .v #mini{left:auto;top:calc(env(safe-area-inset-top,0px) + 130px);bottom:calc(env(safe-area-inset-bottom,0px) + 30px);right:4px;width:18px;height:auto}
 .v .cap{max-width:none;font-size:15px;line-height:2}
 .v .cap b{font-size:26px;white-space:normal}
+#ff{white-space:nowrap;position:fixed;z-index:7;right:max(40px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 70px);display:flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid rgba(201,166,107,.45);border-radius:999px;background:rgba(10,8,6,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:14px;letter-spacing:.2em;color:#e6d8bd;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .4s,transform .4s,border-color .3s}
+#ff.on{opacity:1;pointer-events:auto;transform:none}
+#ff:hover{border-color:rgba(236,206,150,.9);color:#fff4df}
+#ff small{font-family:var(--f-latin);font-size:12px;letter-spacing:.06em;color:#8d8478}
+.v #ff{right:auto;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translate(-50%,6px);font-size:13px;letter-spacing:.12em;padding:9px 16px}
+.v #ff.on{transform:translate(-50%,0)}
+.end{position:absolute;z-index:4;max-width:24em;font-size:clamp(15px,1.05vw,19px);line-height:2.1;letter-spacing:.12em;color:#b3a791}
+.end b{display:block;font-weight:600;font-size:clamp(34px,3.4vw,60px);letter-spacing:.3em;line-height:1.3;color:#f1e6d2;margin-bottom:22px}
+.end p{margin:0 0 1.1em}
+.end .acts{display:flex;gap:26px;margin-top:30px;pointer-events:auto}
+.end .acts button{font-size:14px;letter-spacing:.24em;color:var(--gilt);border-bottom:1px solid rgba(201,166,107,.4);padding-bottom:4px}
+.end .acts button:hover{color:#f1e6d2;border-color:#f1e6d2}
+.v .end{left:calc(var(--b0,64px) + 40px)!important;right:34px;font-size:15px}
+.v .end b{font-size:30px}
 @media(prefers-reduced-motion:reduce){.it,.it img{transition:none}}
 </style>
 </head>
@@ -75,6 +89,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div class="now" aria-live="off"><div class="yr" id="yr"></div><div class="era" id="era"></div><div class="hint" id="hint">把八千年压成一天 · 滚动或拖动</div></div>
 <div id="mini" aria-label="长卷缩略图，点一下跳过去"><canvas></canvas><div class="win"></div></div>
 <div id="tip" role="status"></div>
+<button id="ff" type="button"><span>快进到下一件</span><small></small><i aria-hidden="true" id="ffi">→</i></button>
 <div class="wait" id="wait">正在铺开长卷</div>
 <script>
 (()=>{
@@ -118,9 +133,9 @@ function layout(){
       let mm=m;if(best<0){best=end.indexOf(Math.min(...end));mm=end[best]+gap+e/2;worst=Math.max(worst,(mm-m)/k)}
       end[best]=mm+e/2;pos.push([mm,best,e])}return {pos,worst}};
   let res;for(let i=0;i<40;i++){res=pack(k);if(res.worst<=60)break;k*=1.1}
-  K=k;len=(Y1-Y0)*K;const pad=vert?Math.round(H*.55):Math.round(W*.5);
+  K=k;len=(Y1-Y0)*K;const pad=vert?Math.round(H*.55):Math.round(W*.5),tail=vert?Math.round(H*.86+60):Math.round(W*.66+70);/* 滚到底时，结语正好落在视野里 */
   cv.innerHTML='';items=[];
-  if(vert){cv.style.width=W+'px';cv.style.height=(len+pad*2)+'px'}else{cv.style.width=(len+pad*2)+'px';cv.style.height=H+'px'}
+  if(vert){cv.style.width=W+'px';cv.style.height=(len+pad+tail)+'px'}else{cv.style.width=(len+pad+tail)+'px';cv.style.height=H+'px'}
   const P=m=>m+pad;/* main-axis position on the canvas */
   const base=vert?ruler:H-ruler;/* the ground line */
   const frag=document.createDocumentFragment();
@@ -142,7 +157,10 @@ function layout(){
     [0,'傍晚六点','公元元年，西汉末年。这一天已经过去了四分之三。'],
     [1368,'晚上十点零六分','明朝开国。明清两代合起来，只占这一天最后的一个半小时，却留下了这条长卷上最多的器物。']];
 
-  CAP.forEach(([y,t,s])=>{const m=y==null?(vert?Math.round(H*.24):Math.round(pad*.42)):P((y-Y0)*K);if(vert)add('cap',{left:(base+16)+'px',right:'40px',top:m+'px'},(t?`<b>${t}</b>`:'')+s);else{const d=add('cap',{top:Math.round(y==null?H*.34:H*.24)+'px'},(t?`<b>${t}</b>`:'')+s);if(y!=null&&y>1000){d.style.right=(parseFloat(cv.style.width)-(m-24))+'px';d.style.textAlign='right'}else d.style.left=(y==null?m:m+24)+'px'}});
+  CAP.forEach(([y,t,s])=>{const m=y==null?(vert?Math.round(H*.24):Math.round(pad*.42)):P((y-Y0)*K);if(vert)add('cap',{left:(base+40)+'px',right:'34px',top:m+'px'},(t?`<b>${t}</b>`:'')+s);else{const d=add('cap',{top:Math.round(y==null?H*.34:H*.24)+'px'},(t?`<b>${t}</b>`:'')+s);if(y!=null&&y>1000){d.style.right=(parseFloat(cv.style.width)-(m-24))+'px';d.style.textAlign='right'}else d.style.left=(y==null?m:m+24)+'px'}});
+  /* 结语 */
+  {const m=P(len),n1000=O.filter(o=>o.yr>=1000).length,share=Math.round(n1000/O.length*100);
+   const d=add('end',vert?{top:(m+60)+'px'}:{left:(m+70)+'px',top:Math.round(H*.2)+'px'},`<b>午夜</b><p>这一天过完了。</p><p>长卷上的四百多件文物，${share>50?'有一半多':'有'+share+'%'}挤在最后三个小时里；更早的，大多还埋在土里，或者早已不在了。</p><p>它们是我七年里，在一座座博物馆的展柜前一件件拍下的，只是这漫长一天里很小的一部分。下一件，也许就在你下次走进的那座博物馆里。</p><div class="acts"><button type="button" data-act="start">回到零点</button><button type="button" data-act="hall">按年代走进展厅</button></div>`)}
   res.pos.forEach(([m,l,e],i)=>{const o=O[i],a=document.createElement('button');a.className='it';a.dataset.i=i;a.setAttribute('aria-label',`${o.name}，${o.era}`);
     const im=document.createElement('img');im.alt='';im.draggable=false;a.appendChild(im);
     const cut=IDX[o.key];let w,h;
@@ -166,9 +184,16 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 /* 光：离视野中心越近越亮 */
 let sraf=0;function onScroll(){if(sraf)return;sraf=requestAnimationFrame(()=>{sraf=0;const c=scPos()+vpLen()/2,span=vpLen()*.62;
   for(const a of items){const d=Math.abs(a._m-c);if(d>vpLen()*1.2){continue}a.style.setProperty('--b',(.42+.6*Math.max(0,1-d/span)).toFixed(3))}
-  const y=Math.max(Y0,Math.min(1999,curYear()));$('#yr').innerHTML=clock(y);const b=BANDS.find(([,a,b2])=>y>=a&&y<b2);$('#era').innerHTML=`${y<0?'公元前 '+Math.round(-y).toLocaleString('en-US'):'公元 '+Math.max(1,Math.round(y))} 年<span>${b?b[0]:''}</span>`;document.getElementById('sky').style.setProperty('--sky',skyAt(hourOf(y)));
-  if(scPos()>40)$('#hint').style.opacity=0;drawWin()})}
+  const y0=curYear(),y=Math.max(Y0,Math.min(1999,y0));$('#yr').innerHTML=y0>=Y1-8?'<small>午夜</small>0:00':clock(y);const b=BANDS.find(([,a,b2])=>y>=a&&y<b2);$('#era').innerHTML=y0>=Y1-8?'八千年，一天':`${y<0?'公元前 '+Math.round(-y).toLocaleString('en-US'):'公元 '+Math.max(1,Math.round(y))} 年<span>${b?b[0]:''}</span>`;document.getElementById('sky').style.setProperty('--sky',skyAt(hourOf(y)));
+  if(scPos()>40)$('#hint').style.opacity=0;drawWin();ffCheck()})}
 sc.addEventListener('scroll',onScroll,{passive:true});
+/* 快进：视野里一件器物也没有时，出现「快进到下一件」 */
+const ff=$('#ff');let ffNext=null,ffAnim=0;
+function ffCheck(){const a0=scPos(),a1=a0+vpLen(),c=a0+vpLen()/2;let vis=false,nx=null;for(const a of items){if(a._m>a0+40&&a._m<a1-40){vis=true;break}if(a._m>=a1-40&&!nx)nx=a}
+  ffNext=vis?null:nx;ff.classList.toggle('on',!!ffNext&&!ffAnim);$('#ffi').textContent=vert?'↓':'→';if(ffNext){const dy=ffNext._o.yr-curYear();const hrs=dy/(Y1-Y0)*24;ff.querySelector('small').textContent=hrs>=1?`约 ${Math.round(hrs*10)/10} 小时后`:`约 ${Math.max(1,Math.round(hrs*60))} 分钟后`}}
+function glide(to,dur){cancelAnimationFrame(ffAnim);const from=scPos(),t0=performance.now(),e=k=>1-Math.pow(1-k,3);const f=t=>{const k=Math.min(1,(t-t0)/dur);const v=from+(to-from)*e(k);vert?sc.scrollTop=v:sc.scrollLeft=v;if(k<1)ffAnim=requestAnimationFrame(f);else{ffAnim=0;ffCheck()}};ffAnim=requestAnimationFrame(f)}
+ff.addEventListener('click',()=>{if(!ffNext)return;ff.classList.remove('on');const to=ffNext._m-vpLen()*.4;glide(to,Math.min(1600,500+Math.abs(to-scPos())*.06))});
+cv.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;e.stopPropagation();if(b.dataset.act==='start')glide(0,1800);else if(parent!==window)parent.postMessage({zjGo:'era'},'*');else location.href='index.html#era'},true);
 /* 滚轮：竖着滚也往右走；空处走得快一些 */
 sc.addEventListener('wheel',e=>{if(vert)return;const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(!d)return;e.preventDefault();
   const c=scPos()+vpLen()/2;let near=0;for(const a of items){if(Math.abs(a._m-c)<vpLen()*.6){near=1;break}}
