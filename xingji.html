@@ -221,6 +221,7 @@ button:focus-visible,a:focus-visible{outline:1px solid rgba(var(--lamp),.7);outl
 .obj .sh{transition:stroke .25s,fill .25s,filter .25s,opacity .28s}
 .obj.has-photo:hover .relic-photo,.obj.has-photo:focus .relic-photo{opacity:1}
 .obj.has-photo:hover .sh,.obj.has-photo:focus .sh{opacity:0}
+.kmob{display:none}@media(hover:none){.kpc{display:none}.kmob{display:inline}}
 @media(hover:none){.obj.cutp .relic-photo{opacity:1}.obj.cutp .sh{opacity:0}}
 @media(prefers-reduced-motion:reduce){.obj .relic-photo,.obj .sh{transition:none}}
 
@@ -310,7 +311,7 @@ button:focus-visible,a:focus-visible{outline:1px solid rgba(var(--lamp),.7);outl
 <div id="stage"><div class="scene"><div id="block"></div></div></div>
 <div class="brand"><b>行迹</b><span>竹间浑人</span></div>
 <a class="back-site" id="toSite" href="#" target="_blank" rel="noopener">进入展厅 →</a>
-<div class="hint" id="hint">每一处灯火，是我拍摄过的一座城<small>点一座城，看它的文物按年代一层层叠起　·　拖动旋转，滚轮缩放</small></div>
+<div class="hint" id="hint">每一处灯火，是我拍摄过的一座城<small>点一座城，看它的文物按年代一层层叠起　·　拖动旋转，<span class="kpc">滚轮缩放</span><span class="kmob">双指缩放</span></small></div>
 <div id="labels"></div><nav id="core" aria-label="按年代"></nav>
 <div class="tip" id="tip"></div>
 <div class="zoomui" id="zoomui"><button id="zin" aria-label="放大">+</button><button id="zout" aria-label="缩小">−</button><button id="zreset" aria-label="复位" title="复位" style="font-size:15px">⟲</button></div>
