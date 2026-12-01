@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #tip span{display:block;margin-top:3px;font-size:12px;letter-spacing:.08em;color:var(--dim)}
 .wait{position:fixed;inset:0;display:grid;place-items:center;color:var(--faint);letter-spacing:.3em;font-size:14px}
 /* 竖屏：时间往下走 */
-.v .now{left:20px;top:calc(env(safe-area-inset-top,0px) + 16px);padding:10px 14px 12px;margin-left:-14px;background:linear-gradient(rgba(6,5,4,.92),rgba(6,5,4,.7) 70%,rgba(6,5,4,0))}
+.v .now{left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px 26px;margin:0;background:linear-gradient(rgba(6,5,4,1),rgba(6,5,4,.97) 72%,rgba(6,5,4,0))}
 .v .now .yr{font-size:38px}
 .v .now .era{margin-top:8px;font-size:13px}
 .v .now .hint{display:none}
@@ -160,7 +160,7 @@ function layout(){
   CAP.forEach(([y,t,s])=>{const m=y==null?(vert?Math.round(H*.24):Math.round(pad*.42)):P((y-Y0)*K);if(vert)add('cap',{left:(base+40)+'px',right:'34px',top:m+'px'},(t?`<b>${t}</b>`:'')+s);else{const d=add('cap',{top:Math.round(y==null?H*.34:H*.24)+'px'},(t?`<b>${t}</b>`:'')+s);if(y!=null&&y>1000){d.style.right=(parseFloat(cv.style.width)-(m-24))+'px';d.style.textAlign='right'}else d.style.left=(y==null?m:m+24)+'px'}});
   /* 结语 */
   {const m=P(len),n1000=O.filter(o=>o.yr>=1000).length,share=Math.round(n1000/O.length*100);
-   const d=add('end',vert?{top:(m+60)+'px'}:{left:(m+70)+'px',top:Math.round(H*.2)+'px'},`<b>午夜</b><p>这一天过完了。</p><p>长卷上的四百多件文物，${share>50?'有一半多':'有'+share+'%'}挤在最后三个小时里；更早的，大多还埋在土里，或者早已不在了。</p><p>它们是我七年里，在一座座博物馆的展柜前一件件拍下的，只是这漫长一天里很小的一部分。下一件，也许就在你下次走进的那座博物馆里。</p><div class="acts"><button type="button" data-act="start">回到零点</button><button type="button" data-act="hall">按年代走进展厅</button></div>`)}
+   const d=add('end',vert?{top:(m+60)+'px'}:{left:(m+70)+'px',top:Math.round(H*.2)+'px'},`<b>午夜</b><p>这一天过完了。</p><p>如果中国八千年是一天，我们每个人的一生，只是这一天的最后十几分钟。</p><p>可就在这十几分钟里，我们还能看见前面二十三个多小时留下的东西：一双双陌生的手做出它们、用过它们、埋下它们，又被我们找到。</p><p>下一件，也许就在你下次走进的那座博物馆里。</p><div class="acts"><button type="button" data-act="start">回到零点</button><button type="button" data-act="hall">按年代走进展厅</button></div>`)}
   res.pos.forEach(([m,l,e],i)=>{const o=O[i],a=document.createElement('button');a.className='it';a.dataset.i=i;a.setAttribute('aria-label',`${o.name}，${o.era}`);
     const im=document.createElement('img');im.alt='';im.draggable=false;a.appendChild(im);
     const cut=IDX[o.key];let w,h;
