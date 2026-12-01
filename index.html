@@ -1442,11 +1442,11 @@ function opening(){
   const skip=()=>end(true);ov.querySelector('.op-skip').onclick=skip;ov.addEventListener('click',skip);['wheel','keydown','touchstart'].forEach(k=>addEventListener(k,skip,{passive:true}));
   const timeout=setTimeout(()=>end(true),3500);
   fetch('assets/intro.json',{cache:'no-cache'}).then(r=>r.json()).then(list=>{if(done)return;
-    const W=innerWidth,H=innerHeight,mob=W<760,ih=Math.round(mob?Math.min(H*.1,78):Math.min(H*.15,150)),gap=Math.round(ih*.14);
-    const sel=n=>Array.from({length:n},(_,i)=>list[Math.round(i*(list.length-1)/(n-1))]);let n=list.length,pick=sel(n);
-    while(n>4&&pick.reduce((s,it)=>s+ih*it.ar+gap,0)>W*.9){n--;pick=sel(n)}
+    const W=innerWidth,H=innerHeight,mob=W<760;let ih=Math.round(mob?Math.min(H*.15,120):Math.min(H*.21,210));
+    /* 构图固定：窄屏时两端同时去掉，保持中间那件居中 */let pick=list.slice();const wid=a=>a.reduce((s,it)=>s+ih*(it.s||1)*it.ar,0)+Math.round(ih*.14)*(a.length-1);
+    if(wid(pick)*.65>W*.92)while(pick.length>3&&wid(pick)>W*.92)pick=pick.slice(1,-1);if(wid(pick)>W*.92)ih=Math.floor(ih*W*.92/wid(pick));const gap=Math.round(ih*.14);
     const shelf=ov.querySelector('.op-shelf');shelf.style.setProperty('--ih',ih+'px');shelf.style.gap=gap+'px';
-    const ims=pick.map(it=>{const im=new Image();im.alt='';im.src='data:image/webp;base64,'+it.b;im.style.height=ih+'px';im.style.width=Math.round(ih*it.ar)+'px';shelf.appendChild(im);return im});
+    const ims=pick.map(it=>{const im=new Image();im.alt='';im.src='data:image/webp;base64,'+it.b;const hh=Math.round(ih*(it.s||1));im.style.height=hh+'px';im.style.width=Math.round(hh*it.ar)+'px';shelf.appendChild(im);return im});
     Promise.all(ims.map(im=>im.decode?im.decode().catch(()=>{}):0)).then(()=>{if(done)return;clearTimeout(timeout);ov.classList.add('ready');
       const cx=ims.map(im=>{const r=im.getBoundingClientRect();return r.left+r.width/2});const beam=ov.querySelector('.op-beam');
       const T0=performance.now()+350,TB=2600;
