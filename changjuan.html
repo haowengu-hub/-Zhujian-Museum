@@ -8,7 +8,11 @@
 <style>
 :root{--bg:#060504;--paper:#ece3d2;--dim:#8d8478;--faint:#5c544a;--gilt:#c9a66b;--f-display:"Noto Serif SC","Songti SC","STSong",serif;--f-latin:"Cormorant Garamond","Noto Serif SC",Georgia,serif}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--paper);overflow:hidden;font-family:var(--f-display);-webkit-font-smoothing:antialiased}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--paper);overflow:hidden;font-family:var(--f-display);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+#sky{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 55% at 50% 100%,var(--sky,rgba(40,50,90,.1)),rgba(0,0,0,0) 70%)}
+.hr{position:absolute;font-size:14px;letter-spacing:.12em;color:#b9ac95;white-space:nowrap}
+.hr small{display:block;margin-top:4px;font-family:var(--f-latin);font-size:12px;letter-spacing:.04em;color:#6f665a}
+.v .hr{font-size:12px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 #sc{position:absolute;inset:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;cursor:grab}
 #sc::-webkit-scrollbar{display:none}
@@ -17,8 +21,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* 年份大字：随滚动走 */
 .now{position:fixed;left:max(40px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 30px);z-index:5;pointer-events:none}
 .now .yr{font-family:var(--f-display);font-weight:200;font-size:clamp(40px,5.2vw,92px);letter-spacing:.04em;line-height:1;color:#f3e9d6;font-variant-numeric:tabular-nums}
-.now .yr small{font-size:.36em;letter-spacing:.2em;margin:0 .3em;color:#bfb29c;font-weight:300}
-.now .era{margin-top:14px;font-size:clamp(14px,1.1vw,20px);letter-spacing:.5em;color:var(--gilt)}
+.now .yr small{font-size:.34em;letter-spacing:.2em;margin-right:.4em;color:#bfb29c;font-weight:300}
+.now .era{margin-top:14px;font-size:clamp(14px,1.05vw,19px);letter-spacing:.16em;color:#bfb29c}.now .era span{margin-left:1.2em;letter-spacing:.4em;color:var(--gilt)}
 .now .hint{margin-top:10px;font-size:12px;letter-spacing:.22em;color:var(--faint)}
 /* 器物 */
 .it{position:absolute;display:block;transform-origin:50% 100%;filter:brightness(var(--b,.5));transition:filter .25s}
@@ -37,8 +41,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .el{position:absolute;font-size:15px;letter-spacing:.3em;color:#cdbfa6;white-space:nowrap}
 .el small{display:block;margin-top:5px;font-family:var(--f-latin);font-size:12px;letter-spacing:.04em;color:#6f665a}
 /* 空处的话 */
-.cap{position:absolute;max-width:21em;font-size:clamp(15px,1.05vw,19px);line-height:2.1;letter-spacing:.12em;color:#a99d89}
-.cap b{display:block;font-weight:600;font-size:clamp(30px,3vw,54px);letter-spacing:.3em;line-height:1.4;color:#f1e6d2;margin-bottom:18px}
+.cap{position:absolute;z-index:4;max-width:21em;padding:18px 22px;margin:-18px -22px;border-radius:4px;background:radial-gradient(ellipse at 40% 50%,rgba(6,5,4,.82),rgba(6,5,4,.55) 70%,rgba(6,5,4,0));pointer-events:none;font-size:clamp(15px,1.05vw,19px);line-height:2.1;letter-spacing:.12em;color:#a99d89}
+.cap b{display:block;white-space:nowrap;font-weight:600;font-size:clamp(30px,3vw,54px);letter-spacing:.3em;line-height:1.4;color:#f1e6d2;margin-bottom:18px}
 /* 小地图 */
 #mini{position:fixed;z-index:6;left:max(40px,env(safe-area-inset-left,0px));right:max(40px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);height:34px;cursor:pointer;touch-action:none}
 #mini canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -62,13 +66,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .v .tl{font-size:11px}
 .v #mini{left:auto;top:calc(env(safe-area-inset-top,0px) + 130px);bottom:calc(env(safe-area-inset-bottom,0px) + 30px);right:4px;width:18px;height:auto}
 .v .cap{max-width:none;font-size:15px;line-height:2}
-.v .cap b{font-size:30px}
+.v .cap b{font-size:26px;white-space:normal}
 @media(prefers-reduced-motion:reduce){.it,.it img{transition:none}}
 </style>
 </head>
 <body>
-<div id="sc" tabindex="0" aria-label="八千年长卷，可滚动"><div id="cv"></div></div>
-<div class="now" aria-live="off"><div class="yr" id="yr"></div><div class="era" id="era"></div><div class="hint" id="hint">滚动或拖动 · 时间往右走</div></div>
+<div id="sky"></div><div id="sc" tabindex="0" aria-label="八千年长卷，可滚动"><div id="cv"></div></div>
+<div class="now" aria-live="off"><div class="yr" id="yr"></div><div class="era" id="era"></div><div class="hint" id="hint">把八千年压成一天 · 滚动或拖动</div></div>
 <div id="mini" aria-label="长卷缩略图，点一下跳过去"><canvas></canvas><div class="win"></div></div>
 <div id="tip" role="status"></div>
 <div class="wait" id="wait">正在铺开长卷</div>
@@ -85,6 +89,11 @@ const REIGN=[['洪武',1368,1398],['建文',1399,1402],['永乐',1403,1424],['�
 /* 长卷底下的朝代条，不重叠 */
 const BANDS=[['新石器时代',-6000,-2070],['夏',-2070,-1600],['商',-1600,-1046],['西周',-1046,-771],['春秋',-770,-476],['战国',-475,-221],['秦',-221,-207],['西汉',-206,8],['东汉',25,220],['三国',220,266],['两晋南北朝',266,581],['隋',581,618],['唐',618,907],['五代',907,960],['宋 · 辽 · 金',960,1279],['元',1279,1368],['明',1368,1644],['清',1644,1911],['近现代',1912,2000]];
 const yrText=y=>y<0?`<small>公元前</small>${Math.round(-y).toLocaleString('en-US')}<small>年</small>`:`<small>公元</small>${Math.max(1,Math.round(y))}<small>年</small>`;
+const hourOf=y=>(y-Y0)/(Y1-Y0)*24;
+const partOf=h=>h<6?'凌晨':h<9?'早上':h<12?'上午':h<13?'中午':h<18?'下午':h<19?'傍晚':'晚上';
+const clock=y=>{const h=Math.max(0,Math.min(23.9999,hourOf(y))),H=Math.floor(h),M=Math.floor((h-H)*60),h12=H===0?0:H>12?H-12:H;return `<small>${partOf(h)}</small>${h12}:${String(M).padStart(2,'0')}`};
+const SKY=[[0,[40,52,96,.12]],[4.5,[60,50,90,.12]],[6,[200,120,70,.2]],[8,[226,176,120,.16]],[12,[236,220,186,.15]],[16,[230,180,110,.15]],[18.3,[214,96,48,.24]],[19.5,[110,60,90,.14]],[21,[40,52,96,.12]],[24,[40,52,96,.12]]];
+function skyAt(h){for(let i=1;i<SKY.length;i++)if(h<=SKY[i][0]){const [a,c0]=SKY[i-1],[b,c1]=SKY[i],f=(h-a)/(b-a||1);const c=c0.map((v,k)=>v+(c1[k]-v)*f);return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${c[3].toFixed(3)})`}return 'rgba(40,52,96,.12)'}
 const yrPlain=y=>y<0?`前${Math.round(-y)}`:`${Math.round(y)}`;
 function rangeOf(o){const t=(o.name||'')+' '+(o.description||'')+' '+(o.culture||'');
   for(const [k,a,b] of REIGN)if(t.includes(k))return [a,b];
@@ -99,8 +108,8 @@ function place(){/* 每件器物的年份：同一区间里按器物编号均匀
 function layout(){
   const W=innerWidth,H=innerHeight;vert=H>W*1.15;document.body.classList.toggle('v',vert);
   const centerYr=items.length?curYear():null;
-  if(vert){laneSize=Math.round(Math.min(100,Math.max(54,W*.155)));ruler=58;cross=W-ruler-40}
-  else{laneSize=Math.round(Math.min(104,Math.max(54,H*.088)));ruler=Math.round(H*.1)+88;cross=H-ruler-Math.max(150,Math.round(H*.2))}
+  if(vert){laneSize=Math.round(Math.min(100,Math.max(54,W*.155)));ruler=64;cross=W-ruler-40}
+  else{laneSize=Math.round(Math.min(104,Math.max(54,H*.088)));ruler=Math.round(H*.1)+104;cross=H-ruler-Math.max(150,Math.round(H*.2))}
   const gap=Math.round(laneSize*.2),lanes=Math.max(2,Math.floor(cross/(laneSize+gap)));
   const ext=o=>vert?laneSize:Math.min(laneSize*1.7,Math.max(laneSize*.32,laneSize*o.ar));
   /* 找一个比例：最密的地方也能放下，挤不下就往后错开的距离不超过几十年 */
@@ -117,15 +126,23 @@ function layout(){
   const frag=document.createDocumentFragment();
   const add=(cls,css,html)=>{const d=document.createElement('div');d.className=cls;Object.assign(d.style,css);if(html!=null)d.innerHTML=html;frag.appendChild(d);return d};
   if(vert)add('axis',{left:base+'px',top:P(0)+'px',width:'1px',height:len+'px'});else add('axis',{top:base+'px',left:P(0)+'px',height:'1px',width:len+'px'});
-  for(let y=Math.ceil(Y0/100)*100;y<=Y1;y+=100){const m=P((y-Y0)*K),big=y%500===0;
-    if(vert){add('tk'+(big?' big':''),{left:(base-(big?10:5))+'px',top:m+'px',width:(big?10:5)+'px',height:'1px'});if(big)add('tl',{left:'8px',top:(m-8)+'px'},yrPlain(y))}
-    else{add('tk'+(big?' big':''),{left:m+'px',top:base+'px',width:'1px',height:(big?10:5)+'px'});if(big)add('tl',{left:(m-20)+'px',top:(base+16)+'px'},yrPlain(y))}}
+  /* 刻度：一天 24 小时，每一刻钟一小格，每个钟头一大格，写上钟点和对应的年份 */
+  for(let q=0;q<=96;q++){const y=Y0+(Y1-Y0)*q/96,m=P((y-Y0)*K),big=q%4===0,hh=q/4;
+    if(vert){add('tk'+(big?' big':''),{left:(base-(big?12:5))+'px',top:m+'px',width:(big?12:5)+'px',height:'1px'});if(big&&hh<24)add('hr',{left:'4px',top:(m+4)+'px',width:(base-8)+'px'},`${hh}点<small>${yrPlain(y)}</small>`)}
+    else{add('tk'+(big?' big':''),{left:m+'px',top:base+'px',width:'1px',height:(big?12:5)+'px'});if(big&&hh<24)add('hr',{left:(m+6)+'px',top:(base+14)+'px'},`${partOf(hh)} ${hh===0?0:hh>12?hh-12:hh} 点<small>${yrPlain(y)}</small>`)}}
   BANDS.forEach(([n,a,b])=>{const m0=P((a-Y0)*K),m1=P((b-Y0)*K);
     if(vert){add('eb',{left:(base+8)+'px',top:m0+'px',height:(m1-m0-4)+'px',width:'0'});add('el',{left:(base+14)+'px',top:(m0+6)+'px'},n)}
-    else{add('eb',{left:m0+'px',top:(base+44)+'px',width:(m1-m0-4)+'px',height:'0'});add('el',{left:m0+'px',top:(base+54)+'px'},`${n}<small>${yrPlain(a)} — ${yrPlain(b)}</small>`)}});
+    else{add('eb',{left:m0+'px',top:(base+58)+'px',width:(m1-m0-4)+'px',height:'0'});add('el',{left:m0+'px',top:(base+66)+'px'},`${n}<small>${yrPlain(a)} — ${yrPlain(b)}</small>`)}});
   /* 空处的几句话 */
-  const CAP=[[null,'八千年长卷','四百多件文物，按真实年代比例排开。长卷上同样长的一段，就是同样长的岁月。往后走，时间往前走。'],[-4300,'','新石器时代占去了这条长卷的一大半。漫长的几千年里，留下来的器物稀稀落落，多是玉。'],[-1900,'','从夏商开始，青铜登场，器物渐渐多了起来。'],[1180,'','越往后，留下来的东西越多。最后这六七百年，器物挤在一起，堆成了山。']];
-  CAP.forEach(([y,t,s])=>{const m=y==null?(vert?Math.round(H*.24):Math.round(pad*.42)):P((y-Y0)*K);if(vert)add('cap',{left:'24px',right:'24px',top:m+'px'},(t?`<b>${t}</b>`:'')+s);else add('cap',{left:m+'px',top:Math.round(y==null?H*.36:H*.3)+'px'},(t?`<b>${t}</b>`:'')+s)});
+  const CAP=[[null,'把八千年压成一天','午夜零点是八千年前，最后一秒是今天。这一天里，每一分钟约等于五年半。四百多件文物，按各自的钟点排开。'],
+    [-5000,'凌晨三点','约公元前五千年。新石器时代要一直走到上午十一点多：这一天将近一半的时间，属于新石器时代。'],
+    [-3450,'早上七点半','约五千多年前。红山、凌家滩、良渚的人，相继把玉琢成了最讲究的礼器。'],
+    [-2000,'正午','约公元前两千年，夏代。史书里的朝代，从这里才开始。'],
+    [-1450,'下午一点半','商代。青铜器登场，器物一下子多了起来。'],
+    [0,'傍晚六点','公元元年，西汉末年。这一天已经过去了四分之三。'],
+    [1368,'晚上十点零六分','明朝开国。明清两代合起来，只占这一天最后的一个半小时，却留下了这条长卷上最多的器物。']];
+
+  CAP.forEach(([y,t,s])=>{const m=y==null?(vert?Math.round(H*.24):Math.round(pad*.42)):P((y-Y0)*K);if(vert)add('cap',{left:(base+16)+'px',right:'40px',top:m+'px'},(t?`<b>${t}</b>`:'')+s);else{const d=add('cap',{top:Math.round(y==null?H*.34:H*.24)+'px'},(t?`<b>${t}</b>`:'')+s);if(y!=null&&y>1000){d.style.right=(parseFloat(cv.style.width)-(m-24))+'px';d.style.textAlign='right'}else d.style.left=(y==null?m:m+24)+'px'}});
   res.pos.forEach(([m,l,e],i)=>{const o=O[i],a=document.createElement('button');a.className='it';a.dataset.i=i;a.setAttribute('aria-label',`${o.name}，${o.era}`);
     const im=document.createElement('img');im.alt='';im.draggable=false;a.appendChild(im);
     const cut=IDX[o.key];let w,h;
@@ -149,7 +166,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 /* 光：离视野中心越近越亮 */
 let sraf=0;function onScroll(){if(sraf)return;sraf=requestAnimationFrame(()=>{sraf=0;const c=scPos()+vpLen()/2,span=vpLen()*.62;
   for(const a of items){const d=Math.abs(a._m-c);if(d>vpLen()*1.2){continue}a.style.setProperty('--b',(.42+.6*Math.max(0,1-d/span)).toFixed(3))}
-  const y=curYear();$('#yr').innerHTML=yrText(Math.max(Y0,Math.min(1990,y)));const b=BANDS.find(([,a,b2])=>y>=a&&y<b2);$('#era').textContent=b?b[0]:'';
+  const y=Math.max(Y0,Math.min(1999,curYear()));$('#yr').innerHTML=clock(y);const b=BANDS.find(([,a,b2])=>y>=a&&y<b2);$('#era').innerHTML=`${y<0?'公元前 '+Math.round(-y).toLocaleString('en-US'):'公元 '+Math.max(1,Math.round(y))} 年<span>${b?b[0]:''}</span>`;document.getElementById('sky').style.setProperty('--sky',skyAt(hourOf(y)));
   if(scPos()>40)$('#hint').style.opacity=0;drawWin()})}
 sc.addEventListener('scroll',onScroll,{passive:true});
 /* 滚轮：竖着滚也往右走；空处走得快一些 */
