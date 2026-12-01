@@ -66,6 +66,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .v .tl{font-size:11px}
 .v #mini{left:auto;top:calc(env(safe-area-inset-top,0px) + 130px);bottom:calc(env(safe-area-inset-bottom,0px) + 30px);right:4px;width:18px;height:auto}
 .v .cap{max-width:none;font-size:15px;line-height:2}
+.v .cap.solid{background:rgba(6,5,4,.94);border-radius:6px}
 .v .cap b{font-size:26px;white-space:normal}
 #ff{white-space:nowrap;position:fixed;z-index:7;right:max(40px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 70px);display:flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid rgba(201,166,107,.45);border-radius:999px;background:rgba(10,8,6,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:14px;letter-spacing:.2em;color:#e6d8bd;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .4s,transform .4s,border-color .3s}
 #ff.on{opacity:1;pointer-events:auto;transform:none}
@@ -168,6 +169,13 @@ function layout(){
     else{w=e;h=laneSize;if(!cut){const ar=o.ar||1;h=Math.min(laneSize,w/ar)}Object.assign(a.style,{left:(P(m)-w/2)+'px',top:(base-6-l*(laneSize+gap)-h)+'px',width:w+'px',height:h+'px'})}
     if(!cut)a.classList.add('ph');a._m=P(m);a._o=o;items.push(a);frag.appendChild(a)});
   cv.appendChild(frag);io&&items.forEach(a=>io.observe(a));
+  /* 竖屏时旁白和器物会叠在一起：器物位置按年代不能动，就把每段旁白挪到它附近一段没有器物的空隙里 */
+  if(vert){const occ=items.map(a=>[parseFloat(a.style.top),parseFloat(a.style.top)+parseFloat(a.style.height)]).sort((x,y)=>x[0]-y[0]);
+    const free=(s,e)=>!occ.some(([a,b])=>a<e&&b>s);
+    cv.querySelectorAll('.cap').forEach(c=>{const want=parseFloat(c.style.top),L=c.offsetHeight+48;if(free(want-24,want+L))return;
+      const cands=[want];occ.forEach(([a,b])=>{cands.push(b+24);cands.push(a-L-24+24)});
+      let best=null;for(const s of cands){if(Math.abs(s-want)>innerHeight*5||s<0)continue;if(free(s-24,s+L)&&(best==null||Math.abs(s-want)<Math.abs(best-want)))best=s}
+      if(best!=null)c.style.top=best+'px';else c.classList.add('solid')})}
   if(vert)sc.scrollTop=centerYr!=null?P((centerYr-Y0)*K)-H/2:0;else sc.scrollLeft=centerYr!=null?P((centerYr-Y0)*K)-W/2:0;
   layout.pad=pad;drawMini();onScroll()}
 const scPos=()=>vert?sc.scrollTop:sc.scrollLeft,vpLen=()=>vert?innerHeight:innerWidth;
