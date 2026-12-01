@@ -1029,7 +1029,7 @@ function setView(v,animate){
   if(v==='home'){showHome();return}
   const wasHome=homeOn;homeOn=false;$('#home').hidden=true;if(v!=='map'&&v!=='galaxy')renderPref(v);if(wasHome)animate=false;
   if(v==='map'||v==='galaxy'||v==='scroll'){history.replaceState(null,'','#'+v);mapOn=true;stopTour();syncNav(v);try{localStorage.setItem('zj-hall',v)}catch(e){}
-    if(!order.length)layout(false);hall.hidden=true;$('#rail').hidden=true;$('#mapv').hidden=false;const FR={map:['#xj','xingji.html?v=display-175-20261201'],galaxy:['#gxf','galaxy.html?v=20261127'],scroll:['#cjf','changjuan.html?v=20261201']};Object.keys(FR).forEach(k=>$(FR[k][0]).hidden=k!==v);const f=$(FR[v][0]);if(!f.getAttribute('src'))f.src=FR[v][1];return}
+    if(!order.length)layout(false);hall.hidden=true;$('#rail').hidden=true;$('#mapv').hidden=false;const FR={map:['#xj','xingji.html?v=20261201c'],galaxy:['#gxf','galaxy.html?v=20261201c'],scroll:['#cjf','changjuan.html?v=20261201c']};Object.keys(FR).forEach(k=>$(FR[k][0]).hidden=k!==v);const f=$(FR[v][0]);if(!f.getAttribute('src'))f.src=FR[v][1];return}
   if(!['color','category','craft','culture','era','museum'].includes(v))v='color';
   const wasMap=mapOn;mapOn=false;$('#mapv').hidden=true;hall.hidden=false;$('#rail').hidden=false;
   view=v;history.replaceState(null,'','#'+v);
@@ -1046,7 +1046,7 @@ function setCultureMode(mode){
   if(view!=='culture'||homeOn)return;const on=mode==='atlas';history.replaceState(null,'',on?'#culture-atlas':'#culture');mapOn=on;stopTour();
   $('#cultureAtlas').hidden=!on;hall.hidden=on;$('#rail').hidden=on;$('#toc').hidden=true;
   $('#cultureSwitch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-  if(on){const f=$('#cultureFrame');if(!f.getAttribute('src'))f.src='culture-atlas.html?v=wide-20261126-4'}else layout(false);
+  if(on){const f=$('#cultureFrame');if(!f.getAttribute('src'))f.src='culture-atlas.html?v=20261201c'}else layout(false);
 }
 $('#cultureSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)setCultureMode(b.dataset.mode)});
 addEventListener('message',e=>{const f=$('#cultureFrame');if(e.origin!==location.origin||e.source!==f.contentWindow||!e.data?.zjCultureOpen)return;const o=D.find(o=>o.key===e.data.zjCultureOpen);if(o)openLB(o)});
@@ -1360,7 +1360,7 @@ const doorDraw={
   galaxy(){let S=[],C=[],K=[];const rnd=(i,s)=>{const x=Math.sin(i*12.9898+s*78.233)*43758.5453;return x-Math.floor(x)};
     /* a black-and-gold spiral of dust, warm nebulae where the clusters sit, the relics as brighter stars, and one constellation at a time drawn between them */
     const DU=[];for(let i=0;i<2600;i++){const r=Math.pow(rnd(i,1),.75)*1.05,arm=(i%2)*Math.PI,th=arm+r*5.2+(rnd(i,2)-.5)*(.5+.9*r),sp=(rnd(i,3)-.5)*.1;DU.push({x:Math.cos(th)*r+sp,y:Math.sin(th)*r+sp,z:(rnd(i,4)-.5)*.05*(1-r),b:.25+.75*rnd(i,5),w:rnd(i,6)>.8})}
-    fetch('galaxy.json').then(r=>r.json()).then(G=>{let m=0;G.stars.forEach(s=>m=Math.max(m,Math.hypot(s.g[0],s.g[1])));m=m||1;
+    fetch('galaxy.json',{cache:'no-cache'}).then(r=>r.json()).then(G=>{let m=0;G.stars.forEach(s=>m=Math.max(m,Math.hypot(s.g[0],s.g[1])));m=m||1;
       S=G.stars.map(s=>({p:[s.g[0]/m,s.g[1]/m,(s.g[2]||0)/m],cl:s.cl,c:doorHex(s.col||'#d8cfbf').map(v=>Math.round(140+v*115)).join(',')}));
       C=(G.clusters||[]).map((c,i)=>({p:[c.p[0]/m,c.p[1]/m,(c.p[2]||0)/m],n:c.n,i}));
       K=C.map(c=>{const all=S.filter(s=>s.cl===c.i);if(all.length<4)return null;const D2=(u,v)=>Math.hypot(u.p[0]-v.p[0],u.p[1]-v.p[1]);const mem=[all.reduce((b,s)=>D2(s,c)<D2(b,c)?s:b,all[0])];
@@ -1441,7 +1441,7 @@ function opening(){
   const end=fast=>{if(done)return;done=true;cancelAnimationFrame(raf);ov.style.transition=`opacity ${fast?.35:.9}s ease`;ov.classList.add('out');setTimeout(()=>ov.remove(),fast?400:950);['wheel','keydown','touchstart'].forEach(k=>removeEventListener(k,skip))};
   const skip=()=>end(true);ov.querySelector('.op-skip').onclick=skip;ov.addEventListener('click',skip);['wheel','keydown','touchstart'].forEach(k=>addEventListener(k,skip,{passive:true}));
   const timeout=setTimeout(()=>end(true),3500);
-  fetch('assets/intro.json').then(r=>r.json()).then(list=>{if(done)return;
+  fetch('assets/intro.json',{cache:'no-cache'}).then(r=>r.json()).then(list=>{if(done)return;
     const W=innerWidth,H=innerHeight,mob=W<760,ih=Math.round(mob?Math.min(H*.1,78):Math.min(H*.15,150)),gap=Math.round(ih*.14);
     const sel=n=>Array.from({length:n},(_,i)=>list[Math.round(i*(list.length-1)/(n-1))]);let n=list.length,pick=sel(n);
     while(n>4&&pick.reduce((s,it)=>s+ih*it.ar+gap,0)>W*.9){n--;pick=sel(n)}

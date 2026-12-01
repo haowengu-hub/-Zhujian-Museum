@@ -179,7 +179,7 @@ function loadImg(a){const o=a._o,im=a.querySelector('img');if(im.src)return;cons
   if(!c){im.src=o.th;return}
   const n=c[0];if(CH[n]&&CH[n].then){CH[n].then(()=>loadImg(a));return}
   if(CH[n]){im.src='data:image/webp;base64,'+CH[n][o.key];return}
-  CH[n]=fetch(`cj/${n}.json`).then(r=>r.json()).then(j=>{CH[n]=j}).catch(()=>{CH[n]={}});CH[n].then(()=>loadImg(a))}
+  CH[n]=fetch(`cj/${n}.json`,{cache:'no-cache'}).then(r=>r.json()).then(j=>{CH[n]=j}).catch(()=>{CH[n]={}});CH[n].then(()=>loadImg(a))}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){loadImg(e.target);io.unobserve(e.target)}}),{root:sc,rootMargin:'1200px'}):null;
 /* 光：离视野中心越近越亮 */
 let sraf=0;function onScroll(){if(sraf)return;sraf=requestAnimationFrame(()=>{sraf=0;const c=scPos()+vpLen()/2,span=vpLen()*.62;
@@ -223,7 +223,7 @@ mini.addEventListener('pointerdown',e=>{mdrag=true;mini.setPointerCapture(e.poin
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(O.length)layout()},180)});
 /* 数据：由竹间光影主页传进来 */
 function start(list){if(O.length)return;O=list.map(o=>Object.assign({},o));place();$('#wait').remove();layout()}
-const idxP=fetch('cj/index.json').then(r=>r.json()).then(j=>{IDX=j}).catch(()=>{});
+const idxP=fetch('cj/index.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{IDX=j}).catch(()=>{});
 addEventListener('message',e=>{if(e.data&&e.data.zjObjs)idxP.then(()=>start(e.data.zjObjs))});
 if(parent!==window)parent.postMessage({zjNeed:'objs'},'*');else $('#wait').textContent='请从竹间光影首页打开长卷';
 })();
