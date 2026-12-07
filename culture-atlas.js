@@ -32,6 +32,36 @@ function renderDetail(p,visible){
  $('#detail').innerHTML=`<div class="folio-nav"><span class="serial">${String(profiles.indexOf(p)+1).padStart(2,'0')}<small> / ${String(profiles.length).padStart(2,'0')}</small></span><button data-step="-1" aria-label="上一组文脉"><i>←</i>上一</button><button data-step="1" aria-label="下一组文脉">下一<i>→</i></button></div><span class="kind">${esc(p.kind)}</span><h2>${esc(p.name)}</h2><dl class="facts"><dt>年代</dt><dd>${esc(p.period)}</dd><dt>地域</dt><dd>${esc(p.region)}</dd></dl>${p.intro?`<p class="pintro">${esc(p.intro)}</p>`:''}${photo}${works}<details id="profileNotes" class="notes" ${keepOpen.has('profileNotes')?'open':''}><summary>延伸阅读</summary>${p.note?`<p>${esc(p.note)}</p>`:''}<p>地图上的光点标出核心区域或窑址所在，并非历史疆界。</p>${p.source?`<p class="source"><a href="${esc(p.source)}" target="_blank" rel="noopener">资料来源 ↗</a></p>`:''}</details>`;
 }
 function niceTicks(a,b){const span=b-a,steps=[50,100,200,250,500,1000,2000],max=innerWidth<760?3:7;const st=steps.find(s=>span/s<=max)||2000;const out=[];for(let y=Math.ceil(a/st)*st;y<=b;y+=st)out.push(y);return out}
+/* ---------- 时间轴：每组文脉是一根横条 ---------- */
+const ERA_SEG=[[-4500,-1800,.34,'新石器'],[-1800,220,.24,'先秦秦汉'],[220,960,.15,'魏晋隋唐'],[960,1368,.11,'宋元'],[1368,1644,.08,'明'],[1644,1911,.08,'清']];
+const KIND_ORDER=['考古文化','墓葬','同一原址','窑口','艺术群体'];
+function scaleFor(a,b){
+ if(period!==0)return {x:y=>(y-a)/(b-a),inv:t=>a+t*(b-a),segs:null};
+ const segs=[];let acc=0;for(const [s,e,w,n] of ERA_SEG){segs.push({s,e,w,n,o:acc});acc+=w}
+ const x=y=>{y=Math.max(-4500,Math.min(1911,y));const g=segs.find(g=>y<=g.e)||segs[segs.length-1];return g.o+(y-g.s)/(g.e-g.s)*g.w};
+ const inv=t=>{t=Math.max(0,Math.min(1,t));const g=segs.find(g=>t<=g.o+g.w)||segs[segs.length-1];return g.s+(t-g.o)/g.w*(g.e-g.s)};
+ return {x,inv,segs};
+}
+let chronoScale=null,chronoRange=[-4500,1911];
+function drawChrono(a,b,sel){
+ const box=$('#chrono'),W=box.clientWidth||800,S=scaleFor(a,b);chronoScale=S;chronoRange=[a,b];
+ const list=profiles.filter(q=>q.start<=b&&q.end>=a).sort((m,n)=>KIND_ORDER.indexOf(m.kind)-KIND_ORDER.indexOf(n.kind)||m.start-n.start);
+ const fs=parseFloat(getComputedStyle(box).fontSize)||12,lanes=[],placed=[];
+ for(const q of list){
+  const x0=S.x(Math.max(a,q.start))*W,x1=Math.max(x0+(q.end>q.start?3:0),S.x(Math.min(b,q.end))*W),point=q.end-q.start<15;
+  const lab=q.name.length*fs*1.02+(point?16:10),inside=!point&&x1-x0>lab;let right=inside?x1:Math.max(x1,x0)+ (point?8:6)+lab,startAt=point?x0-6:x0,lf=false;
+  if(!inside&&right>W-2){lf=true;startAt=x0-lab-(point?8:6);right=x1+(point?6:0)}let li=lanes.findIndex(e=>e<startAt-8);if(li<0){li=lanes.length;lanes.push(0)}lanes[li]=right;
+  placed.push({q,x0,x1,li,point,inside,lf,startAt});
+ }
+ box.style.setProperty('--lanes',Math.max(lanes.length,1));
+ $('#chronoLanes').innerHTML=placed.map(({q,x0,x1,li,point,inside,lf,startAt})=>{
+  const on=(kind==='全部'||q.kind===kind)&&(year===null||q.start<=year&&q.end>=year);
+  return `<button class="cbar k${KIND_ORDER.indexOf(q.kind)}${point?' pt':''}${inside?' in':''}${lf?' lf':''}${q.name===selected?' sel':''}${on?'':' dim'}" data-name="${esc(q.name)}" title="${esc(q.name+' · '+q.period)}" style="--x:${(lf?startAt+(point?6:0):x0).toFixed(1)}px;--w:${point?0:(x1-x0).toFixed(1)}px;--l:${li}"><i></i><span>${esc(q.name)}</span></button>`}).join('');
+ $('#chronoEras').innerHTML=S.segs?S.segs.map(g=>`<span style="left:${(g.o*100).toFixed(2)}%;width:${(g.w*100).toFixed(2)}%"><b>${g.n}</b></span>`).join(''):'';
+ const tk=S.segs?(W<600?[-4000,-2000,0,1000,1911]:[-4000,-3000,-2000,-1000,0,500,1000,1368,1644,1911]):niceTicks(a,b);
+ $('#scale').innerHTML=tk.map(y=>`<span style="left:${(S.x(y)*100).toFixed(2)}%">${shortYear(y)}</span>`).join('');
+ const c=$('#chronoCursor');c.hidden=year===null;if(year!==null){c.style.left=(S.x(year)*100)+'%';c.querySelector('i').textContent=shortYear(year)}
+}
 function render(){
  if(!geo)return;
  try{sessionStorage.setItem('zj-culture-view',JSON.stringify({period,kind,year,selected}))}catch{}
@@ -49,11 +79,7 @@ function render(){
  renderDetail(p,visible);
  const [,a,b]=periods[period];$('#year').min=a;$('#year').max=b;$('#year').value=year??Math.round((a+b)/2);
  $('#yearLabel').textContent=year===null?periods[period][0]:shortYear(year);$('#year').setAttribute('aria-valuetext',year===null?'当前显示整段年代，移动滑块查看某一年':yearText(year));
- const tk=niceTicks(a,b);$('#scale').innerHTML=tk.map(y=>`<span style="left:${(y-a)/(b-a)*100}%">${shortYear(y)}</span>`).join('');$('#ticks').innerHTML=tk.map(y=>`<i style="left:${(y-a)/(b-a)*100}%"></i>`).join('');$('#axisName').textContent=p?p.name:'';$('#year').classList.toggle('idle',year===null);
- const l=p?Math.max(0,(p.start-a)/(b-a)*100):0,w=p?Math.max(0,(Math.min(b,p.end)-Math.max(a,p.start))/(b-a)*100):0;
- $('#axisBand').style.left=l+'%';$('#axisBand').style.width=w+'%';$('#axisBand').hidden=!p||w<=0;$('#axisBand').classList.toggle('flip',l>70);
- const tracks=profiles.filter(p=>p.start<=b&&p.end>=a&&(kind==='全部'||kind===p.kind));
- $('#tracks').innerHTML=tracks.map(p=>`<div class="track ${p.name===selected?'selected':''}"><button data-name="${esc(p.name)}">${esc(p.name)}</button><div class="lane"><button class="bar" data-name="${esc(p.name)}" aria-label="${esc(p.name+'：'+p.period)}" title="${esc(p.period)}" style="left:${Math.max(0,(p.start-a)/(b-a)*100)}%;width:${(Math.min(b,p.end)-Math.max(a,p.start))/(b-a)*100}%"></button></div></div>`).join('');
+ drawChrono(a,b,p);
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-name],[data-period],[data-kind],[data-key],[data-step],[data-reset]');if(!el)return;
@@ -72,6 +98,13 @@ $('#map').addEventListener('pointerleave',()=>{hoveredName='';if(selected)previe
 $('#map').addEventListener('click',e=>{const name=nearestMapProfile(e);if(name){e.preventDefault();e.stopPropagation();choose(name)}});
 $('#map').addEventListener('focusin',e=>{const g=e.target.closest('[data-name]');if(g)previewCulture(g.dataset.name)});
 $('#map').addEventListener('keydown',e=>{const g=e.target.closest('[data-name]');if(g&&['Enter',' '].includes(e.key)){e.preventDefault();choose(g.dataset.name);$('#regions .selected')?.focus({preventScroll:true})}});
+(()=>{const box=$('#chrono');let drag=false;
+ const at=e=>{const r=box.getBoundingClientRect();const t=(e.clientX-r.left)/r.width;const [a,b]=chronoRange;let y=Math.round((chronoScale?chronoScale.inv(t):a+t*(b-a))/10)*10;return Math.max(a,Math.min(b,y))};
+ const set=e=>{year=at(e);$('#yearLabel').textContent=shortYear(year);if(!yearFrame)yearFrame=requestAnimationFrame(()=>{yearFrame=0;render()})};
+ box.addEventListener('pointerdown',e=>{if(e.target.closest('.cbar'))return;drag=true;box.setPointerCapture(e.pointerId);set(e)});
+ box.addEventListener('pointermove',e=>{if(drag)set(e)});
+ const end=()=>{drag=false};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+ let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,120)});})();
 $('#year').addEventListener('input',e=>{year=+e.target.value;$('#yearLabel').textContent=shortYear(year);if(!yearFrame)yearFrame=requestAnimationFrame(()=>{yearFrame=0;render()})});$('#allTime').onclick=()=>{year=null;render()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.more-controls details[open]').forEach(d=>d.open=false)});
 document.querySelectorAll('.more-controls details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.more-controls details').forEach(other=>{if(other!==d)other.open=false})}));
