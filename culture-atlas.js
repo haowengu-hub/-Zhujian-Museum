@@ -43,24 +43,35 @@ function scaleFor(a,b){
  return {x,inv,segs};
 }
 let chronoScale=null,chronoRange=[-4500,1911];
+const KIND_SHORT={'考古文化':'文化','墓葬':'墓葬','同一原址':'遗址','窑口':'窑口','艺术群体':'画派'};
+let measureCtx=null;
+function textW(s,font){measureCtx=measureCtx||document.createElement('canvas').getContext('2d');measureCtx.font=font;return measureCtx.measureText(s).width}
 function drawChrono(a,b,sel){
- const box=$('#chrono'),W=box.clientWidth||800,S=scaleFor(a,b);chronoScale=S;chronoRange=[a,b];
- const list=profiles.filter(q=>q.start<=b&&q.end>=a).sort((m,n)=>KIND_ORDER.indexOf(m.kind)-KIND_ORDER.indexOf(n.kind)||m.start-n.start);
- const fs=parseFloat(getComputedStyle(box).fontSize)||12,lanes=[],placed=[];
- for(const q of list){
-  const x0=S.x(Math.max(a,q.start))*W,x1=Math.max(x0+(q.end>q.start?3:0),S.x(Math.min(b,q.end))*W),point=q.end-q.start<15;
-  const lab=q.name.length*fs*1.02+(point?16:10),inside=!point&&x1-x0>lab;let right=inside?x1:Math.max(x1,x0)+ (point?8:6)+lab,startAt=point?x0-6:x0,lf=false;
-  if(!inside&&right>W-2){lf=true;startAt=x0-lab-(point?8:6);right=x1+(point?6:0)}let li=lanes.findIndex(e=>e<startAt-8);if(li<0){li=lanes.length;lanes.push(0)}lanes[li]=right;
-  placed.push({q,x0,x1,li,point,inside,lf,startAt});
+ const box=$('#chrono'),lanesEl=$('#chronoLanes'),W=lanesEl.clientWidth||800,S=scaleFor(a,b);chronoScale=S;chronoRange=[a,b];
+ const cs=getComputedStyle(lanesEl),font=`300 ${cs.fontSize} ${cs.fontFamily}`,lh=parseFloat(getComputedStyle(box).getPropertyValue('--lh'))||18,gap=lh*.7;
+ let y=0;const rows=[],groups=[];
+ for(const k of KIND_ORDER){
+  const list=profiles.filter(q=>q.kind===k&&q.start<=b&&q.end>=a).sort((m,n)=>m.start-n.start||m.end-n.end);if(!list.length)continue;
+  const lanes=[];const g0=y;
+  for(const q of list){
+   const x0=S.x(Math.max(a,q.start))*W,x1=S.x(Math.min(b,q.end))*W,point=q.end-q.start<15,lw=textW(q.name,font)+10;
+   const bl=point?x0-5:x0,br=point?x0+5:x1,opts=[[bl,br+lw,false],[bl-lw,br,true]].filter(o=>o[0]>=-2&&o[1]<=W+2);if(!opts.length)opts.push([bl,br+lw,false]);
+   const free=(ln,l,r)=>ln.every(([s,e])=>r+10<s||l>e+10);let li=-1,lf=false;
+   for(let i=0;i<lanes.length&&li<0;i++)for(const o of opts)if(free(lanes[i],o[0],o[1])){li=i;lf=o[2];break}
+   if(li<0){li=lanes.length;lanes.push([]);lf=opts[0][2]}
+   const o=opts.find(o=>o[2]===lf);lanes[li].push([o[0],o[1]]);
+   rows.push({q,x0,x1,point,lf,top:g0+li*lh});
+  }
+  groups.push({k,top:g0,h:lanes.length*lh});y=g0+lanes.length*lh+gap;
  }
- box.style.setProperty('--lanes',Math.max(lanes.length,1));
- $('#chronoLanes').innerHTML=placed.map(({q,x0,x1,li,point,inside,lf,startAt})=>{
+ box.style.setProperty('--ch',(y-gap)+'px');
+ lanesEl.innerHTML=groups.map(g=>`<em class="cgroup" style="top:${g.top}px;height:${g.h}px"><b>${KIND_SHORT[g.k]}</b></em>`).join('')+rows.map(({q,x0,x1,point,lf,top})=>{
   const on=(kind==='全部'||q.kind===kind)&&(year===null||q.start<=year&&q.end>=year);
-  return `<button class="cbar k${KIND_ORDER.indexOf(q.kind)}${point?' pt':''}${inside?' in':''}${lf?' lf':''}${q.name===selected?' sel':''}${on?'':' dim'}" data-name="${esc(q.name)}" title="${esc(q.name+' · '+q.period)}" style="--x:${(lf?startAt+(point?6:0):x0).toFixed(1)}px;--w:${point?0:(x1-x0).toFixed(1)}px;--l:${li}"><i></i><span>${esc(q.name)}</span></button>`}).join('');
+  return `<button class="cbar k${KIND_ORDER.indexOf(q.kind)}${point?' pt':''}${lf?' lf':''}${q.name===selected?' sel':''}${on?'':' dim'}" data-name="${esc(q.name)}" title="${esc(q.name+' · '+q.period)}" style="top:${top}px;${lf?`right:${(W-(point?x0:x1)).toFixed(1)}px`:`left:${x0.toFixed(1)}px`};--w:${point?0:Math.max(2,x1-x0).toFixed(1)}px"><i></i><span>${esc(q.name)}</span></button>`}).join('');
  $('#chronoEras').innerHTML=S.segs?S.segs.map(g=>`<span style="left:${(g.o*100).toFixed(2)}%;width:${(g.w*100).toFixed(2)}%"><b>${g.n}</b></span>`).join(''):'';
  const tk=S.segs?(W<600?[-4000,-2000,0,1000,1911]:[-4000,-3000,-2000,-1000,0,500,1000,1368,1644,1911]):niceTicks(a,b);
  $('#scale').innerHTML=tk.map(y=>`<span style="left:${(S.x(y)*100).toFixed(2)}%">${shortYear(y)}</span>`).join('');
- const c=$('#chronoCursor');c.hidden=year===null;if(year!==null){c.style.left=(S.x(year)*100)+'%';c.querySelector('i').textContent=shortYear(year)}
+ const c=$('#chronoCursor');c.hidden=year===null;if(year!==null){c.style.left=`calc(var(--gut) + (100% - var(--gut)) * ${S.x(year).toFixed(4)})`;c.querySelector('i').textContent=shortYear(year)}
 }
 function render(){
  if(!geo)return;
@@ -99,7 +110,7 @@ $('#map').addEventListener('click',e=>{const name=nearestMapProfile(e);if(name){
 $('#map').addEventListener('focusin',e=>{const g=e.target.closest('[data-name]');if(g)previewCulture(g.dataset.name)});
 $('#map').addEventListener('keydown',e=>{const g=e.target.closest('[data-name]');if(g&&['Enter',' '].includes(e.key)){e.preventDefault();choose(g.dataset.name);$('#regions .selected')?.focus({preventScroll:true})}});
 (()=>{const box=$('#chrono');let drag=false;
- const at=e=>{const r=box.getBoundingClientRect();const t=(e.clientX-r.left)/r.width;const [a,b]=chronoRange;let y=Math.round((chronoScale?chronoScale.inv(t):a+t*(b-a))/10)*10;return Math.max(a,Math.min(b,y))};
+ const at=e=>{const r=$('#chronoLanes').getBoundingClientRect();const t=(e.clientX-r.left)/r.width;const [a,b]=chronoRange;let y=Math.round((chronoScale?chronoScale.inv(t):a+t*(b-a))/10)*10;return Math.max(a,Math.min(b,y))};
  const set=e=>{year=at(e);$('#yearLabel').textContent=shortYear(year);if(!yearFrame)yearFrame=requestAnimationFrame(()=>{yearFrame=0;render()})};
  box.addEventListener('pointerdown',e=>{if(e.target.closest('.cbar'))return;drag=true;box.setPointerCapture(e.pointerId);set(e)});
  box.addEventListener('pointermove',e=>{if(drag)set(e)});
