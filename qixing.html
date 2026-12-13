@@ -220,7 +220,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const KIND={transfer:['换了材质','#c9a66b'],revive:['仿商周青铜古器','#d0574a'],west:['外销器','#85a8b8']};
 const icon=k=>`<svg viewBox="0 0 24 24"><path d="${IC[k]||IC.vase}"/></svg>`;
 let D,BY={},KIDS={},scale=.46,minS=.2,cur=null,curCol=null,Y0=0,BW=0,BH=0;
-fetch('qx/data.json?v=20261213b').then(r=>r.json()).then(d=>{D=d;build();scale=innerWidth<760?.34:.46;layout();const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('t-'))openCol(h.slice(2));else if(BY[h])select(h,true)});
+fetch('qx/data.json?v=20261214a').then(r=>r.json()).then(d=>{D=d;build();scale=innerWidth<760?.34:.46;layout();const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('t-'))openCol(h.slice(2));else if(BY[h])select(h,true)});
 function build(){Y0=D.now[0]-30;BW=D.W;BH=D.H-Y0;
  board.style.width=BW+'px';board.style.height=BH+'px';board.style.backgroundImage='url(qx/bg.jpg?v=20261213b)';board.style.backgroundSize=`${D.W}px ${D.H}px`;board.style.backgroundPosition=`0 ${-Y0}px`;
  lk.setAttribute('viewBox',`0 0 ${BW} ${BH}`);
@@ -229,7 +229,7 @@ function build(){Y0=D.now[0]-30;BW=D.W;BH=D.H-Y0;
  D.bands.forEach(b=>{h+=`<div class="shelf" style="left:140px;width:${D.W-200}px;top:${Y(b.yb)}px"></div>`});
  h+=`<div class="shelf" style="left:140px;width:${D.W-200}px;top:${Y(D.now[1])}px;background:rgba(201,166,107,.32)"></div>`;
  D.lanes.forEach(l=>{const c=COL[l.t]||['','vase',''];h+=`<button class="now" type="button" data-t="${l.t}" style="left:${l.la}px;width:${l.lb-l.la}px;top:${Y(D.now[0])+22}px">${icon(c[1])}<span>${esc(c[0])}</span></button>`});
- D.objs.forEach(o=>{h+=`<button class="ob${o.par?'':' first'}" data-k="${o.key}" style="left:${o.cx-o.w/2}px;top:${Y(o.by-o.h)}px;width:${o.w}px;height:${o.h}px" aria-label="${esc(o.name)}"><img src="qx/${o.key}.webp" alt="" loading="lazy" decoding="async"></button><span class="nm" data-k="${o.key}" style="left:${o.cx}px;top:${Y(o.by+24)}px">${esc(o.name.length>8?o.name.slice(0,7)+'…':o.name)}</span>`});
+ D.objs.forEach(o=>{h+=`<button class="ob${o.par?'':' first'}" data-k="${o.key}" style="left:${o.cx-o.w/2}px;top:${Y(o.by-o.h)}px;width:${o.w}px;height:${o.h}px" aria-label="${esc(o.name)}"><img src="qx/${o.key}.webp?v=20261214a" alt="" loading="lazy" decoding="async"></button><span class="nm" data-k="${o.key}" style="left:${o.cx}px;top:${Y(o.by+24)}px">${esc(o.name.length>8?o.name.slice(0,7)+'…':o.name)}</span>`});
  NOTES.forEach(n=>{const o=D.objs.find(o=>o.name===n.at);if(!o)return;n.key=o.key;h+=`<button class="note" data-n="${n.n}" style="left:${o.cx+o.w/2+14}px;top:${Y(o.by-o.h)}px" aria-label="${esc(n.t)}">${n.n}</button>`});
  board.insertAdjacentHTML('beforeend',h);
  let p='';D.objs.forEach(o=>{if(!o.par)return;const q=BY[o.par],xa=q.cx,ya=Y(q.by-q.h-8),xb=o.cx,yb=Y(o.by+12),my=(ya+yb)/2;p+=`<path class="${o.kind}" data-k="${o.key}" data-p="${q.key}" d="M${xa} ${ya}C${xa} ${my} ${xb} ${my} ${xb} ${yb}"/>`});lk.innerHTML=p;
@@ -249,7 +249,7 @@ stage.addEventListener('touchend',e=>{if(e.touches.length<2)pin=null});
 function chain(k){const s=new Set([k]);let p=BY[k].par;while(p){s.add(p);p=BY[p].par}const q=[k];while(q.length){const c=q.pop();(KIDS[c]||[]).forEach(x=>{s.add(x);q.push(x)})}return s}
 function mark(keys,curKey,cols){board.classList.add('sel');board.querySelectorAll('.ob,.nm').forEach(n=>n.classList.toggle('on',keys.has(n.dataset.k)));board.querySelectorAll('.now').forEach(n=>n.classList.toggle('on',!!cols&&cols.has(n.dataset.t)));board.querySelectorAll('.ob').forEach(n=>n.classList.toggle('cur',n.dataset.k===curKey));lk.querySelectorAll('path').forEach(p=>p.classList.toggle('on',keys.has(p.dataset.k)&&keys.has(p.dataset.p)))}
 function unmark(){board.classList.remove('sel');board.querySelectorAll('.on,.cur').forEach(n=>n.classList.remove('on','cur'));colbar.querySelectorAll('.cl').forEach(n=>n.classList.remove('on'))}
-function mini(k){const o=BY[k];return `<button type="button" data-go="${k}"><img src="qx/${k}.webp" alt=""><span>${esc(o.name)}<br><em>${esc(o.era)}</em></span></button>`}
+function mini(k){const o=BY[k];return `<button type="button" data-go="${k}"><img src="qx/${k}.webp?v=20261214a" alt=""><span>${esc(o.name)}<br><em>${esc(o.era)}</em></span></button>`}
 function select(k,scroll){stopMorph();curCol=null;const o=BY[k];cur=k;mark(chain(k),k);board.querySelectorAll('.note').forEach(n=>n.classList.remove('on'));colbar.querySelectorAll('.cl').forEach(n=>n.classList.remove('on'));
  const p=o.par&&BY[o.par],kids=KIDS[k]||[],kd=KIND[o.kind];
  card.innerHTML=`<button class="x" type="button" aria-label="关闭">×</button><img class="ph" src="img/h/${o.cover}.webp" alt=""><h2>${esc(o.name)}</h2><div class="mt">${esc(o.era)}${o.mus?' · '+esc(o.mus):''}<br>器型：<button type="button" data-col="${esc(o.type)}">${esc(o.type)}</button> · ${esc(o.cat)}</div>`+
@@ -276,7 +276,7 @@ function openCol(t){const l=D.lanes.find(l=>l.t===t);if(!l)return;stopMorph();cu
  requestAnimationFrame(()=>startMorph(list))}
 function startMorph(list){const box=card.querySelector('.morph');if(!box)return;const cv=box.querySelector('canvas'),cap=box.querySelector('.cap');const dpr=Math.min(2,devicePixelRatio||1);
  const W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
- const ims=list.map(o=>{const i=new Image();i.src=`qx/${o.key}.webp`;return i});
+ const ims=list.map(o=>{const i=new Image();i.src=`qx/${o.key}.webp?v=20261214a`;return i});
  const fitOf=o=>{const hh=(H-54)*.92;let w=hh*o.ar,h=hh;if(w>W*.84){w=W*.84;h=w/o.ar}return {w,h,x:(W-w)/2,y:H-54-h}};
  const pts=(o,f)=>o.ct.map(([u,v])=>[f.x+u*f.w,f.y+v*f.h]);
  const capOf=o=>`<b>${esc(o.era)}</b>${esc(o.name)}`;

@@ -1201,7 +1201,7 @@ function setView(v,animate){
   if(v==='home'){showHome();return}
   const wasHome=homeOn;homeOn=false;$('#home').hidden=true;if(v!=='map'&&v!=='galaxy')renderPref(v);if(wasHome)animate=false;
   if(v==='map'||v==='galaxy'||v==='scroll'||v==='qixing'){history.replaceState(null,'','#'+v);mapOn=true;stopTour();syncNav(v);try{localStorage.setItem('zj-hall',v)}catch(e){}
-    if(!order.length)layout(false);hall.hidden=true;$('#rail').hidden=true;$('#mapv').hidden=false;const FR={map:['#xj','xingji.html?v=20261201c'],galaxy:['#gxf','galaxy.html?v=20261201c'],scroll:['#cjf','changjuan.html?v=20261213a'],qixing:['#qxf','qixing.html?v=20261213b']};Object.keys(FR).forEach(k=>$(FR[k][0]).hidden=k!==v);const f=$(FR[v][0]);if(!f.getAttribute('src'))f.src=FR[v][1];return}
+    if(!order.length)layout(false);hall.hidden=true;$('#rail').hidden=true;$('#mapv').hidden=false;const FR={map:['#xj','xingji.html?v=20261201c'],galaxy:['#gxf','galaxy.html?v=20261201c'],scroll:['#cjf','changjuan.html?v=20261213a'],qixing:['#qxf','qixing.html?v=20261214a']};Object.keys(FR).forEach(k=>$(FR[k][0]).hidden=k!==v);const f=$(FR[v][0]);if(!f.getAttribute('src'))f.src=FR[v][1];return}
   if(!['color','category','craft','culture','era','museum'].includes(v))v='color';
   const wasMap=mapOn;mapOn=false;$('#mapv').hidden=true;hall.hidden=false;$('#rail').hidden=false;
   view=v;history.replaceState(null,'','#'+v);
