@@ -240,3 +240,10 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
  html,body{height:auto}
  .atlas-shell{height:auto;min-height:100dvh;overflow:visible;grid-template-rows:auto minmax(calc(560px*var(--s)),calc(100dvh - 150px)) auto}
 }
+
+/* 手机：地图 → 详情 → 时间轴，依次往下；时间轴不再贴底压住地图（2026-12-13） */
+@media(max-width:760px){
+ .timefolio{position:static;order:3}
+ .chrono{cursor:default}
+ .cbar{min-height:24px}
+}

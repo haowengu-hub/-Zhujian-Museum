@@ -96,7 +96,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('[data-name],[data-period],[data-kind],[data-key],[data-step],[data-reset]');if(!el)return;
  if(el.dataset.period!==undefined){period=+el.dataset.period;year=null;render()}
  else if(el.dataset.kind){kind=el.dataset.kind;render()}
- else if(el.dataset.name){const p=profiles.find(p=>p.name===el.dataset.name);if(year!==null&&(year<p.start||year>p.end))year=null;choose(p.name);document.querySelectorAll('.more-controls details').forEach(d=>d.open=false)}
+ else if(el.dataset.name){const p=profiles.find(p=>p.name===el.dataset.name);if(year!==null&&(year<p.start||year>p.end))year=null;choose(p.name);document.querySelectorAll('.more-controls details').forEach(d=>d.open=false);if(el.closest('#chrono')&&matchMedia('(max-width:760px)').matches)scrollTo({top:0,behavior:'smooth'})}
  else if(el.dataset.key){parent.postMessage({zjCultureOpen:el.dataset.key},location.origin)}
  else if(el.dataset.step){const ps=currentProfiles(),i=ps.findIndex(p=>p.name===selected);if(ps.length)choose(ps[(i+ +el.dataset.step+ps.length)%ps.length].name)}
  else if(el.dataset.reset){year=null;render()}
@@ -112,9 +112,10 @@ $('#map').addEventListener('keydown',e=>{const g=e.target.closest('[data-name]')
 (()=>{const box=$('#chrono');let drag=false;
  const at=e=>{const r=$('#chronoLanes').getBoundingClientRect();const t=(e.clientX-r.left)/r.width;const [a,b]=chronoRange;let y=Math.round((chronoScale?chronoScale.inv(t):a+t*(b-a))/10)*10;return Math.max(a,Math.min(b,y))};
  const set=e=>{year=at(e);$('#yearLabel').textContent=shortYear(year);if(!yearFrame)yearFrame=requestAnimationFrame(()=>{yearFrame=0;render()})};
- box.addEventListener('pointerdown',e=>{if(e.target.closest('.cbar'))return;drag=true;box.setPointerCapture(e.pointerId);set(e)});
- box.addEventListener('pointermove',e=>{if(drag)set(e)});
- const end=()=>{drag=false};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+ let t0=null;
+ box.addEventListener('pointerdown',e=>{if(e.target.closest('.cbar'))return;if(e.pointerType==='touch'){t0={x:e.clientX,y:e.clientY};return}drag=true;box.setPointerCapture(e.pointerId);set(e)});
+ box.addEventListener('pointermove',e=>{if(t0&&!drag){const dx=e.clientX-t0.x,dy=e.clientY-t0.y;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){drag=true;try{box.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>8)t0=null}if(drag)set(e)});
+ const end=e=>{if(t0&&!drag&&e.type==='pointerup'&&Math.hypot(e.clientX-t0.x,e.clientY-t0.y)<8)set(e);drag=false;t0=null};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
  let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,120)});})();
 $('#year').addEventListener('input',e=>{year=+e.target.value;$('#yearLabel').textContent=shortYear(year);if(!yearFrame)yearFrame=requestAnimationFrame(()=>{yearFrame=0;render()})});$('#allTime').onclick=()=>{year=null;render()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.more-controls details[open]').forEach(d=>d.open=false)});

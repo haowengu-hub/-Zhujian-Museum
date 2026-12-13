@@ -656,6 +656,118 @@ body.home-on .top{display:none}
 .about .amuse p{font-size:1.02em;line-height:2;color:var(--ink,#d8cfbf);margin:0 0 .9em;max-width:38em}
 .about .amuse{margin-bottom:clamp(28px,4vh,56px)}
 </style>
+<style id="mstyle">/* ===== 手机端：像原生应用一样（2026-12-13）。只作用于窄屏 / 触屏，电脑端不受影响 ===== */
+html{-webkit-tap-highlight-color:transparent}
+@media(hover:none),(pointer:coarse){
+  html,body{overscroll-behavior:none}
+  button,a,[role=button],.door,.chip,.pic{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  button:active,.door:active,.chip:active,.mrow:active{opacity:.62;transition:opacity 0s}
+}
+.mtab,.msheet,.mback,.msrch,.mcount{display:none}
+@media(max-width:760px){
+  :root{--tabh:calc(56px + env(safe-area-inset-bottom,0px))}
+  html,body{height:100%}
+  .app{height:calc(100% - var(--tabh))}
+  /* —— 顶栏：印章 + 页名，右侧搜索 / 漫游 —— */
+  html body .top{flex-wrap:nowrap;align-items:center;gap:4px;min-height:52px;padding:calc(env(safe-area-inset-top,0px) + 4px) 6px 4px 12px;border-bottom:1px solid var(--line2,#1d1914)}
+  html body .top .brand{gap:0;min-height:44px;padding-right:4px}
+  html body .top .brand .bk{display:none}
+  html body .top .brand img{width:22px}
+  html body .top .vname{flex:1;min-width:0;font-family:var(--f-display);font-size:17px;font-weight:500;letter-spacing:.14em;color:var(--paper);padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body .top .tools{margin-left:auto;gap:0;flex:none}
+  html body .top .tools .search,html body .top .tools .count{display:none}
+  html body .top .tourb{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;justify-content:center}
+  html body .top .tourb svg{width:14px;height:14px}
+  html body .top .tourb[aria-pressed=true]{color:var(--gilt)}
+  body:not(.m-hall) .top .tourb{display:none}
+  .msrch{display:grid;place-items:center;width:44px;height:44px;color:var(--paper)}
+  .msrch svg{width:20px;height:20px}
+  /* 展厅的五种看法：第二行，可横滑 */
+  html body .halls{display:none}
+  html body.m-hall .halls{display:flex;order:5;position:absolute;left:0;right:0;top:100%;margin:0;padding:0 8px;gap:0;background:var(--void);border-bottom:1px solid var(--line2,#1d1914);overflow-x:auto;scrollbar-width:none}
+  html body.m-hall .halls::-webkit-scrollbar{display:none}
+  html body.m-hall .halls>button{display:none}
+  html body.m-hall .halls .hsub{display:flex;border:0;margin:0;padding:0;gap:0}
+  html body.m-hall .halls .hsub button{font-size:15px;letter-spacing:.1em;padding:11px 14px 12px;min-height:44px}
+  html body.m-hall .halls .hsub button::after{left:14px;right:14px;bottom:4px}
+  html body.m-hall .hall{margin-top:45px}
+  /* 展厅底部导览条：更好抓 */
+  html body .rail{padding:4px 16px 6px}
+  html body .rail .rtop{min-height:36px;align-items:center}
+  html body .rail .rtop button{min-height:36px;padding:0 6px}
+  html body .rail .line{height:30px}
+  /* —— 底部标签栏 —— */
+  .mtab{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:75;height:var(--tabh);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));background:rgba(9,8,7,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(236,227,210,.09)}
+  .mtab button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#7d7366;font-size:11px;letter-spacing:.12em;font-family:var(--f-display)}
+  .mtab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+  .mtab button[aria-current=page]{color:var(--paper)}
+  .mtab button[aria-current=page] svg{stroke:var(--gilt)}
+  body.m-full .mtab{display:none}
+  body.m-full .app{height:100%}
+  /* —— 底部弹出面板 —— */
+  .mback{display:block;position:fixed;inset:0;z-index:76;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+  .mback.on{opacity:1;pointer-events:auto}
+  .msheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:77;max-height:78svh;overflow-y:auto;overscroll-behavior:contain;background:#100e0c;border-radius:16px 16px 0 0;border-top:1px solid rgba(236,227,210,.1);padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+  .msheet.on{transform:none}
+  .msheet .grab{display:block;width:38px;height:4px;border-radius:2px;background:#3a332b;margin:4px auto 10px}
+  .msheet h4{margin:4px 20px 6px;font:500 13px var(--f-body);letter-spacing:.16em;color:var(--dim)}
+  .mrow{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:8px 20px;text-align:left;border-bottom:1px solid rgba(236,227,210,.06)}
+  .mrow b{font:500 17px var(--f-display);letter-spacing:.1em;color:var(--paper)}
+  .mrow span{font-size:12.5px;color:var(--dim);line-height:1.5}
+  .mrow .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+  .mrow .ar{color:#5f574c;font-size:18px}
+  .mrow[aria-current=page] b{color:var(--gilt)}
+  /* 全部展区：改成底部面板 */
+  html body .toc{position:fixed;left:0;right:0;bottom:0;z-index:77;max-height:70svh;border-radius:16px 16px 0 0;border-top:1px solid rgba(236,227,210,.1);background:#100e0c;box-shadow:0 -18px 40px rgba(0,0,0,.6);padding-bottom:env(safe-area-inset-bottom,0px)}
+  html body .toc::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:#3a332b;margin:10px auto 0}
+  html body .tocin{grid-template-columns:1fr 1fr;gap:0 18px;padding:8px 18px 16px}
+  html body .tocin button{min-height:48px;align-items:center;font-size:16px}
+  /* —— 搜索（全屏） —— */
+  .msearchv{position:fixed;inset:0;z-index:79;background:var(--void);display:flex;flex-direction:column;transform:translateY(8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
+  .msearchv.on{opacity:1;transform:none;pointer-events:auto}
+  .msearchv .sh{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 8px 14px;border-bottom:1px solid rgba(236,227,210,.08)}
+  .msearchv .sh label{flex:1;display:flex;align-items:center;gap:8px;background:#17140f;border-radius:10px;padding:0 12px;height:40px}
+  .msearchv .sh svg{width:16px;height:16px;flex:none;color:var(--dim)}
+  .msearchv input{flex:1;min-width:0;height:40px;background:none;border:0;outline:none;color:var(--paper);font:16px var(--f-body)}
+  .msearchv .sx{min-width:52px;height:44px;color:var(--paper);font-size:15px}
+  .msearchv .sr{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}
+  .msearchv .sr .mrow img{width:48px;height:48px;object-fit:cover;flex:none;border-radius:2px;background:#1a1612}
+  .msearchv .sr .mrow b{font-size:16px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .msearchv .note{padding:28px 20px;color:var(--dim);font-size:14px;line-height:1.8}
+  .msearchv .hot{display:flex;flex-wrap:wrap;gap:10px;padding:4px 20px}
+  .msearchv .hot button{padding:8px 14px;border:1px solid rgba(236,227,210,.14);border-radius:999px;font-size:14px;color:#cfc5b3}
+  /* —— 色谱：留出底栏 —— */
+  html body .atlas{bottom:var(--tabh)}
+  .chip .cc::after{content:"再点一下进入";position:absolute;left:0;right:0;bottom:0;padding:14px 6px 6px;font-size:11px;letter-spacing:.1em;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.7));opacity:0;transition:opacity .25s}
+  .chip.armed .cc img{opacity:1}.chip.armed .cc::after{opacity:1}
+  /* —— 文脉：切换按钮不再压住内容 —— */
+  html body #cultureSwitch{position:absolute;top:var(--toph,57px);right:0;left:0;justify-content:center;gap:0;padding:0;background:var(--void);border-bottom:1px solid var(--line2,#1d1914);z-index:16}
+  html body #cultureSwitch button{flex:1;max-width:180px;min-height:44px;font-size:14px;letter-spacing:.14em;padding:0;border-bottom-width:2px}
+  html body.m-cul .hall,html body.m-cul #cultureAtlas{margin-top:45px}
+  /* —— 文物详情：相册式 —— */
+  html body .lb{display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#000;will-change:transform}
+  html body .lb .stage{display:block;position:relative;height:min(74svh,calc(100vw * 1.35));padding:0;background:#000}
+  html body .lb .view{position:absolute;inset:0;touch-action:pan-y;cursor:default}
+  html body .lb .view.mz{touch-action:none}
+  html body .lb .view img{transition:opacity .35s}
+  html body .lb .view img.mlive{transition:none}
+  html body .lb .view img.mslide{transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .35s}
+  html body .lb .nav,html body .lb .film{display:none}
+  .mcount{display:block;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.5);font:12px var(--f-body);letter-spacing:.08em;color:#e8dfcd;font-variant-numeric:tabular-nums;pointer-events:none}
+  .mcount[hidden]{display:none}
+  html body .lb .side{border:0;overflow:visible;padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 28px);gap:16px;background:#080706}
+  html body .lb .side .tp{position:static}
+  html body .lb .close{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:6;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  html body .lb .side h3{font-size:23px}
+  html body .lb .step{position:static;margin-top:8px}
+  html body .lb .step button{min-height:56px}
+  html body .lb .f dd button,html body .lb .pact button{min-height:36px}
+  .lb.mpull{transition:none!important}
+  /* 关于、首页：滚动时不带动整页 */
+  html body .home,html body .about,html body .atlas,html body .mapv{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+  html body .home{padding-bottom:28px}
+}
+</style>
 <div class="app">
   <div class="top">
     <button class="brand" type="button" title="回到主页"><i class="bk" aria-hidden="true">‹</i><img src="assets/seal.png" alt=""><span>竹间光影</span></button><span class="vname" id="vname"></span>
@@ -1086,7 +1198,7 @@ function setView(v,animate){
   if(v==='home'){showHome();return}
   const wasHome=homeOn;homeOn=false;$('#home').hidden=true;if(v!=='map'&&v!=='galaxy')renderPref(v);if(wasHome)animate=false;
   if(v==='map'||v==='galaxy'||v==='scroll'){history.replaceState(null,'','#'+v);mapOn=true;stopTour();syncNav(v);try{localStorage.setItem('zj-hall',v)}catch(e){}
-    if(!order.length)layout(false);hall.hidden=true;$('#rail').hidden=true;$('#mapv').hidden=false;const FR={map:['#xj','xingji.html?v=20261201c'],galaxy:['#gxf','galaxy.html?v=20261201c'],scroll:['#cjf','changjuan.html?v=20261201c']};Object.keys(FR).forEach(k=>$(FR[k][0]).hidden=k!==v);const f=$(FR[v][0]);if(!f.getAttribute('src'))f.src=FR[v][1];return}
+    if(!order.length)layout(false);hall.hidden=true;$('#rail').hidden=true;$('#mapv').hidden=false;const FR={map:['#xj','xingji.html?v=20261201c'],galaxy:['#gxf','galaxy.html?v=20261201c'],scroll:['#cjf','changjuan.html?v=20261213a']};Object.keys(FR).forEach(k=>$(FR[k][0]).hidden=k!==v);const f=$(FR[v][0]);if(!f.getAttribute('src'))f.src=FR[v][1];return}
   if(!['color','category','craft','culture','era','museum'].includes(v))v='color';
   const wasMap=mapOn;mapOn=false;$('#mapv').hidden=true;hall.hidden=false;$('#rail').hidden=false;
   view=v;history.replaceState(null,'','#'+v);
@@ -1103,7 +1215,7 @@ function setCultureMode(mode){
   if(view!=='culture'||homeOn)return;const on=mode==='atlas';history.replaceState(null,'',on?'#culture-atlas':'#culture');mapOn=on;stopTour();
   $('#cultureAtlas').hidden=!on;hall.hidden=on;$('#rail').hidden=on;$('#toc').hidden=true;
   $('#cultureSwitch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-  if(on){const f=$('#cultureFrame');if(!f.getAttribute('src'))f.src='culture-atlas.html?v=20261201c'}else layout(false);
+  if(on){const f=$('#cultureFrame');if(!f.getAttribute('src'))f.src='culture-atlas.html?v=20261213a'}else layout(false);
 }
 $('#cultureSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)setCultureMode(b.dataset.mode)});
 addEventListener('message',e=>{const f=$('#cultureFrame');if(e.origin!==location.origin||e.source!==f.contentWindow||!e.data?.zjCultureOpen)return;const o=D.find(o=>o.key===e.data.zjCultureOpen);if(o)openLB(o)});
@@ -1520,6 +1632,183 @@ addEventListener('message',e=>{const cj=document.getElementById('cjf');if(cj&&e.
   if(cj&&e.source===cj.contentWindow&&e.data&&['era','color','category','craft','museum'].includes(e.data.zjGo)){setView(e.data.zjGo,true);return}
   const f=[document.getElementById('xj'),cj].find(x=>x&&e.source===x.contentWindow);if(!f||!e.data||!e.data.zjOpen)return;const o=(typeof order!=='undefined'&&order.find?order.find(x=>x.key===e.data.zjOpen):null)||D.find(x=>x.key===e.data.zjOpen);if(o)openLB(o)});
 const go=()=>{setView(init==='spectrum'?'home':init,false);if(init==='spectrum')openAtlas();const m=h.match(/^o(\d+)$/);if(m){const o=D.find(o=>o.no===+m[1]);if(o)setTimeout(()=>openLB(o),300)}};
+/*M:BEGIN*//* ===== 手机端：像原生应用一样（2026-12-13）===== */
+(()=>{
+const MQ=matchMedia('(max-width:760px)'),TQ=matchMedia('(hover:none),(pointer:coarse)');
+const isM=()=>MQ.matches,isT=()=>TQ.matches;
+const HALLS=['color','category','craft','era','museum'];
+const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+
+/* —— 触屏上去掉“悬停”样式：手指点过之后不再粘着高亮 —— */
+function stripHover(doc){if(!doc)return;const walk=list=>{for(let i=list.length-1;i>=0;i--){const r=list[i];
+    if(r.cssRules&&!r.selectorText){try{walk(r.cssRules)}catch(e){}continue}
+    if(!r.selectorText||!r.selectorText.includes(':hover'))continue;
+    const keep=r.selectorText.split(/,(?![^(]*\))/).filter(s=>!s.includes(':hover'));
+    try{if(keep.length)r.selectorText=keep.join(',');else list===r.parentStyleSheet?.cssRules?r.parentStyleSheet.deleteRule(i):r.parentRule.deleteRule(i)}catch(e){}}};
+  for(const s of doc.styleSheets){try{walk(s.cssRules)}catch(e){}}}
+if(isT()){stripHover(document);document.fonts&&document.fonts.ready.then(()=>stripHover(document));
+  document.querySelectorAll('iframe').forEach(f=>f.addEventListener('load',()=>{try{const d=f.contentDocument;stripHover(d);setTimeout(()=>stripHover(d),1500)}catch(e){}}))}
+
+/* —— 顶栏：搜索按钮 —— */
+const tools=document.querySelector('.top .tools');
+const sbtn=document.createElement('button');sbtn.className='msrch';sbtn.type='button';sbtn.setAttribute('aria-label','搜索');
+sbtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+tools.insertBefore(sbtn,tools.firstChild);
+
+/* —— 底部标签栏 —— */
+const tab=document.createElement('nav');tab.className='mtab';tab.setAttribute('aria-label','主导航');
+const TABS=[['home','首页',svg('<path d="M4 11l8-6 8 6v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/>')],
+  ['hall','展厅',svg('<rect x="3.5" y="5" width="7" height="14"/><rect x="13.5" y="5" width="7" height="9"/><path d="M13.5 18.5h7"/>')],
+  ['map','行迹',svg('<path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>')],
+  ['galaxy','星河',svg('<path d="M12 3.5l2.3 5.4 5.7.5-4.3 3.8 1.3 5.6L12 15.9l-5 2.9 1.3-5.6L4 9.4l5.7-.5z"/>')],
+  ['more','更多',svg('<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>')]];
+tab.innerHTML=TABS.map(([k,n,i])=>`<button type="button" data-t="${k}">${i}<span>${n}</span></button>`).join('');
+document.body.appendChild(tab);
+
+/* —— 面板：更多 / 搜索 —— */
+const back=document.createElement('div');back.className='mback';document.body.appendChild(back);
+const more=document.createElement('div');more.className='msheet';more.setAttribute('role','dialog');more.setAttribute('aria-label','更多');document.body.appendChild(more);
+const doorText=k=>{const d=document.querySelector(`#hlist [data-door="${k}"]`)||document.querySelector(`#hlist [data-go="${k}"]`);const em=d&&d.querySelector('em');return em?em.textContent.trim():''};
+function renderMore(){const cur=curTab.sub;const R=[['spectrum','竹间色谱'],['culture-atlas','文脉'],['scroll','八千年长卷'],['about','关于竹间浑人']];
+  more.innerHTML='<i class="grab"></i>'+R.map(([k,n])=>{const s=doorText(k==='culture-atlas'?'culture':k);return `<button class="mrow" type="button" data-go="${k}"${cur===k?' aria-current="page"':''}><span class="tx"><b>${n}</b>${s?`<span>${esc(s)}</span>`:''}</span><i class="ar">›</i></button>`}).join('')}
+const srch=document.createElement('div');srch.className='msearchv';srch.setAttribute('role','dialog');srch.setAttribute('aria-label','搜索');
+srch.innerHTML='<div class="sh"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" enterkeyhint="search" autocomplete="off" placeholder="寻一件器物"></label><button class="sx" type="button">取消</button></div><div class="sr"></div>';
+document.body.appendChild(srch);
+const sIn=srch.querySelector('input'),sRes=srch.querySelector('.sr');
+function runSearch(){const q=sIn.value.trim().toLowerCase();if(!q){sRes.innerHTML='';return}
+  const terms=q.split(/\s+/);const hit=D.filter(o=>terms.every(t=>o.q.includes(t))).slice(0,120);
+  sRes.innerHTML=hit.length?hit.map(o=>`<button class="mrow" type="button" data-k="${esc(o.key)}"><img loading="lazy" alt="" src="${thumbSrc(o,o.cover[0])}"><span class="tx"><b>${esc(o.name)}</b><span>${esc([o.era,o.mus||o.ex].filter(Boolean).join(' · '))}</span></span></button>`).join(''):'<p class="note">没有找到这件文物</p>'}
+let sqt;sIn.addEventListener('input',()=>{clearTimeout(sqt);sqt=setTimeout(runSearch,120)});
+sIn.addEventListener('keydown',e=>{if(e.key==='Enter')sIn.blur()});
+sRes.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const o=D.find(x=>x.key===b.dataset.k);if(!o)return;closeSearch();if(!order.length)layout(false);openLB(o)});
+srch.querySelector('.sx').onclick=()=>closeSearch();
+function openSearch(){srch.classList.add('on');setTimeout(()=>sIn.focus(),60)}
+function closeSearch(){srch.classList.remove('on');sIn.blur()}
+sbtn.onclick=openSearch;
+function openMore(){renderMore();more.classList.add('on');back.classList.add('on')}
+function closeMore(){more.classList.remove('on');if(!tocOpen())back.classList.remove('on')}
+const tocOpen=()=>!$('#toc').hidden;
+back.addEventListener('click',()=>{if(more.classList.contains('on'))closeMore();if(tocOpen()){$('#toc').hidden=true;$('#tocBtn').textContent='全部展区 ▴'}back.classList.remove('on')});
+more.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;closeMore();
+  if(g==='spectrum'){if(!atlasOn)openAtlas();return}if(atlasOn)closeAtlas();setView(g,false)});
+/* 底部面板向下拖可关闭 */
+[more,$('#toc')].forEach(sh=>{let y0=null,dy=0;sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){sh.style.transition='none';sh.style.transform=`translateY(${dy}px)`}},{passive:true});
+  sh.addEventListener('touchend',()=>{if(y0==null)return;sh.style.transition='';sh.style.transform='';if(dy>90){if(sh===more)closeMore();else{sh.hidden=true;$('#tocBtn').textContent='全部展区 ▴';back.classList.remove('on')}}y0=null})});
+new MutationObserver(()=>{if(isM())back.classList.toggle('on',tocOpen()||more.classList.contains('on'))}).observe($('#toc'),{attributes:true,attributeFilter:['hidden']});
+
+/* —— 标签栏状态 —— */
+const curTab={t:'home',sub:''};
+function mSync(){const v=navNow,h=location.hash.slice(1);let t='more',sub='';
+  if(atlasOn){sub='spectrum'}
+  else if(v==='home'){t='home'}else if(HALLS.includes(v)){t='hall'}else if(v==='map'){t='map'}else if(v==='galaxy'){t='galaxy'}
+  else{sub=(v==='culture'||h==='culture-atlas')?'culture-atlas':v}
+  curTab.t=atlasOn?'more':t;curTab.sub=sub;
+  tab.querySelectorAll('button').forEach(b=>{if(b.dataset.t===curTab.t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  const B=document.body;B.classList.toggle('m-hall',HALLS.includes(v)&&!atlasOn&&!homeOn);B.classList.toggle('m-cul',v==='culture'&&!atlasOn&&!homeOn);
+  requestAnimationFrame(()=>{const t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--toph',Math.round(t.getBoundingClientRect().bottom)+'px')})}
+const _sync=syncNav;syncNav=function(v){_sync(v);mSync()};
+const _oa=openAtlas;openAtlas=function(k){_oa(k);mSync();if(isM())atlas.style.top=Math.round(document.querySelector('.top').getBoundingClientRect().bottom)+'px'};
+const _ca=closeAtlas;closeAtlas=function(){_ca();mSync()};
+const _cm=setCultureMode;setCultureMode=function(m){_cm(m);mSync()};
+$('#atlasBtn').onclick=()=>openAtlas();$('#aClose').onclick=()=>closeAtlas();
+tab.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
+  if(t==='more'){more.classList.contains('on')?closeMore():openMore();return}
+  if(more.classList.contains('on'))closeMore();
+  if(atlasOn)closeAtlas();
+  if(t==='home'){if(navNow!=='home')setView('home');else $('#home').scrollTo({top:0,behavior:'smooth'});return}
+  if(t==='hall'){if(HALLS.includes(navNow)){if(hall.scrollLeft>10)walkTo(0);return}setView(lastHall,false);return}
+  if(navNow!==t)setView(t,false)});
+
+/* —— 返回键：先关最上面那一层，再回到上一页 —— */
+const RS=history.replaceState.bind(history),PS=history.pushState.bind(history);
+let coalesce=false,popping=false,booting=true,lastPush=0,shown=location.hash;
+addEventListener('pointerdown',()=>{booting=false},{once:true,capture:true});
+addEventListener('keydown',()=>{booting=false},{once:true,capture:true});
+history.replaceState=function(s,t,u){
+  if(typeof u==='string'&&u[0]==='#'&&u!==shown&&!popping&&!booting&&isT()){const now=performance.now();shown=u;
+    if(now-lastPush<80||coalesce===2)return RS({zjv:1},t,u);if(coalesce)coalesce=2;lastPush=now;return PS({zjv:1},t,u)}
+  if(typeof u==='string'&&u[0]==='#')shown=u;return RS(s,t,u)};
+const _sv=setView;setView=function(v,a){if(v!=='culture-atlas'||coalesce)return _sv(v,a);coalesce=1;try{_sv(v,a)}finally{coalesce=false}};
+const OV=[
+  {n:'card',on:()=>$('#cardv').classList.contains('open'),off:()=>closeCard()},
+  {n:'search',on:()=>srch.classList.contains('on'),off:()=>closeSearch()},
+  {n:'more',on:()=>more.classList.contains('on'),off:()=>closeMore()},
+  {n:'toc',on:()=>tocOpen(),off:()=>{$('#toc').hidden=true;$('#tocBtn').textContent='全部展区 ▴';back.classList.remove('on')}},
+  {n:'lb',on:()=>lbOpen,off:()=>closeLB()},
+  {n:'atlas',on:()=>atlasOn,off:()=>closeAtlas()}];
+let openSet=new Set();
+function ovCheck(){if(!isT())return;const now=new Set(OV.filter(o=>o.on()).map(o=>o.n));
+  now.forEach(n=>{if(!openSet.has(n)&&!popping){PS({zjo:n},'',location.hash)}});
+  openSet.forEach(n=>{if(!now.has(n)&&!popping&&history.state&&history.state.zjo===n)RS({zjv:1},'',location.hash)});
+  openSet=now}
+const mo=new MutationObserver(()=>queueMicrotask(ovCheck));
+[$('#cardv'),srch,more,lb,atlas].forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}));mo.observe($('#toc'),{attributes:true,attributeFilter:['hidden']});
+addEventListener('popstate',()=>{if(!isT())return;
+  const top=OV.find(o=>o.on());
+  if(top){popping=true;try{top.off()}finally{popping=false}openSet=new Set(OV.filter(o=>o.on()).map(o=>o.n));return}
+  const h=location.hash||'#home';
+  if(h===shown||(h==='#home'&&navNow==='home')){history.back();return}
+  popping=true;try{shown=h;const v=h.slice(1);setView(v==='spectrum'?'home':v,false)}finally{popping=false}mSync()});
+
+/* —— 展厅：滑动中的一点不算“点开” —— */
+let lastScroll=0,tStart=null,tMoved=false,tWasMoving=false;
+hall.addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
+hall.addEventListener('touchstart',e=>{const t=e.touches[0];tStart={x:t.clientX,y:t.clientY};tMoved=false;tWasMoving=performance.now()-lastScroll<120},{passive:true,capture:true});
+hall.addEventListener('touchmove',e=>{if(!tStart)return;const t=e.touches[0];if(Math.hypot(t.clientX-tStart.x,t.clientY-tStart.y)>10)tMoved=true},{passive:true,capture:true});
+hall.addEventListener('click',e=>{if(!isT()||!tStart)return;if(tMoved||tWasMoving){e.stopPropagation();e.preventDefault()}tStart=null},true);
+
+/* —— 色谱：手机上点一下看原器，再点进入 —— */
+atlas.addEventListener('click',e=>{if(!isT())return;const b=e.target.closest('.chip');if(!b||b.classList.contains('armed'))return;
+  e.stopPropagation();e.preventDefault();atlas.querySelectorAll('.chip.armed').forEach(n=>n.classList.remove('armed'));peek(b);b.classList.add('armed')},true);
+if(isT()){const fix=()=>{const s=$('#aSub');if(s&&s.textContent.includes('把指针停在色块上'))s.textContent=s.textContent.replace('把指针停在色块上可以看到原器，点开即进入这件文物。','点一下色块看原器，再点一下进入这件文物。')};
+  new MutationObserver(fix).observe($('#aSub'),{childList:true,characterData:true,subtree:true})}
+
+/* —— 文物详情：左右滑换照片、双指 / 双击放大、下拉关闭 —— */
+const cnt=document.createElement('span');cnt.className='mcount';cnt.hidden=true;vw_.appendChild(cnt);
+const _show=showImg;showImg=function(k,s){_show(k,s);if(cur){const n=cur.imgs.length;cnt.hidden=n<2;cnt.textContent=`${ci+1} / ${n}`}};
+let S=1,TX=0,TY=0;const apply=()=>{big.style.transformOrigin='0 0';big.style.transform=S>1.001?`translate(${TX}px,${TY}px) scale(${S})`:''};
+const _unz=unzoom;unzoom=function(){_unz();S=1;TX=TY=0;vw_.classList.remove('mz')};
+const stage=document.querySelector('#lb .stage');
+let g=null,lastTap=0,lastTapXY=[0,0];
+const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),mid=(t,r)=>[(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top];
+function clampPan(){const r=vw_.getBoundingClientRect(),w=r.width*S,h=r.height*S;TX=Math.min(0,Math.max(r.width-w,TX));TY=Math.min(0,Math.max(r.height-h,TY))}
+stage.addEventListener('touchstart',e=>{if(!isM()||vw_.classList.contains('picking'))return;e.stopPropagation();const r=vw_.getBoundingClientRect();
+  if(e.touches.length===2){g={m:'pinch',d0:dist(e.touches),s0:S,tx0:TX,ty0:TY,c0:mid(e.touches,r)};big.classList.add('mlive');return}
+  const t=e.touches[0];g={m:S>1.001?'pan':null,x0:t.clientX,y0:t.clientY,t0:performance.now(),tx0:TX,ty0:TY,dx:0,dy:0};big.classList.add('mlive')},{capture:true,passive:true});
+stage.addEventListener('touchmove',e=>{if(!g)return;e.stopPropagation();const r=vw_.getBoundingClientRect();
+  if(g.m==='pinch'&&e.touches.length===2){const s=Math.max(1,Math.min(5,g.s0*dist(e.touches)/g.d0)),c=mid(e.touches,r);const px=(g.c0[0]-g.tx0)/g.s0,py=(g.c0[1]-g.ty0)/g.s0;S=s;TX=c[0]-px*s;TY=c[1]-py*s;clampPan();vw_.classList.add('mz');apply();e.preventDefault();return}
+  const t=e.touches[0];g.dx=t.clientX-g.x0;g.dy=t.clientY-g.y0;
+  if(g.m==='pan'){TX=g.tx0+g.dx;TY=g.ty0+g.dy;clampPan();apply();e.preventDefault();return}
+  if(!g.m&&Math.hypot(g.dx,g.dy)>8){g.m=Math.abs(g.dx)>Math.abs(g.dy)?'swipe':(g.dy>0&&lb.scrollTop<=0?'pull':'scroll')}
+  if(g.m==='swipe'){const n=cur?cur.imgs.length:1;const edge=(ci===0&&g.dx>0)||(ci===n-1&&g.dx<0)||n<2;big.style.transform=`translateX(${edge?g.dx*.3:g.dx}px)`;e.preventDefault()}
+  else if(g.m==='pull'){const d=Math.max(0,g.dy);lb.classList.add('mpull');lb.style.transform=`translateY(${d}px)`;lb.style.background=`rgba(0,0,0,${Math.max(.2,1-d/500)})`;e.preventDefault()}
+},{capture:true,passive:false});
+stage.addEventListener('touchend',e=>{if(!g)return;e.stopPropagation();big.classList.remove('mlive');const G=g;
+  if(G.m==='pinch'){if(e.touches.length===1){const t=e.touches[0];g={m:S>1.001?'pan':null,x0:t.clientX,y0:t.clientY,t0:performance.now(),tx0:TX,ty0:TY,dx:0,dy:0};return}g=null;if(S<1.06)unzoom();return}
+  g=null;
+  if(G.m==='swipe'){const n=cur?cur.imgs.length:1,v=Math.abs(G.dx)/(performance.now()-G.t0);let k=ci;if((Math.abs(G.dx)>70||v>.45)&&n>1){k=ci+(G.dx<0?1:-1);if(k<0||k>=n)k=ci}
+    big.classList.add('mslide');if(k===ci){big.style.transform='';setTimeout(()=>big.classList.remove('mslide'),240);return}
+    const dir=G.dx<0?-1:1;big.style.transform=`translateX(${dir*vw_.clientWidth}px)`;
+    setTimeout(()=>{big.classList.remove('mslide');big.style.transform=`translateX(${-dir*vw_.clientWidth*.35}px)`;showImg(k);big.style.transform=`translateX(${-dir*vw_.clientWidth*.35}px)`;requestAnimationFrame(()=>{big.classList.add('mslide');big.style.transform='';setTimeout(()=>big.classList.remove('mslide'),240)})},200);return}
+  if(G.m==='pull'){lb.classList.remove('mpull');if(G.dy>110){lb.style.transition='transform .22s ease-in,opacity .22s';lb.style.transform=`translateY(${innerHeight*.6}px)`;lb.style.opacity='0';setTimeout(()=>{closeLB();lb.style.transition='none';lb.style.transform='';lb.style.opacity='';lb.style.background='';requestAnimationFrame(()=>lb.style.transition='')},210)}
+    else{lb.style.transition='transform .25s';lb.style.transform='';lb.style.background='';setTimeout(()=>lb.style.transition='',260)}return}
+  if((!G.m||G.m==='pan')&&performance.now()-G.t0<260&&Math.hypot(G.dx,G.dy)<8){const now=performance.now(),r=vw_.getBoundingClientRect(),p=[G.x0-r.left,G.y0-r.top];
+    if(now-lastTap<300&&Math.hypot(p[0]-lastTapXY[0],p[1]-lastTapXY[1])<40){lastTap=0;big.classList.add('mslide');
+      if(S>1.001)unzoom();else{S=2.6;TX=p[0]-p[0]*S;TY=p[1]-p[1]*S;clampPan();vw_.classList.add('mz');apply()}setTimeout(()=>big.classList.remove('mslide'),240)}
+    else{lastTap=now;lastTapXY=p}}
+},{capture:true});
+stage.addEventListener('touchcancel',()=>{g=null;big.classList.remove('mlive')},{capture:true});
+stage.addEventListener('click',e=>{if(isM()&&!vw_.classList.contains('picking')&&e.target.closest('.view')){e.stopPropagation()}},true);
+const fitStage=()=>{if(!isM()||!cur)return;const vw=innerWidth,vh=innerHeight;let h=0;cur.imgs.forEach(f=>{const ar=f[1]&&f[2]?f[1]/f[2]:(cur.ar||1);h=Math.max(h,vw/ar)});stage.style.height=Math.round(Math.max(vh*.46,Math.min(vh*.74,h)))+'px'};
+addEventListener('resize',fitStage);
+const _ol=openLB;openLB=function(o,i){_ol(o,i);lb.scrollTop=0;fitStage();if(cur){const n=cur.imgs.length;cnt.hidden=n<2;cnt.textContent=`${ci+1} / ${n}`}};
+
+addEventListener('resize',()=>mSync());
+MQ.addEventListener&&MQ.addEventListener('change',mSync);
+mSync();
+})();
+/*M:END*/
 document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',()=>{setView('about');const t=document.getElementById(b.dataset.about),box=document.getElementById('about');requestAnimationFrame(()=>{if(t&&box)box.scrollTop=b.dataset.about==='amuse'?0:Math.max(0,t.offsetTop-box.offsetTop-24)})}));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();
 })();
