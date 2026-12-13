@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>器形流变 · 竹间光影</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--void:#0a0908;--paper:#ece3d2;--dim:#9a8e7c;--faint:#6d6354;--gilt:#c9a66b;--seal:#b02b20;--blue:#85a8b8;
+ --serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif;--latin:"Cormorant Garamond","Noto Serif SC",serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--void);color:var(--paper);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
+body{overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.head{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 44px;align-items:start;padding:20px clamp(20px,3vw,56px) 14px;border-bottom:1px solid rgba(201,166,107,.14)}
+.ttl{display:flex;align-items:flex-start;gap:14px}
+.ttl h1{writing-mode:vertical-rl;margin:0;font:900 clamp(36px,3.4vw,60px)/1.02 var(--serif);letter-spacing:.04em}
+.ttl img{width:30px;margin-top:6px}
+.lede{max-width:40em}
+.lede .meta{margin:2px 0 10px;font:400 14px var(--serif);letter-spacing:.18em;color:var(--gilt)}
+.lede p{margin:0 0 10px;font:300 15px/1.95 var(--serif);color:#d9cfbd;text-wrap:pretty}
+.lede p.m{font-size:13px;color:var(--dim);line-height:1.8}
+.side{display:flex;flex-direction:column;gap:14px;align-items:flex-start;min-width:250px}
+.legend{display:grid;grid-template-columns:44px 1fr;gap:7px 10px;align-items:center;font-size:12.5px;color:var(--dim)}
+.legend svg{width:44px;height:10px;overflow:visible}
+.play{display:flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid rgba(201,166,107,.45);border-radius:999px;font:400 13.5px var(--serif);letter-spacing:.08em;color:var(--paper)}
+.play:hover{border-color:var(--gilt);color:#fff}
+.play em{font-style:normal}
+.play i{width:0;height:0;border-left:8px solid var(--gilt);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.zoom{display:flex;gap:6px}.zoom button{width:34px;height:34px;border:1px solid rgba(236,227,210,.16);border-radius:50%;font-size:18px;line-height:1;color:var(--dim)}
+.zoom button:hover{color:var(--paper);border-color:var(--gilt)}
+.stage{flex:1;min-height:0;overflow:auto;position:relative;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sizer{position:relative}
+.board{position:absolute;left:0;top:0;transform-origin:0 0;background:url(qx/bg.jpg) 0 0/100% 100% no-repeat}
+.board svg.lk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lk path{fill:none;stroke-linecap:round;transition:opacity .3s}
+.lk .line{stroke:#c9a66b;stroke-width:2.2;opacity:.55}
+.lk .transfer{stroke:#c9a66b;stroke-width:2.4;stroke-dasharray:2 9;opacity:.75}
+.lk .revive{stroke:#b8382a;stroke-width:2.6;stroke-dasharray:14 10;opacity:.85}
+.lk .west{stroke:var(--blue);stroke-width:2.6;stroke-dasharray:14 10;opacity:.85}
+.shelf{position:absolute;height:1px;background:rgba(201,166,107,.18)}
+.era{position:absolute;left:96px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.era b{writing-mode:vertical-rl;font:600 46px/1.08 var(--serif);letter-spacing:.06em;color:var(--paper)}
+.era span{font:400 26px var(--latin);color:var(--faint);white-space:nowrap}
+.lane{position:absolute;text-align:center}
+.lane svg{display:block;margin:0 auto 14px;overflow:visible}
+.lane b{font:600 46px var(--serif);color:var(--gilt)}
+.ob{position:absolute;padding:0;transition:opacity .3s,filter .3s}
+.ob img{display:block;width:100%;height:100%;filter:drop-shadow(0 14px 10px rgba(0,0,0,.55))}
+.ob::after{content:"";position:absolute;left:50%;bottom:-14px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gilt)}
+.ob.first::before{content:"";position:absolute;left:50%;bottom:-20px;width:16px;height:16px;margin-left:-8px;border:1.5px solid var(--gilt);border-radius:50%}
+.nm{position:absolute;transform:translateX(-50%);font:300 21px var(--serif);color:#8e8370;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.note{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--gilt);background:rgba(10,9,8,.8);color:var(--gilt);font:600 24px var(--serif);display:grid;place-items:center;z-index:3;box-shadow:0 0 18px rgba(201,166,107,.35)}
+.note:hover,.note.on{background:var(--gilt);color:#120f0b}
+.board.sel .ob:not(.on){opacity:.18;filter:saturate(.3)}
+.board.sel .nm:not(.on){opacity:.15}
+.board.sel .lk path:not(.on){opacity:.06}
+.board.sel .lk path.on{opacity:1;stroke-width:4}
+.ob.cur img{filter:drop-shadow(0 0 22px rgba(255,236,206,.45)) drop-shadow(0 14px 10px rgba(0,0,0,.55))}
+/* 详情 */
+.card{position:fixed;right:20px;top:20px;bottom:20px;width:min(360px,calc(100vw - 40px));z-index:10;background:rgba(14,12,10,.96);border:1px solid rgba(201,166,107,.22);border-radius:4px;padding:22px 22px 18px;overflow-y:auto;transform:translateX(calc(100% + 40px));transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card.on{transform:none}
+.card .x{position:absolute;top:8px;right:8px;width:40px;height:40px;font-size:22px;color:var(--dim)}
+.card .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#16130f;margin-bottom:14px}
+.card h2{margin:0 0 6px;font:600 22px/1.4 var(--serif);letter-spacing:.04em;padding-right:30px}
+.card .mt{font-size:13px;color:var(--dim);margin-bottom:14px;line-height:1.7}
+.card h3{margin:16px 0 6px;font:400 12.5px var(--sans);letter-spacing:.14em;color:var(--gilt)}
+.card p{margin:0 0 8px;font:300 14.5px/1.9 var(--serif);color:#d9cfbd}
+.card .rel{display:flex;flex-wrap:wrap;gap:8px}
+.card .rel button{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border:1px solid rgba(236,227,210,.12);border-radius:3px;font:300 13px var(--serif);color:#d9cfbd;text-align:left}
+.card .rel button:hover{border-color:var(--gilt)}
+.card .rel img{width:30px;height:30px;object-fit:contain}
+.card .rel em{font-style:normal;font-size:11.5px;color:var(--faint)}
+.card .open{margin-top:16px;width:100%;padding:11px;border:1px solid rgba(201,166,107,.5);border-radius:3px;font:400 14px var(--serif);letter-spacing:.12em}
+.card .open:hover{background:rgba(201,166,107,.12)}
+.card .tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:2px;font-size:11.5px;border:1px solid currentColor}
+.vid{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:none;place-items:center}
+.vid.on{display:grid}
+.vid video{max-width:min(92vw,620px);max-height:86vh}
+.vid .x{position:absolute;top:14px;right:14px;width:44px;height:44px;font-size:26px;color:var(--paper)}
+@media(hover:hover){.ob:hover{z-index:2}}
+.info{display:none;padding:7px 12px;border:1px solid rgba(236,227,210,.16);border-radius:999px;font:400 12.5px var(--serif);color:var(--dim)}
+.lede p.s{display:none}
+@media(max-width:900px){
+ .head{grid-template-columns:auto minmax(0,1fr);gap:12px 18px;padding:18px 16px 12px}
+ .side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 16px;min-width:0}
+ .legend{grid-template-columns:30px auto 30px auto;font-size:11.5px;gap:5px 8px}.legend svg{width:30px}
+ .ttl h1{font-size:40px}.lede p{font-size:14px;line-height:1.85}.lede p.m{display:none}
+ .lede .more{display:inline}
+ .card{left:0;right:0;top:auto;bottom:0;width:auto;max-height:72svh;border-radius:14px 14px 0 0;transform:translateY(105%);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+ .card.on{transform:none}
+ .card .ph{aspect-ratio:16/9}
+ .nm{display:none}
+}
+@media(max-width:560px){.lede p:not(.meta){display:none}.lede p.s{display:block}
+ .head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px 10px}
+ .ttl{gap:8px;align-items:center}.ttl h1{writing-mode:horizontal-tb;font-size:26px;letter-spacing:.12em}.ttl img{width:22px;margin:0}
+ .lede{flex:1 1 100%;order:3}.lede .meta{display:none}.lede p.s{font-size:13px;margin:0;color:var(--dim)}
+ .side{order:2;flex:1;justify-content:flex-end;gap:8px}.legend{display:none}
+ .play{padding:7px 12px;font-size:12.5px}.play em{display:none}.info{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="head">
+ <div class="ttl"><h1>器形流变</h1><img src="assets/seal.png" alt=""></div>
+ <div class="lede">
+  <p class="meta">商至清 · 十类容器 · 八十四件</p>
+  <p>八十四件容器的轮廓，一件件从照片里描出来，按类别与时代排上架子。同一种器形怎样延续，怎样换了材质，又怎样被后人仿古、被外销订单改写，都在这一张图上。</p>
+  <p class="s">八十四件容器，按类别与时代排上架子。点一件，看它和谁的轮廓最相近。</p>
+  <p class="m">每一列是一类器物，从左到右由高瘦到矮阔；自下而上，由古至今。器物之间的连线，是 AI 比对轮廓后，为每件找出的同类中形状最相近的更早一件。它只说明形状相近，不等于真实的传承关系。点一件器物，或点金色圆圈里的数字，看它背后的故事。</p>
+ </div>
+ <div class="side">
+  <div class="legend">
+   <svg viewBox="0 0 44 10"><path d="M0 5H44" stroke="#c9a66b" stroke-width="1.6"/></svg><span>同类中形状最相近的更早一件</span>
+   <svg viewBox="0 0 44 10"><path d="M0 5H44" stroke="#c9a66b" stroke-width="1.8" stroke-dasharray="1.5 5" stroke-linecap="round"/></svg><span>换了材质</span>
+   <svg viewBox="0 0 44 10"><path d="M0 5H44" stroke="#b8382a" stroke-width="1.8" stroke-dasharray="8 6"/></svg><span>仿商周青铜古器</span>
+   <svg viewBox="0 0 44 10"><path d="M0 5H44" stroke="#85a8b8" stroke-width="1.8" stroke-dasharray="8 6"/></svg><span>外销器</span>
+  </div>
+  <button class="play" id="play" type="button"><i></i><span>看一件尊<em>的轮廓，三千年怎样变</em></span></button>
+  <button class="info" id="info" type="button">怎么看</button>
+  <div class="zoom"><button id="zo" type="button" aria-label="缩小">−</button><button id="zi" type="button" aria-label="放大">+</button></div>
+ </div>
+</header>
+<div class="stage" id="stage"><div class="sizer" id="sizer"><div class="board" id="board"><svg class="lk" id="lk"></svg></div></div></div>
+<aside class="card" id="card" aria-live="polite"></aside>
+<div class="vid" id="vid"><video id="vv" playsinline muted loop controls preload="none" src="qx/zun.mp4"></video><button class="x" id="vx" type="button" aria-label="关闭">×</button></div>
+<script>
+const NOTES=[
+ {n:1,at:'景德镇窑影青釉里红瓷高足杯',rel:['高足金杯','嵌松石錾花八棱金杯','景德镇窑影青釉里红瓷高足杯','剔红如意云纹高足杯','青花龙纹杯'],t:'从金银到瓷',b:'高足杯在唐代多是金银器，器形带着中亚粟特金银器的影子。到了元代，景德镇大量烧造瓷质高足杯，形状留了下来，材质换成了瓷；明代又有人把它做成了剔红漆器。'},
+ {n:2,at:'景德镇窑米黄釉螭耳尊',rel:['景德镇窑米黄釉螭耳尊','神面纹尊','掐丝珐琅觚','窑变釉海棠式花觚','窑变釉尊'],t:'照着青铜烧瓷',b:'宋代金石学兴起，宫廷礼器和陈设瓷开始照着商周青铜器的样子来做，瓷尊、瓷觚就是这样来的。这股仿古之风一直延续到明清，掐丝珐琅、窑变釉里都还能看到青铜觚、尊的轮廓。'},
+ {n:3,at:'广彩描金大啤酒杯',rel:['广彩描金大啤酒杯','广彩描金徽章花卉纹大啤酒杯','广彩描金花卉纹啤酒杯','广彩描金纹盘','广彩描金折枝花卉纹盘'],t:'欧洲订单',b:'十八世纪，广州的画坊在景德镇烧好的白瓷上加绘纹章与金彩，按欧洲客人的订单交货。器形也照着欧洲样式，带把的大啤酒杯、配套的餐盘，都是中国窑口原本没有的形状。'},
+ {n:4,at:'蓝釉白龙纹梅瓶',rel:['蓝釉白龙纹梅瓶','窑变釉梅瓶'],t:'梅瓶',b:'小口、短颈、丰肩、瘦底的梅瓶，在宋元时最为盛行。元代的蓝釉白龙纹梅瓶是这一器形的代表，明清两代也一直在烧。'}];
+const $=s=>document.querySelector(s);const stage=$('#stage'),sizer=$('#sizer'),board=$('#board'),lk=$('#lk'),card=$('#card');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KIND={transfer:['换了材质','#c9a66b'],revive:['仿商周青铜古器','#d0574a'],west:['外销器','#85a8b8']};
+let DATA,BY={},KIDS={},scale=1,fit=1,Y0=0,X0=0,BW=0,BH=0,cur=null;
+fetch('qx/data.json').then(r=>r.json()).then(d=>{DATA=d;build();layout();if(location.hash.length>1){const o=DATA.objs.find(o=>o.key===location.hash.slice(1));if(o)select(o.key,true)}});
+function build(){const d=DATA;X0=40;Y0=d.top-60;BW=d.W-X0-40;BH=d.bot+240-Y0;
+ board.style.width=BW+'px';board.style.height=BH+'px';board.style.backgroundPosition=`${-X0}px ${-Y0}px`;board.style.backgroundSize=`${d.W}px ${d.H}px`;
+ lk.setAttribute('viewBox',`0 0 ${BW} ${BH}`);
+ d.objs.forEach(o=>{BY[o.key]=o;if(o.par)(KIDS[o.par]=KIDS[o.par]||[]).push(o.key)});
+ const X=x=>x-X0,Y=y=>y-Y0;let h='';
+ d.bands.forEach(b=>{h+=`<div class="shelf" style="left:${X(230)}px;width:${d.W-300}px;top:${Y(b.yb)}px"></div><div class="era" style="left:${X(96)}px;top:${Y(b.ya)+(b.yb-b.ya)/2}px;transform:translateY(-50%)"><b>${b.n}</b><span>${b.span.replace('约','').replace('—','–')}</span></div>`});
+ d.lanes.forEach(l=>{const gh=86,gw=Math.max(...l.g)*gh;let p='';for(let j=0;j<48;j++)p+=(j?'L':'M')+(gw/2+l.g[j]*gh/2).toFixed(1)+' '+(j*gh/47).toFixed(1);for(let j=47;j>=0;j--)p+='L'+(gw/2-l.g[j]*gh/2).toFixed(1)+' '+(j*gh/47).toFixed(1);
+  h+=`<div class="lane" style="left:${X(l.la)}px;width:${l.lb-l.la}px;top:${Y(d.bot+60)}px"><svg width="${gw}" height="${gh}" viewBox="0 0 ${gw} ${gh}"><path d="${p}Z" fill="none" stroke="#c9a66b" stroke-width="1.6"/></svg><b>${l.t}</b></div>`});
+ d.objs.forEach(o=>{h+=`<button class="ob${o.par?'':' first'}" data-k="${o.key}" style="left:${X(o.cx-o.w/2)}px;top:${Y(o.by-o.h)}px;width:${o.w}px;height:${o.h}px" aria-label="${esc(o.name)}"><img src="qx/${o.key}.webp" alt="" loading="lazy" decoding="async"></button><span class="nm" data-k="${o.key}" style="left:${X(o.cx)}px;top:${Y(o.by+22)}px">${esc(o.name.length>9?o.name.slice(0,8)+'…':o.name)}</span>`});
+ NOTES.forEach(n=>{const o=d.objs.find(o=>o.name===n.at);if(!o)return;n.key=o.key;h+=`<button class="note" data-n="${n.n}" style="left:${X(o.cx+o.w/2+10)}px;top:${Y(o.by-o.h)}px" aria-label="${esc(n.t)}">${n.n}</button>`});
+ board.insertAdjacentHTML('beforeend',h);
+ let p='';d.objs.forEach(o=>{if(!o.par)return;const q=BY[o.par],xa=X(q.cx),ya=Y(q.by-q.h-8),xb=X(o.cx),yb=Y(o.by+12),my=(ya+yb)/2;p+=`<path class="${o.kind}" data-k="${o.key}" data-p="${q.key}" d="M${xa} ${ya}C${xa} ${my} ${xb} ${my} ${xb} ${yb}"/>`});lk.innerHTML=p;
+ // 去掉重叠的器名
+ const nms=[...board.querySelectorAll('.nm')];const boxes=[];nms.forEach(n=>{const o=BY[n.dataset.k],w=n.textContent.length*21;const b=[o.cx-w/2,o.by+22,o.cx+w/2,o.by+50];if(boxes.some(q=>!(b[2]<q[0]-8||b[0]>q[2]+8||b[3]<q[1]||b[1]>q[3])))n.hidden=true;else boxes.push(b)});
+}
+function layout(){const w=stage.clientWidth;fit=Math.min(1,w/BW);const mob=w<760;const s0=mob?Math.max(fit,.34):fit;if(!layout.done){scale=s0;layout.done=1}scale=Math.max(Math.min(scale,1),Math.min(fit,.34));
+ board.style.transform=`scale(${scale})`;sizer.style.width=BW*scale+'px';sizer.style.height=BH*scale+'px'}
+addEventListener('resize',()=>{layout()});
+function zoomTo(s,cx,cy){const r=stage.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const bx=(stage.scrollLeft+cx)/scale,by=(stage.scrollTop+cy)/scale;scale=Math.max(Math.min(fit,.34),Math.min(1,s));layout();stage.scrollLeft=bx*scale-cx;stage.scrollTop=by*scale-cy}
+$('#zi').onclick=()=>zoomTo(scale*1.4);$('#zo').onclick=()=>zoomTo(scale/1.4);
+// 双指缩放
+let pin=null;stage.addEventListener('touchstart',e=>{if(e.touches.length===2){const[a,b]=e.touches;pin={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),s:scale,cx:(a.clientX+b.clientX)/2-stage.getBoundingClientRect().left,cy:(a.clientY+b.clientY)/2-stage.getBoundingClientRect().top}}},{passive:true});
+stage.addEventListener('touchmove',e=>{if(pin&&e.touches.length===2){e.preventDefault();const[a,b]=e.touches;zoomTo(pin.s*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pin.d,pin.cx,pin.cy)}},{passive:false});
+stage.addEventListener('touchend',e=>{if(e.touches.length<2)pin=null});
+function chain(k){const s=new Set([k]);let p=BY[k].par;while(p){s.add(p);p=BY[p].par}const q=[k];while(q.length){const c=q.pop();(KIDS[c]||[]).forEach(x=>{s.add(x);q.push(x)})}return s}
+function mark(keys,curKey){board.classList.add('sel');board.querySelectorAll('.ob,.nm').forEach(n=>n.classList.toggle('on',keys.has(n.dataset.k)));board.querySelectorAll('.ob').forEach(n=>n.classList.toggle('cur',n.dataset.k===curKey));lk.querySelectorAll('path').forEach(p=>p.classList.toggle('on',keys.has(p.dataset.k)&&keys.has(p.dataset.p)))}
+function unmark(){board.classList.remove('sel');board.querySelectorAll('.on,.cur').forEach(n=>n.classList.remove('on','cur'));board.querySelectorAll('.note').forEach(n=>n.classList.remove('on'))}
+function mini(k){const o=BY[k];return `<button type="button" data-go="${k}"><img src="qx/${k}.webp" alt=""><span>${esc(o.name)}<br><em>${esc(o.era)}</em></span></button>`}
+function select(k,scroll){const o=BY[k];cur=k;mark(chain(k),k);board.querySelectorAll('.note').forEach(n=>n.classList.remove('on'));
+ const p=o.par&&BY[o.par],kids=KIDS[k]||[],kd=KIND[o.kind];
+ card.innerHTML=`<button class="x" type="button" aria-label="关闭">×</button><img class="ph" src="img/h/${o.cover}.webp" alt=""><h2>${esc(o.name)}</h2><div class="mt">${esc(o.era)}${o.mus?' · '+esc(o.mus):''}<br>${esc(o.type)} · ${esc(o.cat)}</div>`+
+  `<h3>同类中形状最相近的更早一件${p&&kd?`<span class="tag" style="color:${kd[1]}">${kd[0]}</span>`:''}</h3>`+(p?`<div class="rel">${mini(p.key)}</div>`:`<p>这一类在图中最早的一件。</p>`)+
+  (kids.length?`<h3>后来与它形状最相近的</h3><div class="rel">${kids.map(mini).join('')}</div>`:'')+
+  `<button class="open" type="button" data-open="${k}">查看这件文物</button>`;
+ card.classList.add('on');if(scroll)scrollToObj(o);history.replaceState(null,'','#'+k)}
+function note(n){cur=null;const keys=new Set(DATA.objs.filter(o=>n.rel.includes(o.name)).map(o=>o.key));mark(keys,n.key);board.querySelectorAll('.note').forEach(x=>x.classList.toggle('on',+x.dataset.n===n.n));
+ card.innerHTML=`<button class="x" type="button" aria-label="关闭">×</button><h3 style="margin-top:4px">${n.n} · ${esc(n.t)}</h3><p>${esc(n.b)}</p><div class="rel">${[...keys].map(mini).join('')}</div>`;card.classList.add('on')}
+function scrollToObj(o){const x=(o.cx-X0)*scale,y=(o.by-o.h/2-Y0)*scale;stage.scrollTo({left:x-stage.clientWidth/2,top:y-stage.clientHeight/2,behavior:'smooth'})}
+function closeCard(){card.classList.remove('on');unmark();cur=null;history.replaceState(null,'',location.pathname+location.search)}
+board.addEventListener('click',e=>{const b=e.target.closest('.ob');const n=e.target.closest('.note');if(n){note(NOTES.find(x=>x.n===+n.dataset.n));return}if(b){b.dataset.k===cur?closeCard():select(b.dataset.k);return}closeCard()});
+card.addEventListener('click',e=>{if(e.target.closest('.x')){closeCard();return}const g=e.target.closest('[data-go]');if(g){select(g.dataset.go,true);return}const op=e.target.closest('[data-open]');if(op)parent!==window?parent.postMessage({zjOpen:op.dataset.open},location.origin):location.href='index.html#home'});
+if(matchMedia('(hover:hover)').matches){board.addEventListener('pointerover',e=>{const b=e.target.closest('.ob');if(b&&!card.classList.contains('on'))mark(chain(b.dataset.k),b.dataset.k)});board.addEventListener('pointerout',e=>{const b=e.target.closest('.ob');if(b&&!card.classList.contains('on'))unmark()})}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#vid').classList.contains('on'))vclose();else closeCard()}});
+$('#info').onclick=()=>{unmark();cur=null;card.innerHTML=`<button class="x" type="button" aria-label="关闭">×</button><h3 style="margin-top:4px">怎么看这张图</h3>${[...document.querySelectorAll('.lede p:not(.meta):not(.s)')].map(p=>`<p>${p.textContent}</p>`).join('')}<div class="legend" style="display:grid;margin-top:10px">${document.querySelector('.legend').innerHTML}</div>`;card.classList.add('on')};
+const vv=$('#vv');$('#play').onclick=()=>{$('#vid').classList.add('on');vv.currentTime=0;vv.play().catch(()=>{})};function vclose(){$('#vid').classList.remove('on');vv.pause()}$('#vx').onclick=vclose;$('#vid').addEventListener('click',e=>{if(e.target.id==='vid')vclose()});
+</script>
+</body></html>

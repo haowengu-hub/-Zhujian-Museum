@@ -658,6 +658,8 @@ body.home-on .top{display:none}
 </style>
 <style id="mstyle">/* ===== 手机端：像原生应用一样（2026-12-13）。只作用于窄屏 / 触屏，电脑端不受影响 ===== */
 html{-webkit-tap-highlight-color:transparent}
+#qxf{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0a0908;display:block}#qxf[hidden]{display:none}
+@media(min-width:761px){.doors .door[data-door="scroll"]{grid-column:auto;aspect-ratio:5/4}}
 @media(hover:none),(pointer:coarse){
   html,body{overscroll-behavior:none}
   button,a,[role=button],.door,.chip,.pic{touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -779,6 +781,7 @@ html{-webkit-tap-highlight-color:transparent}
       <button data-v="map" aria-pressed="false">行迹</button>
       <button data-v="galaxy" aria-pressed="false">星河</button>
       <button data-v="scroll" aria-pressed="false">长卷</button>
+      <button data-v="qixing" aria-pressed="false">器形</button>
       <button data-v="about" aria-pressed="false">关于</button>
     </div>
     <div class="tools">
@@ -869,7 +872,7 @@ html{-webkit-tap-highlight-color:transparent}
     </div>
   </section>
   <div class="mapv" id="mapv" hidden>
-    <iframe id="xj" title="行迹" allow="fullscreen"></iframe><iframe id="gxf" title="星河" hidden></iframe><iframe id="cjf" title="八千年长卷" hidden></iframe>
+    <iframe id="xj" title="行迹" allow="fullscreen"></iframe><iframe id="gxf" title="星河" hidden></iframe><iframe id="cjf" title="八千年长卷" hidden></iframe><iframe id="qxf" title="器形流变" hidden></iframe>
   </div>
   <div id="cultureSwitch" hidden><button data-mode="hall" aria-pressed="true">文物展厅</button><button data-mode="atlas" aria-pressed="false">时空图谱</button></div>
   <div id="cultureAtlas" hidden><iframe id="cultureFrame" title="文脉时空图谱"></iframe></div>
@@ -1189,7 +1192,7 @@ line.addEventListener('keydown',e=>{let x=null;if(e.key==='ArrowRight')x=hall.sc
 /* switching halls */
 let mapOn=false;
 let navNow='home',lastHall='color';
-function syncNav(v){navNow=v;document.body.classList.toggle('home-on',v==='home');{const NM={home:'',hall:'展厅',color:'展厅',category:'展厅',craft:'展厅',era:'展厅',museum:'展厅',spectrum:'竹间色谱',culture:'文脉','culture-atlas':'文脉',map:'行迹',galaxy:'星河',scroll:'八千年长卷',about:'关于'};const n=document.getElementById('vname');if(n)n.textContent=NM[v]||''}const H=['color','category','craft','era','museum'],inH=H.includes(v);if(inH)lastHall=v;const hb=document.querySelector('.halls');hb.classList.toggle('inhall',inH);hb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v||(b.dataset.v==='hall'&&inH)||(b.dataset.v==='culture'&&v==='culture-atlas'))))}
+function syncNav(v){navNow=v;document.body.classList.toggle('home-on',v==='home');{const NM={home:'',hall:'展厅',color:'展厅',category:'展厅',craft:'展厅',era:'展厅',museum:'展厅',spectrum:'竹间色谱',culture:'文脉','culture-atlas':'文脉',map:'行迹',galaxy:'星河',scroll:'八千年长卷',qixing:'器形流变',about:'关于'};const n=document.getElementById('vname');if(n)n.textContent=NM[v]||''}const H=['color','category','craft','era','museum'],inH=H.includes(v);if(inH)lastHall=v;const hb=document.querySelector('.halls');hb.classList.toggle('inhall',inH);hb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v||(b.dataset.v==='hall'&&inH)||(b.dataset.v==='culture'&&v==='culture-atlas'))))}
 function setView(v,animate){
   if(v==='culture-atlas'){setView('culture',false);setCultureMode('atlas');return}
   $('#about').hidden=true;
@@ -1197,8 +1200,8 @@ function setView(v,animate){
   $('#cultureSwitch').hidden=true;$('#cultureAtlas').hidden=true;
   if(v==='home'){showHome();return}
   const wasHome=homeOn;homeOn=false;$('#home').hidden=true;if(v!=='map'&&v!=='galaxy')renderPref(v);if(wasHome)animate=false;
-  if(v==='map'||v==='galaxy'||v==='scroll'){history.replaceState(null,'','#'+v);mapOn=true;stopTour();syncNav(v);try{localStorage.setItem('zj-hall',v)}catch(e){}
-    if(!order.length)layout(false);hall.hidden=true;$('#rail').hidden=true;$('#mapv').hidden=false;const FR={map:['#xj','xingji.html?v=20261201c'],galaxy:['#gxf','galaxy.html?v=20261201c'],scroll:['#cjf','changjuan.html?v=20261213a']};Object.keys(FR).forEach(k=>$(FR[k][0]).hidden=k!==v);const f=$(FR[v][0]);if(!f.getAttribute('src'))f.src=FR[v][1];return}
+  if(v==='map'||v==='galaxy'||v==='scroll'||v==='qixing'){history.replaceState(null,'','#'+v);mapOn=true;stopTour();syncNav(v);try{localStorage.setItem('zj-hall',v)}catch(e){}
+    if(!order.length)layout(false);hall.hidden=true;$('#rail').hidden=true;$('#mapv').hidden=false;const FR={map:['#xj','xingji.html?v=20261201c'],galaxy:['#gxf','galaxy.html?v=20261201c'],scroll:['#cjf','changjuan.html?v=20261213a'],qixing:['#qxf','qixing.html?v=20261213a']};Object.keys(FR).forEach(k=>$(FR[k][0]).hidden=k!==v);const f=$(FR[v][0]);if(!f.getAttribute('src'))f.src=FR[v][1];return}
   if(!['color','category','craft','culture','era','museum'].includes(v))v='color';
   const wasMap=mapOn;mapOn=false;$('#mapv').hidden=true;hall.hidden=false;$('#rail').hidden=false;
   view=v;history.replaceState(null,'','#'+v);
@@ -1221,7 +1224,7 @@ $('#cultureSwitch').addEventListener('click',e=>{const b=e.target.closest('[data
 addEventListener('message',e=>{const f=$('#cultureFrame');if(e.origin!==location.origin||e.source!==f.contentWindow||!e.data?.zjCultureOpen)return;const o=D.find(o=>o.key===e.data.zjCultureOpen);if(o)openLB(o)});
 addEventListener('message',e=>{const f=$('#gxf');if(e.origin!==location.origin||!f||e.source!==f.contentWindow||!e.data?.zjGalaxyOpen)return;const o=D.find(o=>o.key===e.data.zjGalaxyOpen);if(o)openLB(o)});
 $('#tourBtn').addEventListener('click',()=>{if(mapOn)return;tour?stopTour():startTour()});
-document.querySelector('.halls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='spectrum'){atlasOn?closeAtlas():openAtlas();return}if(atlasOn)closeAtlas();if(b.dataset.v==='hall'){const H=['color','category','craft','era','museum'];if(homeOn||mapOn||!H.includes(view))setView(lastHall,true);return}if(b.dataset.v==='map'||b.dataset.v==='galaxy'||b.dataset.v==='scroll'){if($('#mapv').hidden||location.hash!=='#'+b.dataset.v)setView(b.dataset.v)}else if(b.dataset.v==='culture'){if(homeOn||mapOn||view!=='culture')setView('culture-atlas')}else if(homeOn||mapOn||b.dataset.v!==view)setView(b.dataset.v,true)});
+document.querySelector('.halls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='spectrum'){atlasOn?closeAtlas():openAtlas();return}if(atlasOn)closeAtlas();if(b.dataset.v==='hall'){const H=['color','category','craft','era','museum'];if(homeOn||mapOn||!H.includes(view))setView(lastHall,true);return}if(b.dataset.v==='map'||b.dataset.v==='galaxy'||b.dataset.v==='scroll'||b.dataset.v==='qixing'){if($('#mapv').hidden||location.hash!=='#'+b.dataset.v)setView(b.dataset.v)}else if(b.dataset.v==='culture'){if(homeOn||mapOn||view!=='culture')setView('culture-atlas')}else if(homeOn||mapOn||b.dataset.v!==view)setView(b.dataset.v,true)});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{if(mapOn)return;query=e.target.value.trim().toLowerCase();layout(true);const g=G[0];if(g)walkTo(g.x-60)},220)});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!mapOn)layout(false)},160)});
 
@@ -1483,7 +1486,7 @@ $('#pStats').addEventListener('click',e=>{if(e.target.closest('[data-atlas]'))op
 const HL=[['color','颜色',()=>`${new Set(D.map(o=>o.band)).size} 个色系，以器命色`],['category','类别',()=>`${new Set(D.map(o=>o.cat)).size} 类材质`],['craft','工艺',()=>`${new Set(D.map(o=>craftsOf(o)[0])).size} 种做法`],['culture','文脉',()=>`${D.filter(o=>o.culture).length} 件文物，沿文化、窑口与流派观看`],['era','年代',()=>'新石器时代至近现代'],['museum','博物馆',()=>`${new Set(D.map(o=>o.mus).filter(Boolean)).size} 处收藏地`],['map','行迹',()=>'在地图上看它们从哪里来'],['galaxy','星河',()=>'按题材与器用聚成星团的文物星河']];
 function renderHome(){const box=$('#hlist');
   const H5=[['color','颜色',()=>`${new Set(D.map(o=>o.band).filter(b=>BANDS.some(x=>x[0]===b))).size} 个色系`],['category','类别',()=>`${new Set(D.map(o=>o.cat)).size} 类材质`],['craft','工艺',()=>`${new Set(D.map(o=>craftsOf(o)[0])).size} 种做法`],['era','年代',()=>'新石器至近现代'],['museum','博物馆',()=>`${new Set(D.map(o=>o.mus).filter(Boolean)).size} 处收藏地`]];
-  const DR=[['spectrum','竹间色谱',()=>`${[...atlasKeep()].filter(o=>mainOf(o)[2]).length} 种颜色，以器命色`],['culture','文脉',()=>`${groups('culture',D).filter(g=>g.k!=='文脉未注明').length} 组文化、窑口、墓葬与遗址`],['map','行迹',()=>`${new Set(D.map(o=>o.mus).filter(Boolean)).size} 处收藏地，一路走来`],['galaxy','星河',()=>`${D.length} 件器物，按题材聚成星团`],['scroll','八千年长卷',()=>'把八千年压成一天，文物按钟点排开']];
+  const DR=[['spectrum','竹间色谱',()=>`${[...atlasKeep()].filter(o=>mainOf(o)[2]).length} 种颜色，以器命色`],['culture','文脉',()=>`${groups('culture',D).filter(g=>g.k!=='文脉未注明').length} 组文化、窑口、墓葬与遗址`],['map','行迹',()=>`${new Set(D.map(o=>o.mus).filter(Boolean)).size} 处收藏地，一路走来`],['galaxy','星河',()=>`${D.length} 件器物，按题材聚成星团`],['qixing','器形流变',()=>'84 件容器，按类别与时代排开'],['scroll','八千年长卷',()=>'把八千年压成一天，文物按钟点排开']];
   if(!box.querySelector('.door')){box.innerHTML=DR.map(([v,t])=>`<button class="door" data-go="${v}" data-door="${v}"><canvas aria-hidden="true"></canvas><span class="dl"><b>${t}</b><em></em></span></button>`).join('')+`<div class="dhall"><b>展厅</b><div class="dh">${H5.map(([v,t])=>`<button data-go="${v}"><b>${t}</b><i></i></button>`).join('')}</div></div>`;initDoors()}
   DR.forEach(([v,,d])=>{const n=box.querySelector(`.door[data-door="${v}"] em`);if(n)n.textContent=d()});
   H5.forEach(([v,,d])=>{const n=box.querySelector(`.dh [data-go="${v}"] i`);if(n)n.textContent=d()});startDoors()}
@@ -1494,7 +1497,9 @@ const doorHex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 function hslOf(h){const [r,g,b]=doorHex(h),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let hu=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));hu=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4}return [hu*60,s,l]}
 function mapFit(w,h){const [x0,y0,x1,y1]=DOORGEO.b,p=Math.min(w,h)*.08,s=Math.min((w-2*p)/(x1-x0),(h-2*p)/(y1-y0));return {s,ox:(w-(x1-x0)*s)/2-x0*s+w*.06,oy:(h-(y1-y0)*s)/2-y0*s-h*.05}}
 function landLayer(c,w,h,k=1){const f=mapFit(w,h);c.save();c.translate(f.ox,f.oy);c.scale(f.s,f.s);c.fillStyle=`rgba(236,227,210,${.035*k})`;c.fill(DOORPATH);c.lineWidth=.8/f.s;c.strokeStyle=`rgba(236,227,210,${.17*k})`;c.stroke(DOORPATH);c.restore();return f}
+const QXG=[[0.07,0.39,0.51,0.55,0.51,0.49,0.47,0.44,0.42,0.39,0.35,0.32,0.29,0.27,0.26,0.24,0.23,0.22,0.21,0.2,0.2,0.19,0.19,0.19,0.19,0.21,0.24,0.24,0.25,0.24,0.24,0.21,0.18,0.17,0.17,0.21,0.23,0.24,0.26,0.27,0.28,0.29,0.31,0.31,0.28,0.25,0.21,0.02],[0.01,0.07,0.11,0.12,0.15,0.15,0.14,0.16,0.16,0.15,0.18,0.22,0.25,0.27,0.28,0.35,0.38,0.42,0.47,0.5,0.52,0.54,0.56,0.57,0.58,0.58,0.58,0.6,0.62,0.64,0.65,0.64,0.63,0.61,0.58,0.54,0.48,0.45,0.41,0.36,0.5,0.48,0.45,0.47,0.47,0.44,0.28,0.15],[0.06,0.21,0.22,0.23,0.24,0.24,0.25,0.26,0.26,0.27,0.28,0.29,0.3,0.31,0.31,0.32,0.33,0.35,0.36,0.37,0.38,0.39,0.4,0.41,0.42,0.44,0.47,0.48,0.49,0.5,0.51,0.51,0.51,0.51,0.51,0.5,0.49,0.5,0.47,0.45,0.43,0.41,0.41,0.4,0.38,0.36,0.32,0.05],[0.05,0.22,0.24,0.32,0.32,0.33,0.37,0.38,0.37,0.37,0.38,0.4,0.4,0.39,0.4,0.41,0.42,0.44,0.48,0.5,0.53,0.55,0.57,0.58,0.59,0.6,0.61,0.62,0.58,0.55,0.52,0.48,0.49,0.48,0.47,0.46,0.45,0.43,0.4,0.4,0.4,0.4,0.42,0.42,0.42,0.4,0.34,0.07],[0.02,0.21,0.25,0.29,0.3,0.37,0.4,0.44,0.45,0.47,0.53,0.59,0.6,0.63,0.64,0.65,0.67,0.68,0.69,0.7,0.71,0.72,0.72,0.73,0.73,0.72,0.73,0.74,0.75,0.75,0.75,0.73,0.72,0.72,0.71,0.7,0.64,0.63,0.61,0.59,0.57,0.54,0.5,0.46,0.43,0.39,0.34,0.05],[0.05,0.15,0.49,0.63,0.68,0.7,0.73,0.76,0.79,0.87,0.95,0.98,0.99,0.98,0.99,1.02,1.04,1.04,1.06,1.06,1.02,1.0,0.98,0.96,0.92,0.88,0.8,0.68,0.52,0.5,0.48,0.47,0.47,0.46,0.46,0.47,0.46,0.59,0.7,0.71,0.72,0.71,0.71,0.69,0.68,0.64,0.57,0.15],[0.1,0.47,0.61,0.65,0.75,0.8,0.92,0.94,0.95,0.94,0.94,0.94,0.94,0.96,0.96,0.95,0.94,0.94,0.93,0.92,0.92,0.91,0.89,0.86,0.82,0.79,0.72,0.69,0.67,0.64,0.62,0.61,0.62,0.61,0.59,0.58,0.57,0.56,0.55,0.54,0.52,0.5,0.49,0.5,0.49,0.47,0.41,0.04],[0.1,0.4,0.47,0.51,0.52,0.53,0.67,0.75,0.79,0.81,0.83,0.86,0.88,0.9,0.95,0.98,1.01,1.02,1.04,1.05,1.06,1.06,1.06,1.07,1.07,1.06,1.06,1.05,1.05,1.04,1.02,1.01,0.99,0.97,0.95,0.93,0.91,0.88,0.85,0.82,0.78,0.73,0.7,0.67,0.63,0.54,0.41,0.1],[0.08,0.44,0.57,0.74,0.85,0.92,0.97,1.02,1.04,1.06,1.07,1.12,1.16,1.23,1.28,1.29,1.3,1.3,1.3,1.29,1.28,1.26,1.21,1.15,1.13,1.12,1.11,1.1,1.09,1.09,1.08,1.06,1.05,0.94,0.93,0.9,0.98,0.96,0.94,0.9,0.86,0.81,0.77,0.72,0.66,0.56,0.36,0.07],[0.15,0.88,1.06,1.19,1.23,1.25,1.26,1.26,1.26,1.26,1.26,1.25,1.24,1.23,1.21,1.19,1.17,1.14,1.1,1.08,1.07,1.08,1.07,1.02,0.96,0.96,0.94,0.9,0.9,0.89,0.88,0.87,0.86,0.83,0.81,0.8,0.79,0.77,0.75,0.73,0.72,0.69,0.66,0.64,0.61,0.57,0.47,0.07]];
 const doorDraw={
+  qixing(){return (c,w,h,t)=>{c.clearRect(0,0,w,h);const n=QXG.length,bx=((t/9000)%1)*1.3-.15,cw=w*.86/n;let gb=0;const GB=Math.max(...QXG.map(g=>Math.min(h*.4,cw*.84/Math.max(...g)))),y0=Math.max(h*.08,(h*.58-GB)/2);QXG.forEach((g,i)=>{const gh=Math.min(h*.4,cw*.84/Math.max(...g));gb=Math.max(gb,gh);const cx=w*(.07+.86*(i+.5)/n),k=Math.max(0,1-Math.abs(cx/w-bx)/.22);c.beginPath();for(let j=0;j<48;j++){const x=cx+g[j]*gh/2,y=y0+j*gh/47;j?c.lineTo(x,y):c.moveTo(x,y)}for(let j=47;j>=0;j--)c.lineTo(cx-g[j]*gh/2,y0+j*gh/47);c.closePath();if(k>0){c.fillStyle=`rgba(255,236,205,${(.08*k).toFixed(3)})`;c.fill()}c.strokeStyle=`rgba(201,166,107,${(.32+.6*k).toFixed(3)})`;c.lineWidth=1.2;c.stroke()});c.fillStyle='rgba(201,166,107,.35)';c.fillRect(w*.05,y0+gb+10,w*.9,1)}},
   spectrum(){const a=D.map(o=>mainOf(o)[0]).filter(h=>/^#[0-9a-f]{6}$/i.test(h||'')).map(h=>[h,...hslOf(h)]);
     /* each relic's main colour as one point: hue runs left to right, light to dark top to bottom, greys gathered at the right; a slow beam of light passes over them */
     const rnd=i=>{const x=Math.sin(i*12.9898+.7)*43758.5453;return x-Math.floor(x)};
@@ -1567,7 +1572,7 @@ $('#hlist').addEventListener('click',e=>{const b=e.target.closest('[data-go]');i
 $('.brand').addEventListener('click',()=>{if(atlasOn)closeAtlas();showHome()});
 /* boot */
 let init='home';try{init=localStorage.getItem('zj-hall')||init}catch(e){}
-const h=location.hash.slice(1);if(['home','spectrum','color','category','craft','culture','culture-atlas','era','museum','map','galaxy','scroll','about'].includes(h))init=h;else if(!h)init='home';
+const h=location.hash.slice(1);if(['home','spectrum','color','category','craft','culture','culture-atlas','era','museum','map','galaxy','scroll','qixing','about'].includes(h))init=h;else if(!h)init='home';
 /* ===== 光：器物飞进大图 · 观众打光 · 首页开场 · 换页的光 ===== */
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 const onScreen=r=>r&&r.width>4&&r.height>4&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight;
@@ -1630,7 +1635,7 @@ opening();
 const cjObjs=()=>D.map(o=>({key:o.key,no:o.no,name:o.name,era:o.era,mus:o.mus,culture:o.culture,description:o.description,th:o.imgs[0]?thumbSrc(o,o.imgs[0][0]):'',ar:o.imgs[0]&&o.imgs[0][2]?o.imgs[0][1]/o.imgs[0][2]:1}));
 addEventListener('message',e=>{const cj=document.getElementById('cjf');if(cj&&e.source===cj.contentWindow&&e.data&&e.data.zjNeed){cj.contentWindow.postMessage({zjObjs:cjObjs()},'*');return}
   if(cj&&e.source===cj.contentWindow&&e.data&&['era','color','category','craft','museum'].includes(e.data.zjGo)){setView(e.data.zjGo,true);return}
-  const f=[document.getElementById('xj'),cj].find(x=>x&&e.source===x.contentWindow);if(!f||!e.data||!e.data.zjOpen)return;const o=(typeof order!=='undefined'&&order.find?order.find(x=>x.key===e.data.zjOpen):null)||D.find(x=>x.key===e.data.zjOpen);if(o)openLB(o)});
+  const f=[document.getElementById('xj'),cj,document.getElementById('qxf')].find(x=>x&&e.source===x.contentWindow);if(!f||!e.data||!e.data.zjOpen)return;const o=(typeof order!=='undefined'&&order.find?order.find(x=>x.key===e.data.zjOpen):null)||D.find(x=>x.key===e.data.zjOpen);if(o)openLB(o)});
 const go=()=>{setView(init==='spectrum'?'home':init,false);if(init==='spectrum')openAtlas();const m=h.match(/^o(\d+)$/);if(m){const o=D.find(o=>o.no===+m[1]);if(o)setTimeout(()=>openLB(o),300)}};
 /*M:BEGIN*//* ===== 手机端：像原生应用一样（2026-12-13）===== */
 (()=>{
@@ -1669,7 +1674,7 @@ document.body.appendChild(tab);
 const back=document.createElement('div');back.className='mback';document.body.appendChild(back);
 const more=document.createElement('div');more.className='msheet';more.setAttribute('role','dialog');more.setAttribute('aria-label','更多');document.body.appendChild(more);
 const doorText=k=>{const d=document.querySelector(`#hlist [data-door="${k}"]`)||document.querySelector(`#hlist [data-go="${k}"]`);const em=d&&d.querySelector('em');return em?em.textContent.trim():''};
-function renderMore(){const cur=curTab.sub;const R=[['spectrum','竹间色谱'],['culture-atlas','文脉'],['scroll','八千年长卷'],['about','关于竹间浑人']];
+function renderMore(){const cur=curTab.sub;const R=[['spectrum','竹间色谱'],['culture-atlas','文脉'],['qixing','器形流变'],['scroll','八千年长卷'],['about','关于竹间浑人']];
   more.innerHTML='<i class="grab"></i>'+R.map(([k,n])=>{const s=doorText(k==='culture-atlas'?'culture':k);return `<button class="mrow" type="button" data-go="${k}"${cur===k?' aria-current="page"':''}><span class="tx"><b>${n}</b>${s?`<span>${esc(s)}</span>`:''}</span><i class="ar">›</i></button>`}).join('')}
 const srch=document.createElement('div');srch.className='msearchv';srch.setAttribute('role','dialog');srch.setAttribute('aria-label','搜索');
 srch.innerHTML='<div class="sh"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" enterkeyhint="search" autocomplete="off" placeholder="寻一件器物"></label><button class="sx" type="button">取消</button></div><div class="sr"></div>';
