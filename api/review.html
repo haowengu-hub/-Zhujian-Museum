@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>勘误审核 · 竹间光影</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--bg:#0c0b0a;--pn:#15130f;--ink:#e8e1d5;--dim:#9a9184;--gold:#c9a86a;--line:rgba(201,168,106,.28);--zhu:#c4513b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans SC",system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:"Noto Serif SC",serif;font-weight:500}
+main{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px;flex-wrap:wrap}
+header h1{margin:0;font-size:26px;letter-spacing:.08em}header .sub{color:var(--dim);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}.tabs button{background:none;border:1px solid transparent;color:var(--dim);padding:4px 12px;border-radius:99px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.login{max-width:360px;margin:12vh auto;text-align:center}.login input{width:100%;padding:12px 14px;background:var(--pn);border:1px solid var(--line);color:var(--ink);border-radius:10px;font:inherit;margin:16px 0}
+button.b{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 18px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+button.b.gold{background:var(--gold);border-color:var(--gold);color:#1a140b}button.b.zhu{border-color:rgba(196,81,59,.6);color:#e58a74}
+button.b:disabled{opacity:.4;cursor:default}
+.card{background:var(--pn);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:18px 20px;margin:0 0 16px;display:grid;grid-template-columns:84px 1fr;gap:16px}
+.card img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#222}
+.card h3{margin:0;font-size:19px}.meta{color:var(--dim);font-size:12.5px}
+table{border-collapse:collapse;width:100%;margin:10px 0}td{padding:6px 8px 6px 0;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.05)}
+td.k{color:var(--gold);white-space:nowrap;width:5.5em}td.from s{color:var(--dim);text-decoration-color:var(--zhu)}
+td.to input{width:100%;background:#0f0e0c;border:1px solid var(--line);color:#f0b9a8;padding:5px 8px;border-radius:6px;font:inherit}
+.sw{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:-4px;margin-right:4px;border:1px solid rgba(255,255,255,.15)}
+.note{white-space:pre-wrap;background:#0f0e0c;border-left:2px solid var(--line);padding:8px 12px;margin:8px 0;border-radius:0 8px 8px 0}
+.ai{border-left-color:var(--gold)}.ai b{color:var(--gold);font-weight:500}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.st{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--dim);margin-left:8px}
+.st.accepted{color:var(--gold);border-color:var(--gold)}.st.rejected{color:#e58a74;border-color:rgba(196,81,59,.6)}
+.empty{color:var(--dim);text-align:center;padding:60px 0}
+a{color:var(--gold)}
+@media(max-width:560px){.card{grid-template-columns:1fr}.card img{width:100%;height:160px}}
+</style></head>
+<body><main id="app"></main>
+<script>
+const NM={name:'器名',era:'年代',cat:'类别',mus:'收藏地',excavationLocation:'出土地点',culture:'文化·窑口',craft:'工艺',color:'颜色'};
+const OP={accept:'建议采纳',reject:'建议驳回',unsure:'拿不准'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const app=document.getElementById('app');let KEY='';try{KEY=localStorage.getItem('zj-kw-key')||''}catch{}
+let tab='todo',rows=[];
+async function call(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'X-KW-Key':KEY,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(r.status===401)throw Object.assign(Error('密码不对'),{auth:1});if(!r.ok)throw Error(j.error||'出错了');return j}
+function login(msg){app.innerHTML=`<div class="login"><h1 class="serif">勘误审核</h1><p class="meta">${esc(msg||'输入审核密码')}</p><input id="k" type="password" autocomplete="current-password" placeholder="审核密码"><button class="b gold" id="go">进入</button></div>`;
+  const go=()=>{KEY=document.getElementById('k').value.trim();try{localStorage.setItem('zj-kw-key',KEY)}catch{}load()};document.getElementById('go').onclick=go;document.getElementById('k').onkeydown=e=>{if(e.key==='Enter')go()}}
+const fmt=t=>t?new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const val=(f,v)=>f==='color'?(v||[]).map(c=>`<span class="sw" style="background:${esc(c.hex)}"></span>${esc(c.cn||c.hex)}`).join(' '):f==='craft'?esc((v||[]).join('、')):esc(v);
+async function load(){if(!KEY)return login();try{rows=(await call('/api/admin/reports')).reports;render()}catch(e){if(e.auth)return login('密码不对，再试一次');app.innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
+function render(){const todo=rows.filter(r=>r.status==='new'||r.status==='notified'),done=rows.filter(r=>r.status==='accepted'||r.status==='rejected');const list=tab==='todo'?todo:done;
+  app.innerHTML=`<header><h1>勘误审核</h1><span class="sub">待处理 ${todo.length} · 已处理 ${done.length}</span><span class="tabs"><button data-t="todo" aria-pressed="${tab==='todo'}">待处理</button><button data-t="done" aria-pressed="${tab==='done'}">已处理</button></span></header>`+
+  (list.length?list.map(card).join(''):`<p class="empty">${tab==='todo'?'没有待处理的勘误':'还没有处理过的勘误'}</p>`);
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+  app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(+b.dataset.id,b.dataset.act,b))}
+function card(r){const ch=r.final||r.changes,open=r.status==='new'||r.status==='notified';
+  const tr=Object.entries(r.changes).map(([f,v])=>{const to=(r.final&&r.final[f])?r.final[f].to:v.to;const editable=open&&f!=='color';
+    return `<tr><td class="k">${NM[f]||f}</td><td class="from"><s>${val(f,v.from)||'（空）'}</s></td><td class="to">${editable?`<input data-f="${f}" data-id="${r.id}" value="${esc(f==='craft'?(to||[]).join('、'):to)}">`:val(f,to)}</td></tr>`}).join('');
+  const img=r.obj_img?`<img src="/img/s/${esc(r.obj_img)}.webp" alt="" loading="lazy">`:'<img alt="">';
+  const st=open?'':`<span class="st ${r.status}">${r.status==='accepted'?'已采纳':'已驳回'}${r.decided_by==='ai'?' · AI 判定':''}${r.applied_at?' · 已改进数据':''}</span>`;
+  return `<article class="card">${img}<div><h3>${esc(r.obj_name||'其他问题')}${st}</h3><div class="meta">#${r.id} · ${fmt(r.created_at)}${r.who?' · '+esc(r.who)+(r.pub?'（愿意公开）':'（不公开）'):''}${r.contact?' · 联系：'+esc(r.contact):''}</div>
+  ${tr?`<table>${tr}</table>`:''}${r.note?`<div class="note">${esc(r.note)}</div>`:''}${r.evidence?`<div class="note">依据：${esc(r.evidence).replace(/(https?:\/\/[^\s，。]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</div>`:''}
+  ${r.ai_opinion?`<div class="note ai"><b>AI：${OP[r.ai_opinion]||esc(r.ai_opinion)}</b>　${esc(r.ai_reason||'')}</div>`:''}${r.decision_note?`<div class="note">${esc(r.decision_note)}</div>`:''}
+  ${open?`<div class="acts"><button class="b gold" data-act="accept" data-id="${r.id}">采纳</button><button class="b zhu" data-act="reject" data-id="${r.id}">驳回</button></div>`:''}</div></article>`}
+async function act(id,a,btn){const r=rows.find(x=>x.id===id);btn.disabled=true;
+  try{const body={id,status:a==='accept'?'accepted':'rejected',decided_by:'owner',decided_at:new Date().toISOString()};
+    if(a==='accept'){const fin=JSON.parse(JSON.stringify(r.changes));app.querySelectorAll(`input[data-id="${id}"]`).forEach(i=>{const f=i.dataset.f;fin[f].to=f==='craft'?i.value.split(/[、,，\s]+/).filter(Boolean):i.value.trim()});body.final=fin}
+    await call('/api/admin/update',body);Object.assign(r,body,{final:body.final||null});render()}catch(e){btn.disabled=false;alert(e.message)}}
+load();
+</script></body></html>

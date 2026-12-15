@@ -1,0 +1,10 @@
+{
+  // 竹间光影：静态网站 + 勘误服务。推送到 main 后由 Cloudflare Workers Builds 自动部署。
+  "name": "zhujian-museum",
+  "main": "api/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "zhujian-kanwu" }],
+  "vars": { "ADMIN_HASH": "e615fdca515cdf6a78efc9bc94fd68f74d0eebaef4ad6b6d4ff10f533879b095" },
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }]
+}

@@ -770,6 +770,116 @@ html{-webkit-tap-highlight-color:transparent}
   html body .home{padding-bottom:28px}
 }
 </style>
+<style id="kwstyle">.kwb{display:flex;align-items:center;font-size:13px;letter-spacing:.2em;color:var(--dim);border:1px solid #2a241e;border-radius:999px;padding:4px 12px;min-height:36px;background:none;cursor:pointer}
+.kwb:hover{color:var(--paper);border-color:#4a4036}
+.kwlink{align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--mute);font-size:12.5px;letter-spacing:.2em;cursor:pointer;border-bottom:1px solid transparent}
+.kwlink:hover{color:var(--accent);border-bottom-color:currentColor}
+.kw{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;background:rgba(6,5,4,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+.kw.on{opacity:1;pointer-events:auto}
+.kw .kwp{position:relative;width:min(620px,94vw);max-height:min(88vh,920px);overflow-y:auto;overscroll-behavior:contain;background:var(--wall);border:1px solid var(--line);border-radius:6px;padding:30px 34px 26px;color:var(--paper);font-family:var(--f-body);transform:translateY(10px);transition:transform .3s cubic-bezier(.22,.7,.12,1)}
+.kw.on .kwp{transform:none}
+.kw h2{font-family:var(--f-display);font-weight:600;font-size:26px;letter-spacing:.12em;margin:0}
+.kw .kwsub{color:var(--dim);font-size:13.5px;margin:6px 0 22px;letter-spacing:.04em}
+.kw .kwx{position:absolute;top:16px;right:16px;width:40px;height:40px;display:grid;place-items:center;background:none;border:0;color:var(--dim);cursor:pointer}
+.kw .kwx svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none}
+.kw .kwx:hover{color:var(--paper)}
+.kwobj{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.kwobj img{width:56px;height:56px;object-fit:cover;border-radius:3px;background:#1a1612}
+.kwobj b{font-family:var(--f-display);font-weight:600;font-size:18px;letter-spacing:.06em;display:block}
+.kwobj span{color:var(--dim);font-size:12.5px}
+.kwobj button{margin-left:auto;background:none;border:0;color:var(--mute);font-size:12.5px;letter-spacing:.1em;cursor:pointer}
+.kwobj button:hover{color:var(--paper)}
+/* 展签：左侧细线 */
+.kwl{border-left:1px solid #3a332b;padding:4px 0 4px 18px;margin:0 0 20px;display:grid;grid-template-columns:5.5em 1fr;gap:4px 14px;align-items:start}
+.kwl dt{color:var(--mute);font-size:12.5px;letter-spacing:.04em;padding-top:9px}
+.kwl dd{margin:0;min-width:0}
+.kwv{display:block;width:100%;text-align:left;background:none;border:0;border-radius:3px;padding:6px 8px;margin-left:-8px;color:var(--paper);font:inherit;font-size:15px;line-height:1.6;cursor:text;position:relative}
+.kwv:hover{background:rgba(255,255,255,.035)}
+.kwv:hover::after{content:"改";position:absolute;right:8px;top:7px;font-size:11px;color:var(--mute);letter-spacing:.2em}
+.kwv .em{color:var(--mute)}
+.kwv s{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;margin-right:10px}
+.kwv ins{text-decoration:none;color:#e07a62;font-family:var(--f-display);font-weight:600;letter-spacing:.04em;border-bottom:1px solid rgba(196,81,59,.55)}
+.kwin{width:100%;background:#0b0a08;border:1px solid #4a3a2f;border-radius:3px;padding:6px 8px;margin-left:-8px;color:#f0c2b4;font:inherit;font-size:15px;line-height:1.6;outline:none}
+.kwin:focus{border-color:var(--accent)}
+.kwundo{background:none;border:0;color:var(--mute);font-size:12px;cursor:pointer;padding:2px 0;letter-spacing:.1em}
+.kwundo:hover{color:var(--paper)}
+/* 工艺签条 */
+.kwch{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0}
+.kwc{display:inline-flex;align-items:center;gap:2px;border:1px solid #3a332b;border-radius:3px;padding:3px 4px 3px 10px;font-size:14px;color:var(--paper);background:none;cursor:pointer}
+.kwc.main{border-color:#8a7a66}
+.kwc.main::before{content:"主";font-size:10.5px;color:var(--dim);margin-right:6px;letter-spacing:0}
+.kwc.add{color:#e07a62;border-color:rgba(196,81,59,.6)}
+.kwc.gone{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--accent);cursor:default}
+.kwc i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.kwc i:hover{color:var(--accent)}
+.kwplus{border:1px dashed #3a332b;border-radius:3px;background:none;color:var(--dim);font-size:14px;padding:3px 12px;cursor:pointer}
+.kwplus:hover{color:var(--paper);border-color:#5a4e42}
+.kwch .kwin{width:9em;margin-left:0;padding:3px 8px;font-size:14px}
+/* 颜色 */
+.kwsw{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0;align-items:center}
+.kws{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--paper)}
+.kws b{width:22px;height:22px;border-radius:3px;border:1px solid rgba(255,255,255,.12)}
+.kws.add{color:#e07a62}.kws.add b{outline:1px solid rgba(196,81,59,.8);outline-offset:2px}
+.kws.gone{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--accent)}.kws.gone b{opacity:.35}
+.kws i{font-style:normal;color:var(--mute);cursor:pointer;width:20px;text-align:center}.kws i:hover{color:var(--accent)}
+.kwpick{background:none;border:1px solid #3a332b;border-radius:999px;color:var(--dim);font-size:12.5px;letter-spacing:.12em;padding:4px 12px;cursor:pointer}
+.kwpick:hover,.kwpick[aria-pressed=true]{color:var(--paper);border-color:#6a5c4e}
+.kwph{grid-column:1/-1;position:relative;margin:4px 0 6px;border-radius:3px;background:#0b0a08;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.kwph canvas{display:block;width:100%;height:auto;border-radius:3px}
+.kwph p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8px 12px;font-size:12.5px;color:var(--ink2);background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
+.kwlp{position:absolute;width:96px;height:96px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 18px rgba(0,0,0,.6);pointer-events:none;transform:translate(-50%,-115%);overflow:hidden;display:none}
+.kwlp canvas{width:100%;height:100%}
+.kwlp span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:11px;color:#fff;text-shadow:0 1px 3px #000}
+/* 表单下半 */
+.kwf{display:grid;gap:14px;margin:6px 0 0}
+.kwf label{display:grid;gap:6px;font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+.kwf input[type=text],.kwf textarea,.kwq{width:100%;background:#0b0a08;border:1px solid var(--line);border-radius:3px;padding:9px 11px;color:var(--paper);font:inherit;font-size:14.5px;outline:none}
+.kwf textarea{min-height:76px;resize:vertical;line-height:1.7}
+.kwf input:focus,.kwf textarea:focus,.kwq:focus{border-color:#6a5c4e}
+.kwf .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kwf .ck{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:12.5px;cursor:pointer}
+.kwf .ck input{accent-color:var(--accent);width:16px;height:16px}
+.kwhp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.kwfoot{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2)}
+.kwfoot .err{color:#e07a62;font-size:13px;flex:1}
+.kwgo{margin-left:auto;background:var(--accent);color:#fff6ef;border:0;border-radius:999px;padding:10px 24px;font:inherit;font-size:14.5px;letter-spacing:.2em;cursor:pointer}
+.kwgo:disabled{background:#3a2a24;color:#8a7066;cursor:default}
+.kwtx{background:none;border:0;color:var(--dim);font-size:13px;letter-spacing:.12em;cursor:pointer;padding:6px 0}
+.kwtx:hover{color:var(--paper)}
+/* 选文物 */
+.kwres{display:grid;gap:2px;margin:12px 0 0;max-height:46vh;overflow-y:auto}
+.kwres button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-radius:3px;padding:6px;color:var(--paper);cursor:pointer}
+.kwres button:hover{background:rgba(255,255,255,.04)}
+.kwres img{width:44px;height:44px;object-fit:cover;border-radius:2px;background:#1a1612}
+.kwres b{font-weight:400;font-size:14.5px;display:block}.kwres span{font-size:12px;color:var(--dim)}
+.kwnone{margin-top:16px}
+/* 送出后：盖印 */
+.kwdone{text-align:center;padding:26px 0 8px}
+.kwseal{width:92px;height:92px;margin:0 auto 22px;border:3px solid var(--accent);border-radius:6px;color:var(--accent);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:52px;line-height:1;transform:rotate(-6deg);animation:kwstamp .5s cubic-bezier(.2,1.4,.4,1) both;box-shadow:inset 0 0 0 3px rgba(196,81,59,.18)}
+@keyframes kwstamp{from{transform:rotate(-6deg) scale(1.8);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+.kwdone p{font-family:var(--f-display);font-size:18px;letter-spacing:.08em;margin:0 0 26px}
+.kwdone .acts{display:flex;gap:22px;justify-content:center}
+/* 勘误致谢 */
+.kwth{margin-top:8px}
+.kwth ol{list-style:none;margin:0;padding:0;columns:2 220px;column-gap:28px}
+.kwth li{break-inside:avoid;padding:12px 0 12px 16px;border-left:1px solid #3a332b;margin:0 0 14px}
+.kwth li b{font-family:var(--f-display);font-weight:600;font-size:19px;letter-spacing:.08em;display:block}
+.kwth li span{font-size:12.5px;color:var(--dim);line-height:1.7}
+.kwth .anon{color:var(--dim);font-size:13.5px;margin:6px 0 0}
+.kwth .none{color:var(--dim);font-size:14px;line-height:1.9;margin:24px 0}
+@media(prefers-reduced-motion:reduce){.kwseal{animation:none}.kw,.kw .kwp{transition:none}}
+@media(max-width:760px){
+  .kw{align-items:stretch}
+  .kw .kwp{width:100%;max-height:none;height:100%;border:0;border-radius:0;padding:calc(env(safe-area-inset-top,0px) + 22px) 20px calc(env(safe-area-inset-bottom,0px) + 22px)}
+  .kw h2{font-size:23px}
+  .kwl{grid-template-columns:4.8em 1fr;gap:2px 10px;padding-left:14px}
+  .kwv,.kwin{font-size:16px}
+  .kwv:hover::after{display:none}
+  .kwf .row2{grid-template-columns:1fr}
+  .kwf input[type=text],.kwf textarea,.kwq{font-size:16px}
+  .kwth ol{columns:1}
+}
+</style>
 <div class="app">
   <div class="top">
     <button class="brand" type="button" title="回到主页"><i class="bk" aria-hidden="true">‹</i><img src="assets/seal.png" alt=""><span>竹间光影</span></button><span class="vname" id="vname"></span>
@@ -1637,6 +1747,146 @@ addEventListener('message',e=>{const cj=document.getElementById('cjf');if(cj&&e.
   if(cj&&e.source===cj.contentWindow&&e.data&&['era','color','category','craft','museum'].includes(e.data.zjGo)){setView(e.data.zjGo,true);return}
   const f=[document.getElementById('xj'),cj,document.getElementById('qxf')].find(x=>x&&e.source===x.contentWindow);if(!f||!e.data||!e.data.zjOpen)return;const o=(typeof order!=='undefined'&&order.find?order.find(x=>x.key===e.data.zjOpen):null)||D.find(x=>x.key===e.data.zjOpen);if(o)openLB(o)});
 const go=()=>{setView(init==='spectrum'?'home':init,false);if(init==='spectrum')openAtlas();const m=h.match(/^o(\d+)$/);if(m){const o=D.find(o=>o.no===+m[1]);if(o)setTimeout(()=>openLB(o),300)}};
+/*KW:BEGIN*//* —— 勘误：来访者在展签上直接改，送到作者的勘误库 —— */
+const KW=(()=>{
+const API=window.KW_API!==undefined?window.KW_API:(/\.workers\.dev$/.test(location.hostname)?'':'https://zhujian-museum.guihw24.workers.dev');
+const TF=[['name','器名'],['era','年代'],['cat','类别'],['mus','收藏地'],['excavationLocation','出土地点'],['culture','文化·窑口']];
+const LISTS={era:ERA_ORDER,cat:[...new Set(D.map(o=>o.cat))],mus:[...new Set(D.map(o=>o.mus).filter(Boolean))],culture:[...new Set(D.flatMap(o=>(o.culture||'').split(/[、,，]/)).filter(Boolean))]};
+const CRAFTS=CRAFT.map(x=>x[0]);
+const el=document.createElement('div');el.className='kw';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','勘误');
+el.innerHTML='<div class="kwp"><button class="kwx" type="button" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="kwbody"></div></div>';
+document.body.appendChild(el);
+const body=el.querySelector('.kwbody');
+let st=null,ret=null;
+const dl=(id,arr)=>`<datalist id="${id}">${arr.map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
+const isOn=()=>el.classList.contains('on');
+function show(){if(!isOn()){ret=document.activeElement;el.classList.add('on')}el.querySelector('.kwp').scrollTop=0}
+function close(){el.classList.remove('on');st=null;if(ret&&ret.focus)try{ret.focus()}catch(e){}}
+el.querySelector('.kwx').onclick=close;
+el.addEventListener('click',e=>{if(e.target===el)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&isOn()){e.stopPropagation();close()}},true);
+
+/* 选一件文物，或者不是某件文物的问题 */
+function pick(){st={mode:'pick'};
+  body.innerHTML=`<h2>勘误</h2><p class="kwsub">哪里不对，直接在展签上改。先找到那件文物。</p><input class="kwq" type="search" placeholder="寻一件器物" aria-label="寻一件器物" autocomplete="off"><div class="kwres"></div><button class="kwtx kwnone" type="button">不是某件文物的问题 ›</button>`;
+  const q=body.querySelector('.kwq'),res=body.querySelector('.kwres');
+  const run=()=>{const t=q.value.trim().toLowerCase();const L=t?D.filter(o=>o.q.includes(t)).slice(0,30):[];
+    res.innerHTML=L.map(o=>`<button type="button" data-k="${o.key}"><img alt="" loading="lazy" src="${thumbSrc(o,o.cover[0])||''}"><span><b>${esc(o.name)}</b><span>${esc(o.era)}${o.mus?' · '+esc(o.mus):''}</span></span></button>`).join('')};
+  q.oninput=run;res.onclick=e=>{const b=e.target.closest('[data-k]');if(b)edit(D.find(o=>o.key===b.dataset.k))};
+  body.querySelector('.kwnone').onclick=()=>edit(null);
+  show();setTimeout(()=>q.focus(),60)}
+
+/* 在展签上改 */
+function edit(o,img){
+  const op=o?opOf(o):null;
+  st={mode:'edit',o,img:o?(img||o.cover[0]):'',v:{},
+    crs:o?craftsOf(o).map(c=>({c,s:'keep'})):[],
+    col:o?op.p.map(c=>({hex:c[0].toLowerCase(),cn:c[2]||nameFor(c[0],o.cat,o.name),s:+c[1]||0,st:'keep'})):[],
+    picking:false};
+  if(o)TF.forEach(([f])=>st.v[f]=o[f]||'');
+  render();show()}
+function orig(f){return st.o?(st.o[f]||''):''}
+function render(){const o=st.o;
+  const head=o?`<div class="kwobj"><img alt="" src="${thumbSrc(o,o.cover[0])||''}"><div><b>${esc(o.name)}</b><span>${esc(o.era)}${o.mus?' · '+esc(o.mus):''}</span></div><button type="button" class="kwre">换一件</button></div>`:'';
+  const rows=o?TF.map(([f,n])=>`<dt>${n}</dt><dd data-f="${f}">${valBtn(f)}</dd>`).join('')+
+    `<dt>工艺</dt><dd><div class="kwch">${st.crs.map((x,k)=>`<span class="kwc${x.s==='gone'?' gone':''}${x.s==='add'?' add':''}${k===st.crs.findIndex(y=>y.s!=='gone')&&x.s!=='gone'?' main':''}" data-k="${k}" role="button" tabindex="0" title="${x.s==='gone'?'':'设为主要工艺'}">${esc(x.c)}${x.s==='gone'?`<i data-undo="${k}" title="恢复">↺</i>`:`<i data-del="${k}" title="去掉">×</i>`}</span>`).join('')}<button class="kwplus" type="button">＋</button></div></dd>`+
+    `<dt>颜色</dt><dd><div class="kwsw">${st.col.map((c,k)=>`<span class="kws${c.st==='gone'?' gone':''}${c.st==='add'?' add':''}"><b style="background:${c.hex}"></b>${esc(c.cn)}${c.st==='gone'?`<i data-cu="${k}" title="恢复">↺</i>`:`<i data-cd="${k}" title="去掉">×</i>`}</span>`).join('')}<button class="kwpick" type="button" aria-pressed="${st.picking}">从照片取色</button></div></dd>`+
+    (st.picking?`<div class="kwph"><canvas></canvas><div class="kwlp"><canvas width="96" height="96"></canvas><span></span></div><p>在照片上点一下，取到的颜色会加到上面。</p></div>`:''):'';
+  body.innerHTML=`<h2>勘误</h2><p class="kwsub">哪里不对，直接在展签上改。</p>${head}${o?`<dl class="kwl">${rows}</dl>`:''}
+  <div class="kwf"><label>其他<textarea class="kwnote" placeholder="${o?'别的问题，比如照片、介绍、展览名称':'哪里不对，写在这里'}">${esc(st.note||'')}</textarea></label>
+  <label>依据（选填）<input type="text" class="kwev" placeholder="展签照片、博物馆官网链接、书名页码都可以" value="${esc(st.ev||'')}"></label>
+  <div class="row2"><label>署名（选填）<input type="text" class="kwwho" maxlength="30" placeholder="怎么称呼你" value="${esc(st.who||'')}"></label>
+  <label>联系方式（选填）<input type="text" class="kwct" maxlength="120" placeholder="只有作者看得到" value="${esc(st.ct||'')}"></label></div>
+  <label class="ck"><input type="checkbox" class="kwpub"${st.pub===false?'':' checked'}>被采纳后，在勘误致谢页公开我的署名</label>
+  <input class="kwhp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+  <div class="kwfoot"><button class="kwtx kwthx" type="button">勘误致谢</button><span class="err" role="alert"></span><button class="kwgo" type="button">送出勘误</button></div>
+  ${dl('kw-era',LISTS.era)}${dl('kw-cat',LISTS.cat)}${dl('kw-mus',LISTS.mus)}${dl('kw-culture',LISTS.culture)}${dl('kw-craft',CRAFTS)}`;
+  wire();if(st.picking)photo()}
+function valBtn(f){const a=orig(f),b=st.v[f];
+  return `<button class="kwv" type="button">${b===a?(a?esc(a):'<span class="em">（空）</span>'):`${a?`<s>${esc(a)}</s>`:''}<ins>${esc(b)||'（删去）'}</ins>`}</button>${b!==a?`<button class="kwundo" type="button" data-u="${f}">撤回</button>`:''}`}
+function sync(){if(!st)return;const g=s=>body.querySelector(s);
+  st.note=g('.kwnote').value;st.ev=g('.kwev').value;st.who=g('.kwwho').value;st.ct=g('.kwct').value;st.pub=g('.kwpub').checked;
+  g('.kwgo').disabled=!dirty()}
+function changes(){const c={},o=st.o;if(!o)return c;
+  TF.forEach(([f])=>{const a=orig(f),b=(st.v[f]||'').trim();if(a!==b)c[f]={from:a,to:b}});
+  const cf=craftsOf(o),ct=st.crs.filter(x=>x.s!=='gone').map(x=>x.c);if(cf.join('|')!==ct.join('|'))c.craft={from:cf,to:ct};
+  const of=st.col.filter(x=>x.st!=='add'),ot=st.col.filter(x=>x.st!=='gone');
+  if(of.map(x=>x.hex).join()!==ot.map(x=>x.hex).join())c.color={from:of.map(({hex,cn,s})=>({hex,cn,s})),to:ot.map(({hex,cn,s})=>({hex,cn,s}))};
+  return c}
+const dirty=()=>Object.keys(changes()).length>0||!!(st.note||'').trim();
+function wire(){const g=s=>body.querySelector(s);
+  body.querySelectorAll('.kwf input,.kwf textarea').forEach(i=>i.addEventListener('input',sync));sync();
+  const re=g('.kwre');if(re)re.onclick=pick;
+  g('.kwthx').onclick=thanks;g('.kwgo').onclick=send;
+  body.querySelectorAll('dd[data-f]').forEach(dd=>{const f=dd.dataset.f;
+    dd.querySelector('.kwv').onclick=()=>{const list=LISTS[f]?` list="kw-${f}"`:'';dd.innerHTML=`<input class="kwin" type="text"${list} value="${esc(st.v[f])}" aria-label="改成">`;
+      const i=dd.querySelector('input');i.focus();i.select();
+      const done=()=>{st.v[f]=i.value.trim();dd.innerHTML=valBtn(f);wireVal(dd);sync()};
+      i.addEventListener('blur',done);i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.blur()}if(e.key==='Escape'){e.stopPropagation();i.value=st.v[f];i.blur()}})};
+    wireVal(dd)});
+  const ch=g('.kwch');if(ch){ch.onclick=e=>{const d=e.target.closest('[data-del]'),u=e.target.closest('[data-undo]'),c=e.target.closest('.kwc');
+      if(d){const k=+d.dataset.del;if(st.crs[k].s==='add')st.crs.splice(k,1);else st.crs[k].s='gone';return render()}
+      if(u){st.crs[+u.dataset.undo].s='keep';return render()}
+      if(c&&!c.classList.contains('gone')){const k=+c.dataset.k;st.crs.unshift(st.crs.splice(k,1)[0]);render()}};
+    ch.onkeydown=e=>{const c=e.target.closest('.kwc');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}};
+    g('.kwplus').onclick=()=>{const b=g('.kwplus');b.outerHTML='<input class="kwin" type="text" list="kw-craft" placeholder="工艺名" aria-label="添加工艺">';const i=g('.kwch .kwin');i.focus();
+      const done=()=>{const v=i.value.trim();if(v&&!st.crs.some(x=>x.c===v&&x.s!=='gone')){const old=st.crs.find(x=>x.c===v);if(old)old.s='keep';else st.crs.push({c:v,s:'add'})}render()};
+      i.addEventListener('blur',done);i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.blur()}})}}
+  const sw=g('.kwsw');if(sw)sw.onclick=e=>{const d=e.target.closest('[data-cd]'),u=e.target.closest('[data-cu]');
+    if(d){const k=+d.dataset.cd;if(st.col[k].st==='add')st.col.splice(k,1);else st.col[k].st='gone';return render()}
+    if(u){st.col[+u.dataset.cu].st='keep';return render()}
+    if(e.target.closest('.kwpick')){st.picking=!st.picking;render()}}}
+function wireVal(dd){const f=dd.dataset.f,u=dd.querySelector('[data-u]');if(u)u.onclick=()=>{st.v[f]=orig(f);dd.innerHTML=valBtn(f);wireVal(dd);sync()};
+  const v=dd.querySelector('.kwv');if(v&&!v.onclick)v.onclick=()=>{render();body.querySelector(`dd[data-f="${f}"] .kwv`).click()}}
+
+/* 从照片取色：放大镜跟着手指 */
+function photo(){const o=st.o,box=body.querySelector('.kwph'),cv=box.querySelector('canvas'),lp=box.querySelector('.kwlp'),lc=lp.querySelector('canvas'),lt=lp.querySelector('span');
+  const im=new Image();let P=null;
+  (loadPack?loadPack(o):Promise.resolve()).then(()=>{im.src=bigSrc(o,st.img)||bigSrc(o,o.cover[0])});
+  im.onload=()=>{const w=Math.min(1400,im.naturalWidth),h=Math.round(w*im.naturalHeight/im.naturalWidth);cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);try{P=x.getImageData(0,0,w,h)}catch(e){P=null;box.querySelector('p').textContent='这张照片暂时取不了色'}};
+  const at=e=>{const r=cv.getBoundingClientRect();const u=Math.min(Math.max((e.clientX-r.left)/r.width,0),1),v=Math.min(Math.max((e.clientY-r.top)/r.height,0),1);return {u,v,X:e.clientX-r.left,Y:e.clientY-r.top}};
+  const hexAt=(u,v)=>{const cx=Math.round(u*(P.width-1)),cy=Math.round(v*(P.height-1));let r=0,g=0,b=0,n=0;
+    for(let y=cy-2;y<=cy+2;y++)for(let x=cx-2;x<=cx+2;x++){if(x<0||y<0||x>=P.width||y>=P.height)continue;const i=(y*P.width+x)*4;r+=P.data[i];g+=P.data[i+1];b+=P.data[i+2];n++}
+    return '#'+[r,g,b].map(c=>Math.round(c/n).toString(16).padStart(2,'0')).join('')};
+  const loupe=e=>{if(!P)return;const p=at(e);lp.style.display='block';lp.style.left=p.X+'px';lp.style.top=p.Y+'px';
+    const c=lc.getContext('2d');c.imageSmoothingEnabled=false;const s=12,sx=p.u*cv.width-s,sy=p.v*cv.height-s;c.clearRect(0,0,96,96);c.drawImage(cv,sx,sy,s*2,s*2,0,0,96,96);
+    c.strokeStyle='rgba(255,255,255,.9)';c.strokeRect(44,44,8,8);const h=hexAt(p.u,p.v);lt.textContent=nameFor(h,o.cat,o.name)};
+  let down=false;
+  box.addEventListener('pointerdown',e=>{down=true;box.setPointerCapture(e.pointerId);loupe(e)});
+  box.addEventListener('pointermove',e=>{if(down||e.pointerType==='mouse')loupe(e)});
+  box.addEventListener('pointerleave',()=>{if(!down)lp.style.display='none'});
+  box.addEventListener('pointerup',e=>{if(!down||!P)return;down=false;lp.style.display='none';const p=at(e),h=hexAt(p.u,p.v);
+    if(st.col.filter(c=>c.st!=='gone').length>=5){toast('最多五种颜色，先去掉一种');return}
+    st.col.push({hex:h,cn:nameFor(h,o.cat,o.name),s:0,st:'add'});st.picking=false;render()})}
+
+async function send(){sync();const b=body.querySelector('.kwgo'),err=body.querySelector('.err');if(!dirty())return;
+  b.disabled=true;b.textContent='正在送出';err.textContent='';
+  const o=st.o,payload={key:o?o.key:'',name:o?o.name:'',img:o?o.cover[0]:'',changes:changes(),note:(st.note||'').trim(),evidence:(st.ev||'').trim(),who:(st.who||'').trim(),pub:st.pub!==false,contact:(st.ct||'').trim(),hp:body.querySelector('.kwhp').value,page:location.href.slice(0,200)};
+  try{const r=await fetch(API+'/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw Error(j.error||'没送出去，稍后再试');done()}
+  catch(e){b.disabled=false;b.textContent='送出勘误';err.textContent=e instanceof TypeError?'没送出去，检查一下网络再试':e.message}}
+function done(){st={mode:'done'};
+  body.innerHTML=`<div class="kwdone"><div class="kwseal" aria-hidden="true">勘</div><p>已收到。核实后会改到展签上。</p><div class="acts"><button class="kwtx" type="button" data-a="th">看看勘误致谢</button><button class="kwtx" type="button" data-a="x">好</button></div></div>`;
+  body.querySelector('[data-a=th]').onclick=thanks;body.querySelector('[data-a=x]').onclick=close;show()}
+
+/* 勘误致谢 */
+async function thanks(){st={mode:'thanks'};
+  body.innerHTML=`<h2>勘误致谢</h2><p class="kwsub">这些名字，帮竹间光影改正了展签上的错误。</p><div class="kwth"><p class="none">正在载入……</p></div>`;show();
+  const box=body.querySelector('.kwth');
+  try{const r=await fetch(API+'/api/thanks');if(!r.ok)throw 0;const j=await r.json();if(!st||st.mode!=='thanks')return;
+    box.innerHTML=j.people.length||j.anon?`${j.people.length?`<ol>${j.people.map(p=>`<li><b>${esc(p.name)}</b><span>勘正 ${p.items.map(esc).join('、')}</span></li>`).join('')}</ol>`:''}${j.anon?`<p class="anon">另有 ${j.anon} 处勘误来自未署名的来访者，一并致谢。</p>`:''}`
+      :`<p class="none">还没有被采纳的勘误。看到哪里不对，欢迎来改。</p><button class="kwtx" type="button">我来勘误 ›</button>`;
+    const b=box.querySelector('button');if(b)b.onclick=pick}
+  catch(e){if(st&&st.mode==='thanks')box.innerHTML='<p class="none">暂时连不上，稍后再来看。</p>'}}
+
+/* 入口 */
+const tb=document.querySelector('.tools .count');
+if(tb){const b=document.createElement('button');b.className='kwb';b.type='button';b.textContent='勘误';b.title='哪里不对，直接在展签上改';b.onclick=pick;tb.before(b)}
+const stp=document.querySelector('#lb .side .step');
+if(stp){const b=document.createElement('button');b.className='kwlink';b.type='button';b.textContent='勘误';b.onclick=()=>{if(cur)edit(cur,cur.imgs[ci]&&cur.imgs[ci][0])};stp.before(b)}
+return {el,on:isOn,close,open:pick,edit,thanks};
+})();
+/*KW:END*/
 /*M:BEGIN*//* ===== 手机端：像原生应用一样（2026-12-13）===== */
 (()=>{
 const MQ=matchMedia('(max-width:760px)'),TQ=matchMedia('(hover:none),(pointer:coarse)');
@@ -1674,8 +1924,8 @@ document.body.appendChild(tab);
 const back=document.createElement('div');back.className='mback';document.body.appendChild(back);
 const more=document.createElement('div');more.className='msheet';more.setAttribute('role','dialog');more.setAttribute('aria-label','更多');document.body.appendChild(more);
 const doorText=k=>{const d=document.querySelector(`#hlist [data-door="${k}"]`)||document.querySelector(`#hlist [data-go="${k}"]`);const em=d&&d.querySelector('em');return em?em.textContent.trim():''};
-function renderMore(){const cur=curTab.sub;const R=[['spectrum','竹间色谱'],['culture-atlas','文脉'],['qixing','器形流变'],['scroll','八千年长卷'],['about','关于竹间浑人']];
-  more.innerHTML='<i class="grab"></i>'+R.map(([k,n])=>{const s=doorText(k==='culture-atlas'?'culture':k);return `<button class="mrow" type="button" data-go="${k}"${cur===k?' aria-current="page"':''}><span class="tx"><b>${n}</b>${s?`<span>${esc(s)}</span>`:''}</span><i class="ar">›</i></button>`}).join('')}
+function renderMore(){const cur=curTab.sub;const R=[['spectrum','竹间色谱'],['culture-atlas','文脉'],['qixing','器形流变'],['scroll','八千年长卷'],['kanwu','勘误'],['kanwu-thanks','勘误致谢'],['about','关于竹间浑人']];
+  more.innerHTML='<i class="grab"></i>'+R.map(([k,n])=>{const s=k==='kanwu'?'哪里不对，直接在展签上改':k==='kanwu-thanks'?'谢谢每一位帮忙改错的人':doorText(k==='culture-atlas'?'culture':k);return `<button class="mrow" type="button" data-go="${k}"${cur===k?' aria-current="page"':''}><span class="tx"><b>${n}</b>${s?`<span>${esc(s)}</span>`:''}</span><i class="ar">›</i></button>`}).join('')}
 const srch=document.createElement('div');srch.className='msearchv';srch.setAttribute('role','dialog');srch.setAttribute('aria-label','搜索');
 srch.innerHTML='<div class="sh"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" enterkeyhint="search" autocomplete="off" placeholder="寻一件器物"></label><button class="sx" type="button">取消</button></div><div class="sr"></div>';
 document.body.appendChild(srch);
@@ -1695,7 +1945,7 @@ function closeMore(){more.classList.remove('on');if(!tocOpen())back.classList.re
 const tocOpen=()=>!$('#toc').hidden;
 back.addEventListener('click',()=>{if(more.classList.contains('on'))closeMore();if(tocOpen()){$('#toc').hidden=true;$('#tocBtn').textContent='全部展区 ▴'}back.classList.remove('on')});
 more.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;closeMore();
-  if(g==='spectrum'){if(!atlasOn)openAtlas();return}if(atlasOn)closeAtlas();setView(g,false)});
+  if(g==='kanwu'){KW.open();return}if(g==='kanwu-thanks'){KW.thanks();return}if(g==='spectrum'){if(!atlasOn)openAtlas();return}if(atlasOn)closeAtlas();setView(g,false)});
 /* 底部面板向下拖可关闭 */
 [more,$('#toc')].forEach(sh=>{let y0=null,dy=0;sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
   sh.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){sh.style.transition='none';sh.style.transform=`translateY(${dy}px)`}},{passive:true});
@@ -1736,6 +1986,7 @@ history.replaceState=function(s,t,u){
   if(typeof u==='string'&&u[0]==='#')shown=u;return RS(s,t,u)};
 const _sv=setView;setView=function(v,a){if(v!=='culture-atlas'||coalesce)return _sv(v,a);coalesce=1;try{_sv(v,a)}finally{coalesce=false}};
 const OV=[
+  {n:'kw',on:()=>KW.on(),off:()=>KW.close()},
   {n:'card',on:()=>$('#cardv').classList.contains('open'),off:()=>closeCard()},
   {n:'search',on:()=>srch.classList.contains('on'),off:()=>closeSearch()},
   {n:'more',on:()=>more.classList.contains('on'),off:()=>closeMore()},
@@ -1748,7 +1999,7 @@ function ovCheck(){if(!isT())return;const now=new Set(OV.filter(o=>o.on()).map(o
   openSet.forEach(n=>{if(!now.has(n)&&!popping&&history.state&&history.state.zjo===n)RS({zjv:1},'',location.hash)});
   openSet=now}
 const mo=new MutationObserver(()=>queueMicrotask(ovCheck));
-[$('#cardv'),srch,more,lb,atlas].forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}));mo.observe($('#toc'),{attributes:true,attributeFilter:['hidden']});
+[KW.el,$('#cardv'),srch,more,lb,atlas].forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}));mo.observe($('#toc'),{attributes:true,attributeFilter:['hidden']});
 addEventListener('popstate',()=>{if(!isT())return;
   const top=OV.find(o=>o.on());
   if(top){popping=true;try{top.off()}finally{popping=false}openSet=new Set(OV.filter(o=>o.on()).map(o=>o.n));return}
