@@ -1412,24 +1412,42 @@ async function makeCard(o){
   toast('正在生成配色卡');
   try{await loadPack(o);const src=bigSrc(o,o.imgs[0][0])||coverSrc(o);
     const [img,seal]=await Promise.all([loadImg(src),loadImg('assets/seal.png').catch(()=>null)]);
-    const op=opOf(o),txt=o.name+op.p.map(c=>c[2]).join('')+(o.era||'')+(o.mus||'')+'竹间光影浑人主色';
-    await Promise.all(['600 54px "Noto Serif SC"','400 26px "Noto Serif SC"','300 24px "Noto Serif SC"','300 20px "Noto Sans SC"','italic 400 24px "Cormorant Garamond"'].map(f=>document.fonts.load(f,txt).catch(()=>{})));
+    const op=opOf(o),cs=op.p.slice(0,5),pc=pcts(cs),no=String(o.no||'').padStart(3,'0');
+    const txt=o.name+cs.map(c=>c[2]).join('')+(o.era||'')+(o.mus||'')+'竹间光影浑人器色主色占比';
+    await Promise.all(['600 64px "Noto Serif SC"','400 30px "Noto Serif SC"','400 22px "Noto Serif SC"','300 22px "Noto Sans SC"','400 22px "Noto Sans SC"','italic 400 26px "Cormorant Garamond"'].map(f=>document.fonts.load(f,txt).catch(()=>{})));
     const W=1080,H=1440,cv=$('#cardCv');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-    x.fillStyle='#0b0a08';x.fillRect(0,0,W,H);
-    const PX=60,PY=60,PW=W-120,PH=800,ir=img.width/img.height,br=PW/PH;
-    let dw=PW,dh=PH;if(ir>br)dh=PW/ir;else dw=PH*ir;
-    const off=(PH-dh)/2,B=PY+off+dh;x.drawImage(img,PX+(PW-dw)/2,PY+off,dw,dh);
-    x.textBaseline='alphabetic';x.fillStyle='#ece3d2';fitText(x,o.name,'600 {}px "Noto Serif SC",serif',54,PW);x.fillText(o.name,PX,B+92);
-    x.fillStyle='#9a8f7d';x.font='300 24px "Noto Serif SC",serif';x.fillText([o.era,o.mus].filter(Boolean).join('  ·  '),PX,B+136);
-    const pc=pcts(op.p),n=op.p.length,g=14,cw=(PW-g*(n-1))/n,top=B+180,ch=150;
-    op.p.forEach((c,k)=>{const X=PX+k*(cw+g);x.fillStyle=c[0];x.fillRect(X,top,cw,ch);
-      if(k===op.m){x.fillStyle='#c9a66b';x.fillRect(X,top+ch+8,cw,3)}
-      x.fillStyle='#ddd3c2';fitText(x,c[2]||'',' 400 {}px "Noto Serif SC",serif',26,cw);x.fillText(c[2]||'',X,top+ch+48);
-      x.fillStyle='#857b6d';x.font='300 20px "Noto Sans SC",sans-serif';x.fillText(c[0].toUpperCase(),X,top+ch+80);
-      x.fillStyle=luma(c[0])>.5?'rgba(24,19,14,.72)':'rgba(255,248,236,.86)';x.font='300 26px "Noto Sans SC",sans-serif';x.textAlign='right';x.fillText(pc[k]+'%',X+cw-14,top+ch-16);x.textAlign='left'});
-    const fy=H-64;if(seal)x.drawImage(seal,PX,fy-34,40,40*seal.height/seal.width);
-    x.fillStyle='#cfc5b3';x.font='400 22px "Noto Serif SC",serif';x.fillText('竹间光影 · 竹间浑人',PX+56,fy);
-    x.fillStyle='#857b6d';x.font='italic 400 24px "Cormorant Garamond",serif';x.textAlign='right';x.fillText('Zhujian Images',W-PX,fy);x.textAlign='left';
+    const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{const A=rgb(a),B=rgb(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+    const main=cs[op.m]||cs[0],paper=mix('#f3eee5',main[0],.07),ink='#2b2620',sub='#857b6e',rule='rgba(43,38,32,.16)';
+    x.fillStyle=paper;x.fillRect(0,0,W,H);
+    const PX=72,PW=W-PX*2;x.textBaseline='alphabetic';
+    /* 顶栏 */
+    x.fillStyle=sub;x.font='400 22px "Noto Sans SC",sans-serif';x.fillText('竹间光影 · 器色',PX,96);
+    x.textAlign='right';x.font='italic 400 26px "Cormorant Garamond",serif';x.fillText('No. '+no,W-PX,96);x.textAlign='left';
+    x.fillStyle=rule;x.fillRect(PX,116,PW,1);
+    /* 照片（铺满） */
+    const FY=140,FH=720,ir=img.width/img.height;let sw=img.width,sh=img.height,sx=0,sy=0;
+    if(ir>PW/FH){sw=img.height*PW/FH;sx=(img.width-sw)/2}else{sh=img.width*FH/PW;sy=(img.height-sh)*.45}
+    x.fillStyle=main[0];x.fillRect(PX,FY,PW,FH);x.drawImage(img,sx,sy,sw,sh,PX,FY,PW,FH);
+    /* 比例色带：按占比从多到少 */
+    const BY=FY+FH+16,BH=34,ord=cs.map((c,k)=>[c,pc[k]]).sort((a,b)=>b[1]-a[1]),G=3,avail=PW-G*(ord.length-1);let bx=PX;
+    ord.forEach(([c,p],k)=>{const w=k===ord.length-1?PX+PW-bx:Math.max(6,Math.round(avail*p/100));x.fillStyle=c[0];x.fillRect(bx,BY,w,BH);bx+=w+G});
+    /* 器名 */
+    x.fillStyle=ink;fitText(x,o.name,'600 {}px "Noto Serif SC",serif',64,PW);x.fillText(o.name,PX,BY+BH+88);
+    x.fillStyle=sub;x.font='300 22px "Noto Sans SC",sans-serif';x.fillText([o.era,o.mus].filter(Boolean).join('　·　'),PX,BY+BH+130);
+    /* 色票表 */
+    const T0=BY+BH+164,T1=H-120,RH=Math.min(84,(T1-T0)/cs.length);
+    cs.forEach((c,k)=>{const y=T0+k*RH,cy=y+RH/2;x.fillStyle=rule;x.fillRect(PX,y,PW,1);
+      const S=RH-26;x.fillStyle=c[0];x.fillRect(PX,cy-S/2,S,S);
+      x.fillStyle=ink;fitText(x,c[2]||'—','400 {}px "Noto Serif SC",serif',30,300);x.textBaseline='middle';x.fillText(c[2]||'—',PX+S+28,cy+1);
+      if(k===op.m){const w=x.measureText(c[2]||'—').width;x.fillStyle='#c4513b';x.font='400 18px "Noto Sans SC",sans-serif';x.fillText('主色',PX+S+28+w+16,cy+2)}
+      x.fillStyle=sub;x.font='300 22px "Noto Sans SC",sans-serif';const r=rgb(c[0]);
+      x.fillText(c[0].toUpperCase(),PX+500,cy+1);x.fillText(r.join(' · '),PX+640,cy+1);
+      x.fillStyle=ink;x.font='400 22px "Noto Sans SC",sans-serif';x.textAlign='right';x.fillText(pc[k]+'%',W-PX,cy+1);x.textAlign='left';x.textBaseline='alphabetic'});
+    x.fillStyle=rule;x.fillRect(PX,T0+cs.length*RH,PW,1);
+    /* 页脚 */
+    const fy=H-62;if(seal)x.drawImage(seal,PX,fy-30,34,34*seal.height/seal.width);
+    x.fillStyle=ink;x.font='400 22px "Noto Serif SC",serif';x.fillText('竹间浑人 摄',PX+48,fy);
+    x.fillStyle=sub;x.font='italic 400 26px "Cormorant Garamond",serif';x.textAlign='right';x.fillText('Zhujian Images',W-PX,fy);x.textAlign='left';
     const url=cv.toDataURL('image/png');$('#cardImg').src=url;const a=$('#cardDl');a.href=url;a.download=`竹间光影-${o.name}-配色卡.png`;
     $('#cardv').classList.add('open');$('#toast').classList.remove('on');
   }catch(e){toast('配色卡生成失败，请稍后再试')}}
