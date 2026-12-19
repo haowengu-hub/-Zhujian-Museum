@@ -1484,7 +1484,7 @@ function nameFor(h,cat,nm){const L=vlab(h),C=Math.hypot(L[1],L[2]);let best='',b
     if(C>=8&&Cc>=8){let dh=Math.abs(Math.atan2(L[2],L[1])-Math.atan2(c[2],c[1]))*180/Math.PI;if(dh>180)dh=360-dh;ok=dh<=30&&dl<=32}else if(C<12&&Cc<12)ok=dl<=16;
     if(ok){const d=Math.hypot(L[0]-c[0],L[1]-c[1],L[2]-c[2])-b;if(d<sd){sd=d;sb=n}}});if(sb)return sb}
   cs.forEach(([n,x,b])=>{const c=vlab(x),Cc=Math.hypot(c[1],c[2]);let d=Math.hypot(L[0]-c[0],L[1]-c[1],L[2]-c[2]);
-    if(C>=5){if(Cc<4)d+=8+(C-5)*1.5;else{let dh=Math.abs(Math.atan2(L[2],L[1])-Math.atan2(c[2],c[1]))*180/Math.PI;if(dh>180)dh=360-dh;if(dh>35)d+=(dh-35)*.8}}else if(Cc>=8)d+=Cc;
+    if(C>=5){if(Cc<4)d+=8+(C-5)*1.5;else{let dh=Math.abs(Math.atan2(L[2],L[1])-Math.atan2(c[2],c[1]))*180/Math.PI;if(dh>180)dh=360-dh;if(dh>35)d+=(dh-35)*.8;/* 黄绿分界：色相已偏绿（Lab 色相≥104°）的颜色，不叫黄色系的名字 */const hc=(Math.atan2(L[2],L[1])*180/Math.PI+360)%360,hv=(Math.atan2(c[2],c[1])*180/Math.PI+360)%360;if(C>=10&&hc>=104&&hc<=170&&hv<101)d+=12}}else if(Cc>=8)d+=Cc;
     d-=b;if(d<bd){bd=d;best=n}});return best}
 
 const dE=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
