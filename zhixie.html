@@ -4,103 +4,131 @@
 <link rel="icon" href="assets/seal.png"><link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
-  --void:#070605;--wall:#0e0c0a;--paper:#ece3d2;--dim:#857b6d;
-  --gilt:#c9a66b;--seal:#b02b20;--accent:#c4513b;
+  --void:#070605;--paper:#ece3d2;--dim:#8a8073;--faint:#5e564b;
+  --gilt:#c9a66b;--seal:#b02b20;--accent:#c4513b;--rule:#352e26;
   --f-display:"Noto Serif SC","Songti SC","STSong",serif;
   --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --f-latin:"Cormorant Garamond","Noto Serif SC",Georgia,serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--void);color:var(--paper);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
-body{min-height:100svh;display:flex;flex-direction:column;
-  /* 一盏顶灯，和展厅同一种暗 */
-  background:radial-gradient(120% 70% at 50% -10%,rgba(255,236,206,.07),transparent 60%),var(--void)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;color:var(--paper);font-family:var(--f-display);
+  -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;
+  background:radial-gradient(130% 62% at 50% -14%,rgba(255,236,206,.055),transparent 62%),var(--void)}
 a{color:inherit}
-.wrap{width:100%;max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 28px) 24px calc(env(safe-area-inset-bottom,0px) + 40px);flex:1}
-.back{display:inline-flex;align-items:center;gap:9px;color:var(--dim);text-decoration:none;font-size:13.5px;letter-spacing:.14em;padding:6px 0}
+.page{width:100%;max-width:820px;margin:0 auto;flex:1;
+  padding:calc(env(safe-area-inset-top,0px) + 22px) 22px calc(env(safe-area-inset-bottom,0px) + 34px)}
+.back{display:inline-flex;align-items:center;gap:9px;color:var(--faint);text-decoration:none;
+  font-family:var(--f-body);font-size:12.5px;letter-spacing:.18em;padding:6px 2px}
 .back:hover{color:var(--paper)}
-.back img{width:17px;height:17px;opacity:.75}
-header{margin:38px 0 0;text-align:center}
-header h1{font-family:var(--f-display);font-weight:600;font-size:clamp(28px,7vw,38px);letter-spacing:.3em;text-indent:.3em;margin:0}
-header .en{font-family:var(--f-latin);font-style:italic;color:var(--dim);font-size:15px;letter-spacing:.08em;margin:10px 0 0}
-header p{color:var(--dim);font-size:14.5px;line-height:2;margin:20px auto 0;max-width:30em}
-.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--gilt),transparent);margin:30px auto 0;opacity:.55}
-/* 名录 */
-.list{margin:38px 0 0}
-.list ol{list-style:none;margin:0;padding:0;columns:2 230px;column-gap:30px}
-/* 名字还少的时候，两栏会把一个名字孤零零吊在左边；少于四个就单栏居中 */
-.list.few ol{columns:1;max-width:20em;margin:0 auto}
-.list li{break-inside:avoid;padding:13px 0 13px 17px;border-left:1px solid #3a332b;margin:0 0 15px}
-.list li b{font-family:var(--f-display);font-weight:600;font-size:19.5px;letter-spacing:.08em;display:block}
-.list li span{display:block;font-size:12.5px;color:var(--dim);line-height:1.75;margin-top:5px}
-.anon{color:var(--dim);font-size:13.5px;line-height:1.9;margin:4px 0 0;padding-left:17px;border-left:1px solid #2a2520}
-.state{color:var(--dim);font-size:14.5px;line-height:2;text-align:center;margin:44px 0}
-/* 你的名字 · 空位 */
-.slot{break-inside:avoid;padding:13px 0 13px 17px;border-left:1px dashed #4a4136;margin:0 0 15px;position:relative}
-.slot b{font-family:var(--f-display);font-weight:600;font-size:19.5px;letter-spacing:.08em;display:block;color:#5f564a}
-.slot span{display:block;font-size:12.5px;color:#5f564a;line-height:1.75;margin-top:5px}
-.seal{position:absolute;right:8px;top:8px;width:56px;height:56px;border:2.5px solid var(--accent);border-radius:5px;color:var(--accent);
-  display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1;transform:rotate(-7deg);
-  box-shadow:inset 0 0 0 2.5px rgba(196,81,59,.18);opacity:0}
-.stamped .seal{animation:stamp .55s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes stamp{from{transform:rotate(-7deg) scale(1.9);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:1}}
-/* 底下的邀请 */
-.ask{margin:52px 0 0;text-align:center}
-.ask p{color:var(--dim);font-size:14px;line-height:2;margin:0 0 20px}
-.ask a{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:3px;
-  padding:11px 26px;font-size:14.5px;letter-spacing:.2em}
-.ask a:hover{filter:brightness(1.08)}
-footer{text-align:center;color:#5f564a;font-size:12.5px;letter-spacing:.1em;padding:0 24px calc(env(safe-area-inset-bottom,0px) + 26px)}
-@media(max-width:760px){.list ol{columns:1}header h1{letter-spacing:.22em;text-indent:.22em}}
+.back img{width:15px;height:15px;opacity:.6}
+
+/* ——— 碑 ——— */
+.stele{position:relative;margin:30px 0 0;padding:0 clamp(18px,5vw,54px) 46px;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  box-shadow:inset 0 1px 0 rgba(236,227,210,.05),inset 0 -1px 0 rgba(236,227,210,.05)}
+/* 乌丝栏：极淡的界格竖线 */
+.stele::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(236,227,210,.028) 0 1px,transparent 1px 86px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent)}
+.stele>*{position:relative}
+
+/* 碑额 */
+.e{text-align:center;padding:46px 0 0}
+.e h1{margin:0;font-weight:600;font-size:clamp(23px,5.4vw,30px);letter-spacing:.56em;text-indent:.56em;color:#f3ecdd}
+.e .lat{margin:16px 0 0;font-family:var(--f-latin);font-style:italic;font-size:13px;letter-spacing:.1em;color:var(--faint)}
+.e hr{border:0;height:0;border-top:1px solid var(--rule);margin:26px auto 0;width:min(100%,420px)}
+.e hr+hr{margin-top:3px;opacity:.5}
+.e p.in{font-family:var(--f-body);font-size:13.5px;line-height:2.15;color:var(--dim);margin:26px auto 0;max-width:27em}
+
+/* 题名 */
+.names{margin:44px 0 0}
+.names ol{list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:30px 34px}
+.names.few ol{grid-template-columns:minmax(0,22em);justify-content:center}
+.n{position:relative;padding-left:2.1em}
+.n .no{position:absolute;left:0;top:.5em;font-size:11.5px;letter-spacing:.04em;color:var(--faint)}
+.n b{display:block;font-weight:600;font-size:21px;letter-spacing:.1em;line-height:1.3}
+/* 小字夹注 */
+.n .z{font-family:var(--f-body);font-size:11.5px;line-height:1.72;color:var(--dim);margin-top:7px;
+  padding-top:7px;border-top:1px solid rgba(236,227,210,.075)}
+.n .z i{font-style:normal;color:var(--faint);letter-spacing:.1em}
+/* 空位：等一个名字 */
+.n.slot b{color:#5a5248}
+.n.slot .z{color:#5a5248}
+.n.slot b::after{content:"";display:inline-block;width:3.2em;height:1px;background:#4a4238;
+  vertical-align:.34em;margin-left:.5em}
+
+/* 钤印：整页一枚，落在名录末尾 */
+.seal{display:flex;justify-content:flex-end;margin:40px 0 0;opacity:0}
+.seal i{width:52px;height:52px;border:2px solid rgba(176,43,32,.82);border-radius:4px;color:#c4513b;
+  display:grid;place-items:center;font-size:27px;font-weight:700;line-height:1;transform:rotate(-6deg);
+  box-shadow:inset 0 0 0 2px rgba(176,43,32,.16)}
+.stamped .seal{animation:stamp .6s cubic-bezier(.2,1.35,.4,1) .55s both}
+@keyframes stamp{from{transform:scale(1.7);opacity:0}to{transform:scale(1);opacity:1}}
+
+.state{text-align:center;color:var(--dim);font-family:var(--f-body);font-size:13.5px;line-height:2.2;margin:52px 0 10px}
+.state em{font-style:normal;color:var(--faint)}
+
+/* 跋 */
+.ba{margin:40px auto 0;max-width:30em;text-align:center}
+.ba p{font-family:var(--f-body);font-size:12.5px;line-height:2.2;color:var(--faint);margin:0}
+.ba a{display:inline-block;margin:20px 0 0;text-decoration:none;color:#d2705c;
+  font-family:var(--f-body);font-size:13px;letter-spacing:.26em;padding:0 0 7px;border-bottom:1px solid rgba(196,81,59,.4)}
+.ba a:hover{color:#e2866f;border-bottom-color:rgba(196,81,59,.85)}
+footer{text-align:center;color:#4b443b;font-family:var(--f-body);font-size:11.5px;letter-spacing:.2em;
+  padding:0 22px calc(env(safe-area-inset-bottom,0px) + 24px)}
+@media(max-width:640px){
+  .stele{padding-left:16px;padding-right:16px}
+  .e{padding-top:34px}
+  .e h1{letter-spacing:.34em;text-indent:.34em}
+  .names ol{grid-template-columns:1fr;gap:26px}
+}
 @media(prefers-reduced-motion:reduce){.stamped .seal{animation:none;opacity:1}}
 </style></head><body>
-<div class="wrap">
+<div class="page">
   <a class="back" href="index.html"><img src="assets/seal.png" alt="">竹间光影</a>
-  <header>
-    <h1>勘误致谢</h1>
-    <p class="en">With thanks to those who set us right</p>
-    <p>这些名字，帮竹间光影改正了展签上的错误。<br>器物是别人的，照片是我的，知识是大家的。</p>
-    <div class="rule"></div>
-  </header>
-  <div class="list" id="list"><p class="state">正在载入……</p></div>
-  <div class="ask">
-    <p>看到哪里不对，直接在展签上改。<br>采纳之后，如果你愿意署名，名字就留在这一页。</p>
-    <a href="index.html#kanwu">我来勘误 ›</a>
+  <section class="stele" id="stele">
+    <div class="e">
+      <h1>勘误致谢</h1>
+      <p class="lat">with thanks to those who set us right</p>
+      <hr><hr>
+      <p class="in">这些名字，帮竹间光影改正了展签上的错误。<br>器物是别人的，照片是我的，知识是大家的。</p>
+    </div>
+    <div class="names" id="names"><p class="state"><em>正在载入……</em></p></div>
+    <div class="seal" aria-hidden="true"><i>勘</i></div>
+  </section>
+  <div class="ba">
+    <p>看到哪里不对，直接在展签上改。<br>采纳之后，若你愿意署名，名字就留在这方碑上。</p>
+    <a href="index.html#kanwu">我来勘误</a>
   </div>
 </div>
 <footer>竹间光影 · Zhujian Images</footer>
 <script>
 const API=window.KW_API!==undefined?window.KW_API:(/\.workers\.dev$/.test(location.hostname)?'':'https://zhujian-museum.guihw24.workers.dev');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const box=document.getElementById('list');
-/* ?slot=你的名字 只是给截图/录屏用的占位，不写进数据，刷新即走 */
+const box=document.getElementById('names'),stele=document.getElementById('stele');
+const HZ='〇一二三四五六七八九';
+/* 一、二……二十一：题名碑上的序次 */
+const num=n=>n<10?HZ[n]:n===10?'十':n<20?'十'+HZ[n-10]:n<100?HZ[Math.floor(n/10)]+'十'+(n%10?HZ[n%10]:''):String(n);
+/* ?slot=你的名字 只是录屏、截图用的占位，不写进勘误库，刷新即走 */
 const slotName=new URLSearchParams(location.search).get('slot');
-const few=n=>{box.classList.toggle('few',n<4)};
-const slotHTML=n=>`<li class="slot"><b>${esc(n)}</b><span>勘正 ……</span><i class="seal">勘</i></li>`;
-function stamp(){const s=box.querySelector('.slot');if(s)setTimeout(()=>s.classList.add('stamped'),700)}
+/* 勘正的件数多了就不全列，免得一个名字占掉半屏 */
+const zhu=items=>items.length>4?items.slice(0,3).map(esc).join('、')+`　等 ${items.length} 件`:items.map(esc).join('、');
+const row=(name,items,i,slot)=>`<li class="n${slot?' slot':''}"><span class="no">${num(i)}</span><b>${esc(name)}</b>`+
+  `<div class="z"><i>勘正</i> ${items.length?zhu(items):'……'}</div></li>`;
 (async()=>{
-  try{
-    const r=await fetch(API+'/api/thanks');if(!r.ok)throw 0;
-    const j=await r.json();
-    const people=j.people||[];
-    if(!people.length&&!j.anon&&!slotName){
-      box.innerHTML='<p class="state">还没有被采纳的勘误。<br>这一页在等第一个名字。</p>';return;
-    }
-    few(people.length+(slotName?1:0));
-    box.innerHTML=
-      (people.length||slotName
-        ? '<ol>'+people.map(p=>`<li><b>${esc(p.name)}</b><span>勘正 ${(p.items||[]).map(esc).join('、')}</span></li>`).join('')
-          +(slotName?slotHTML(slotName):'')+'</ol>'
-        : '')
-      +(j.anon?`<p class="anon">另有 ${j.anon} 处勘误来自未署名的来访者，一并致谢。</p>`:'');
-    stamp();
-  }catch(e){
-    few(slotName?1:0);
-    box.innerHTML=slotName
-      ? '<ol>'+slotHTML(slotName)+'</ol>'
-      : '<p class="state">暂时连不上，稍后再来看。</p>';
-    stamp();
-  }
+  let people=[],anon=0,live=false;
+  try{const r=await fetch(API+'/api/thanks');if(r.ok){const j=await r.json();people=j.people||[];anon=j.anon||0;live=true}}catch(e){}
+  const total=people.length+(slotName?1:0);
+  if(!live&&!slotName){box.innerHTML='<p class="state"><em>暂时连不上，稍后再来看。</em></p>';return}
+  if(!total&&!anon){box.innerHTML='<p class="state">这方碑还空着。<br><em>等第一个名字。</em></p>';return}
+  box.classList.toggle('few',total<4);
+  box.innerHTML=(total?'<ol>'+people.map((p,i)=>row(p.name,p.items||[],i+1,false)).join('')
+      +(slotName?row(slotName,[],people.length+1,true):'')+'</ol>':'')
+    +(anon?`<p class="state" style="text-align:left;margin:26px 0 0">另有 ${anon} 处勘误来自未署名的来访者，一并致谢。</p>`:'');
+  if(total)stele.classList.add('stamped');
 })();
 </script></body></html>
