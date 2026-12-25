@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>勘误致谢 · 竹间光影</title>
+<meta name="description" content="这些名字，帮竹间光影改正了展签上的错误。">
+<link rel="icon" href="assets/seal.png"><link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --void:#070605;--wall:#0e0c0a;--paper:#ece3d2;--dim:#857b6d;
+  --gilt:#c9a66b;--seal:#b02b20;--accent:#c4513b;
+  --f-display:"Noto Serif SC","Songti SC","STSong",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-latin:"Cormorant Garamond","Noto Serif SC",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--void);color:var(--paper);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
+body{min-height:100svh;display:flex;flex-direction:column;
+  /* 一盏顶灯，和展厅同一种暗 */
+  background:radial-gradient(120% 70% at 50% -10%,rgba(255,236,206,.07),transparent 60%),var(--void)}
+a{color:inherit}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 28px) 24px calc(env(safe-area-inset-bottom,0px) + 40px);flex:1}
+.back{display:inline-flex;align-items:center;gap:9px;color:var(--dim);text-decoration:none;font-size:13.5px;letter-spacing:.14em;padding:6px 0}
+.back:hover{color:var(--paper)}
+.back img{width:17px;height:17px;opacity:.75}
+header{margin:38px 0 0;text-align:center}
+header h1{font-family:var(--f-display);font-weight:600;font-size:clamp(28px,7vw,38px);letter-spacing:.3em;text-indent:.3em;margin:0}
+header .en{font-family:var(--f-latin);font-style:italic;color:var(--dim);font-size:15px;letter-spacing:.08em;margin:10px 0 0}
+header p{color:var(--dim);font-size:14.5px;line-height:2;margin:20px auto 0;max-width:30em}
+.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--gilt),transparent);margin:30px auto 0;opacity:.55}
+/* 名录 */
+.list{margin:38px 0 0}
+.list ol{list-style:none;margin:0;padding:0;columns:2 230px;column-gap:30px}
+/* 名字还少的时候，两栏会把一个名字孤零零吊在左边；少于四个就单栏居中 */
+.list.few ol{columns:1;max-width:20em;margin:0 auto}
+.list li{break-inside:avoid;padding:13px 0 13px 17px;border-left:1px solid #3a332b;margin:0 0 15px}
+.list li b{font-family:var(--f-display);font-weight:600;font-size:19.5px;letter-spacing:.08em;display:block}
+.list li span{display:block;font-size:12.5px;color:var(--dim);line-height:1.75;margin-top:5px}
+.anon{color:var(--dim);font-size:13.5px;line-height:1.9;margin:4px 0 0;padding-left:17px;border-left:1px solid #2a2520}
+.state{color:var(--dim);font-size:14.5px;line-height:2;text-align:center;margin:44px 0}
+/* 你的名字 · 空位 */
+.slot{break-inside:avoid;padding:13px 0 13px 17px;border-left:1px dashed #4a4136;margin:0 0 15px;position:relative}
+.slot b{font-family:var(--f-display);font-weight:600;font-size:19.5px;letter-spacing:.08em;display:block;color:#5f564a}
+.slot span{display:block;font-size:12.5px;color:#5f564a;line-height:1.75;margin-top:5px}
+.seal{position:absolute;right:8px;top:8px;width:56px;height:56px;border:2.5px solid var(--accent);border-radius:5px;color:var(--accent);
+  display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1;transform:rotate(-7deg);
+  box-shadow:inset 0 0 0 2.5px rgba(196,81,59,.18);opacity:0}
+.stamped .seal{animation:stamp .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stamp{from{transform:rotate(-7deg) scale(1.9);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:1}}
+/* 底下的邀请 */
+.ask{margin:52px 0 0;text-align:center}
+.ask p{color:var(--dim);font-size:14px;line-height:2;margin:0 0 20px}
+.ask a{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:3px;
+  padding:11px 26px;font-size:14.5px;letter-spacing:.2em}
+.ask a:hover{filter:brightness(1.08)}
+footer{text-align:center;color:#5f564a;font-size:12.5px;letter-spacing:.1em;padding:0 24px calc(env(safe-area-inset-bottom,0px) + 26px)}
+@media(max-width:760px){.list ol{columns:1}header h1{letter-spacing:.22em;text-indent:.22em}}
+@media(prefers-reduced-motion:reduce){.stamped .seal{animation:none;opacity:1}}
+</style></head><body>
+<div class="wrap">
+  <a class="back" href="index.html"><img src="assets/seal.png" alt="">竹间光影</a>
+  <header>
+    <h1>勘误致谢</h1>
+    <p class="en">With thanks to those who set us right</p>
+    <p>这些名字，帮竹间光影改正了展签上的错误。<br>器物是别人的，照片是我的，知识是大家的。</p>
+    <div class="rule"></div>
+  </header>
+  <div class="list" id="list"><p class="state">正在载入……</p></div>
+  <div class="ask">
+    <p>看到哪里不对，直接在展签上改。<br>采纳之后，如果你愿意署名，名字就留在这一页。</p>
+    <a href="index.html#kanwu">我来勘误 ›</a>
+  </div>
+</div>
+<footer>竹间光影 · Zhujian Images</footer>
+<script>
+const API=window.KW_API!==undefined?window.KW_API:(/\.workers\.dev$/.test(location.hostname)?'':'https://zhujian-museum.guihw24.workers.dev');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=document.getElementById('list');
+/* ?slot=你的名字 只是给截图/录屏用的占位，不写进数据，刷新即走 */
+const slotName=new URLSearchParams(location.search).get('slot');
+const few=n=>{box.classList.toggle('few',n<4)};
+const slotHTML=n=>`<li class="slot"><b>${esc(n)}</b><span>勘正 ……</span><i class="seal">勘</i></li>`;
+function stamp(){const s=box.querySelector('.slot');if(s)setTimeout(()=>s.classList.add('stamped'),700)}
+(async()=>{
+  try{
+    const r=await fetch(API+'/api/thanks');if(!r.ok)throw 0;
+    const j=await r.json();
+    const people=j.people||[];
+    if(!people.length&&!j.anon&&!slotName){
+      box.innerHTML='<p class="state">还没有被采纳的勘误。<br>这一页在等第一个名字。</p>';return;
+    }
+    few(people.length+(slotName?1:0));
+    box.innerHTML=
+      (people.length||slotName
+        ? '<ol>'+people.map(p=>`<li><b>${esc(p.name)}</b><span>勘正 ${(p.items||[]).map(esc).join('、')}</span></li>`).join('')
+          +(slotName?slotHTML(slotName):'')+'</ol>'
+        : '')
+      +(j.anon?`<p class="anon">另有 ${j.anon} 处勘误来自未署名的来访者，一并致谢。</p>`:'');
+    stamp();
+  }catch(e){
+    few(slotName?1:0);
+    box.innerHTML=slotName
+      ? '<ol>'+slotHTML(slotName)+'</ol>'
+      : '<p class="state">暂时连不上，稍后再来看。</p>';
+    stamp();
+  }
+})();
+</script></body></html>

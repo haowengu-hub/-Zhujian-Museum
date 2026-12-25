@@ -1895,15 +1895,8 @@ function done(){st={mode:'done'};
   body.innerHTML=`<div class="kwdone"><div class="kwseal" aria-hidden="true">勘</div><p>已收到。核实后会改到展签上。</p><div class="acts"><button class="kwtx" type="button" data-a="th">看看勘误致谢</button><button class="kwtx" type="button" data-a="x">好</button></div></div>`;
   body.querySelector('[data-a=th]').onclick=thanks;body.querySelector('[data-a=x]').onclick=close;show()}
 
-/* 勘误致谢 */
-async function thanks(){st={mode:'thanks'};
-  body.innerHTML=`<h2>勘误致谢</h2><p class="kwsub">这些名字，帮竹间光影改正了展签上的错误。</p><div class="kwth"><p class="none">正在载入……</p></div>`;show();
-  const box=body.querySelector('.kwth');
-  try{const r=await fetch(API+'/api/thanks');if(!r.ok)throw 0;const j=await r.json();if(!st||st.mode!=='thanks')return;
-    box.innerHTML=j.people.length||j.anon?`${j.people.length?`<ol>${j.people.map(p=>`<li><b>${esc(p.name)}</b><span>勘正 ${p.items.map(esc).join('、')}</span></li>`).join('')}</ol>`:''}${j.anon?`<p class="anon">另有 ${j.anon} 处勘误来自未署名的来访者，一并致谢。</p>`:''}`
-      :`<p class="none">还没有被采纳的勘误。看到哪里不对，欢迎来改。</p><button class="kwtx" type="button">我来勘误 ›</button>`;
-    const b=box.querySelector('button');if(b)b.onclick=pick}
-  catch(e){if(st&&st.mode==='thanks')box.innerHTML='<p class="none">暂时连不上，稍后再来看。</p>'}}
+/* 勘误致谢：独立页面 zhixie.html，弹窗不再自己渲染一份名录 */
+function thanks(){location.href='zhixie.html'}
 
 /* 入口 */
 const tb=document.querySelector('.tools .count');
@@ -1913,6 +1906,9 @@ if(stp){const b=document.createElement('button');b.className='kwlink';b.type='bu
 return {el,on:isOn,close,open:pick,edit,thanks};
 })();
 /*KW:END*/
+/* 外部链接直达勘误：index.html#kanwu */
+(function(){function go(){if(location.hash!=='#kanwu')return;history.replaceState(null,'',location.pathname+location.search);KW.open()}addEventListener('hashchange',go);go()})();
+
 /*M:BEGIN*//* ===== 手机端：像原生应用一样（2026-12-13）===== */
 (()=>{
 const MQ=matchMedia('(max-width:760px)'),TQ=matchMedia('(hover:none),(pointer:coarse)');
