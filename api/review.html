@@ -32,6 +32,10 @@ a{color:var(--gold)}
 @media(max-width:560px){.card{grid-template-columns:1fr}.card img{width:100%;height:160px}}
 .shots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .shots img{max-width:230px;max-height:230px;border:1px solid var(--line,#333);border-radius:3px;display:block}
+#newbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9;
+  background:#b02b20;color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-size:14px;
+  letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.45)}
+#newbar:hover{filter:brightness(1.08)}
 </style></head>
 <body><main id="app"></main>
 <script>
@@ -45,7 +49,20 @@ function login(msg){app.innerHTML=`<div class="login"><h1 class="serif">勘误�
   const go=()=>{KEY=document.getElementById('k').value.trim();try{localStorage.setItem('zj-kw-key',KEY)}catch{}load()};document.getElementById('go').onclick=go;document.getElementById('k').onkeydown=e=>{if(e.key==='Enter')go()}}
 const fmt=t=>t?new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
 const val=(f,v)=>f==='color'?(v||[]).map(c=>`<span class="sw" style="background:${esc(c.hex)}"></span>${esc(c.cn||c.hex)}`).join(' '):f==='craft'?esc((v||[]).join('、')):esc(v);
-async function load(){if(!KEY)return login();try{rows=(await call('/api/admin/reports')).reports;render()}catch(e){if(e.auth)return login('密码不对，再试一次');app.innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
+async function load(){if(!KEY)return login();try{rows=(await call('/api/admin/reports')).reports;seen=rows.length?Math.max(...rows.map(r=>r.id)):0;bar(0);render();title();watch()}catch(e){if(e.auth)return login('密码不对，再试一次');app.innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
+/* 开着这一页就会每半分钟数一次，有新的只提示，不自动重画——免得把正在改的那一格刷掉 */
+let seen=0,poll=0;
+function title(){const n=rows.filter(r=>r.status==='new'||r.status==='notified').length;document.title=(n?`(${n}) `:'')+'勘误审核'}
+function bar(n){let el=document.getElementById('newbar');
+  if(!n){if(el)el.remove();return}
+  if(!el){el=document.createElement('button');el.id='newbar';el.onclick=load;document.body.appendChild(el)}
+  el.textContent=`有 ${n} 条新勘误 · 点此刷新`}
+async function tick(){if(!KEY||document.hidden)return;
+  try{const j=await call('/api/admin/count');
+    document.title=(j.todo?`(${j.todo}) `:'')+'勘误审核';
+    bar(j.maxid>seen?j.maxid-seen:0)}catch(e){}}
+function watch(){if(poll)return;poll=setInterval(tick,30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})}
 function render(){const todo=rows.filter(r=>r.status==='new'||r.status==='notified'),done=rows.filter(r=>r.status==='accepted'||r.status==='rejected');const list=tab==='todo'?todo:done;
   app.innerHTML=`<header><h1>勘误审核</h1><span class="sub">待处理 ${todo.length} · 已处理 ${done.length}</span><span class="tabs"><button data-t="todo" aria-pressed="${tab==='todo'}">待处理</button><button data-t="done" aria-pressed="${tab==='done'}">已处理</button></span></header>`+
   (list.length?list.map(card).join(''):`<p class="empty">${tab==='todo'?'没有待处理的勘误':'还没有处理过的勘误'}</p>`);

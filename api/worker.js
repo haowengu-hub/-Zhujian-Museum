@@ -164,6 +164,12 @@ async function api(req, env, url) {
       await db.prepare(`UPDATE reports SET ${set.join(',')} WHERE id=?`).bind(...val, id).run();
       return json(req, { ok: true });
     }
+    // 只数一下待处理有几条、最新的是第几号，给审核页轮询用，不必每次拉全表
+    if (p === '/api/admin/count' && req.method === 'GET') {
+      const r = await db.prepare(`SELECT COUNT(*) AS todo, MAX(id) AS maxid FROM reports WHERE status IN ('new','notified')`).first();
+      return json(req, { todo: r.todo || 0, maxid: r.maxid || 0 });
+    }
+
     // 照片单独取，不然审核列表每次要拖好几兆
     if (p === '/api/admin/shots' && req.method === 'GET') {
       const id = +url.searchParams.get('id');
