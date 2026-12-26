@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>勘误致谢 · 竹间光影</title>
-<meta name="description" content="这些名字，帮竹间光影改正了展签上的错误。">
+<meta name="description" content="感谢以下各位对本网站的帮助。">
 <link rel="icon" href="assets/seal.png"><link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
@@ -24,7 +24,7 @@ a{color:inherit}
 .back:hover{color:var(--paper)}
 .back img{width:15px;height:15px;opacity:.6}
 
-/* ——— 碑 ——— */
+/* ——— 题名 ——— */
 .stele{position:relative;margin:30px 0 0;padding:0 clamp(18px,5vw,54px) 46px;
   border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
   box-shadow:inset 0 1px 0 rgba(236,227,210,.05),inset 0 -1px 0 rgba(236,227,210,.05)}
@@ -35,7 +35,7 @@ a{color:inherit}
   mask-image:linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent)}
 .stele>*{position:relative}
 
-/* 碑额 */
+/* 题头 */
 .e{text-align:center;padding:46px 0 0}
 .e h1{margin:0;font-weight:600;font-size:clamp(23px,5.4vw,30px);letter-spacing:.56em;text-indent:.56em;color:#f3ecdd}
 .e .lat{margin:16px 0 0;font-family:var(--f-latin);font-style:italic;font-size:13px;letter-spacing:.1em;color:var(--faint)}
@@ -96,13 +96,13 @@ footer{text-align:center;color:#4b443b;font-family:var(--f-body);font-size:11.5p
       <h1>勘误致谢</h1>
       <p class="lat">with thanks to those who set us right</p>
       <hr><hr>
-      <p class="in">这些名字，帮竹间光影改正了展签上的错误。</p>
+      <p class="in">感谢以下各位对本网站的帮助。</p>
     </div>
     <div class="names" id="names"><p class="state"><em>正在载入……</em></p></div>
     <div class="seal" aria-hidden="true"><img src="assets/seal.png" alt=""></div>
   </section>
   <div class="ba">
-    <p>看到哪里不对，直接在展签上改。<br>采纳之后，若你愿意署名，名字就留在这方碑上。</p>
+    <p>看到哪里不对，直接在展签上改。<br>采纳之后，若你愿意署名，名字就会出现在这一页上。</p>
     <a href="index.html#kanwu">我来勘误</a>
   </div>
 </div>
@@ -112,20 +112,20 @@ const API=window.KW_API!==undefined?window.KW_API:(/\.workers\.dev$/.test(locati
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const box=document.getElementById('names'),stele=document.getElementById('stele');
 const HZ='〇一二三四五六七八九';
-/* 一、二……二十一：题名碑上的序次 */
+/* 一、二……二十一：题名的序次 */
 const num=n=>n<10?HZ[n]:n===10?'十':n<20?'十'+HZ[n-10]:n<100?HZ[Math.floor(n/10)]+'十'+(n%10?HZ[n%10]:''):String(n);
 /* ?slot=你的名字 只是录屏、截图用的占位，不写进勘误库，刷新即走 */
 const slotName=new URLSearchParams(location.search).get('slot');
 /* 勘正的件数多了就不全列，免得一个名字占掉半屏 */
 const zhu=items=>items.length>4?items.slice(0,3).map(esc).join('、')+`　等 ${items.length} 件`:items.map(esc).join('、');
 const row=(name,items,i,slot)=>`<li class="n${slot?' slot':''}"><span class="no">${num(i)}</span><b>${esc(name)}</b>`+
-  `<div class="z"><i>勘正</i> ${items.length?zhu(items):'……'}</div></li>`;
+  (items.length?`<div class="z"><i>勘正</i> ${zhu(items)}</div>`:slot?'<div class="z"><i>勘正</i> ……</div>':'')+'</li>';
 (async()=>{
   let people=[],anon=0,live=false;
   try{const r=await fetch(API+'/api/thanks');if(r.ok){const j=await r.json();people=j.people||[];anon=j.anon||0;live=true}}catch(e){}
   const total=people.length+(slotName?1:0);
   if(!live&&!slotName){box.innerHTML='<p class="state"><em>暂时连不上，稍后再来看。</em></p>';return}
-  if(!total&&!anon){box.innerHTML='<p class="state">这方碑还空着。<br><em>等第一个名字。</em></p>';return}
+  if(!total&&!anon){box.innerHTML='<p class="state">这一页还空着。<br><em>等第一个名字。</em></p>';return}
   box.classList.toggle('few',total<4);
   box.innerHTML=(total?'<ol>'+people.map((p,i)=>row(p.name,p.items||[],i+1,false)).join('')
       +(slotName?row(slotName,[],people.length+1,true):'')+'</ol>':'')
