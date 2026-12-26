@@ -26,6 +26,12 @@ async function init(db) {
       decided_at TEXT, decided_by TEXT, final TEXT, decision_note TEXT,
       applied_at TEXT)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS reports_status ON reports(status)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS shots(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      report_id INTEGER NOT NULL,
+      data TEXT NOT NULL,
+      created_at TEXT NOT NULL)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS shots_report ON shots(report_id)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT)`),
   ]);
   ready = true;
@@ -100,11 +106,20 @@ async function api(req, env, url) {
     const n = await db.prepare('SELECT COUNT(*) AS n FROM reports WHERE ip=? AND created_at>?').bind(ip, since).first('n');
     if (n >= 20) return json(req, { error: '今天送出的勘误已经很多了，明天再来吧' }, 429);
     const who = clip(b.who, 30);
-    await db.prepare(`INSERT INTO reports(created_at,obj_key,obj_name,obj_img,changes,note,evidence,who,pub,contact,ip,page)
+    // 依据照片：前端已压到 560KB 以内，这里只收 base64 图，最多三张、合计 1.5MB
+    let budget = 1_500_000;
+    const shots = (Array.isArray(b.shots) ? b.shots : [])
+      .filter(s => typeof s === 'string' && s.length <= 600_000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s))
+      .slice(0, 3).filter(s => (budget -= s.length) >= 0);
+    const now = new Date().toISOString();
+    const ins = await db.prepare(`INSERT INTO reports(created_at,obj_key,obj_name,obj_img,changes,note,evidence,who,pub,contact,ip,page)
       VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
-      new Date().toISOString(), clip(b.key, 40), clip(b.name, 80), clip(b.img, 40),
+      now, clip(b.key, 40), clip(b.name, 80), clip(b.img, 40),
       JSON.stringify(changes), note, evidence, who, who && b.pub ? 1 : 0, clip(b.contact, 120), ip, clip(b.page, 200),
     ).run();
+    const rid = ins.meta && ins.meta.last_row_id;
+    if (rid && shots.length) await db.batch(shots.map(s =>
+      db.prepare('INSERT INTO shots(report_id,data,created_at) VALUES(?,?,?)').bind(rid, s, now)));
     return json(req, { ok: true });
   }
 
@@ -130,7 +145,9 @@ async function api(req, env, url) {
       const q = st.length
         ? db.prepare(`SELECT * FROM reports WHERE status IN (${st.map(() => '?').join(',')}) ORDER BY id DESC LIMIT 500`).bind(...st)
         : db.prepare('SELECT * FROM reports ORDER BY id DESC LIMIT 500');
-      const rows = (await q.all()).results.map(r => ({ ...r, changes: JSON.parse(r.changes || '{}'), final: r.final ? JSON.parse(r.final) : null }));
+      const nshot = new Map((await db.prepare('SELECT report_id, COUNT(*) AS n FROM shots GROUP BY report_id').all())
+        .results.map(r => [r.report_id, r.n]));
+      const rows = (await q.all()).results.map(r => ({ ...r, changes: JSON.parse(r.changes || '{}'), final: r.final ? JSON.parse(r.final) : null, nshot: nshot.get(r.id) || 0 }));
       return json(req, { reports: rows });
     }
     if (p === '/api/admin/update' && req.method === 'POST') {
@@ -146,6 +163,13 @@ async function api(req, env, url) {
       if (!set.length) return json(req, { error: '没有要改的' }, 400);
       await db.prepare(`UPDATE reports SET ${set.join(',')} WHERE id=?`).bind(...val, id).run();
       return json(req, { ok: true });
+    }
+    // 照片单独取，不然审核列表每次要拖好几兆
+    if (p === '/api/admin/shots' && req.method === 'GET') {
+      const id = +url.searchParams.get('id');
+      if (!id) return json(req, { error: '缺 id' }, 400);
+      const rows = (await db.prepare('SELECT data FROM shots WHERE report_id=? ORDER BY id').bind(id).all()).results;
+      return json(req, { shots: rows.map(r => r.data) });
     }
     if (p === '/api/admin/meta') {
       if (req.method === 'GET') return json(req, { meta: Object.fromEntries((await db.prepare('SELECT k,v FROM meta').all()).results.map(r => [r.k, r.v])) });

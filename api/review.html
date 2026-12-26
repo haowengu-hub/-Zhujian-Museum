@@ -30,6 +30,8 @@ td.to input{width:100%;background:#0f0e0c;border:1px solid var(--line);color:#f0
 .empty{color:var(--dim);text-align:center;padding:60px 0}
 a{color:var(--gold)}
 @media(max-width:560px){.card{grid-template-columns:1fr}.card img{width:100%;height:160px}}
+.shots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.shots img{max-width:230px;max-height:230px;border:1px solid var(--line,#333);border-radius:3px;display:block}
 </style></head>
 <body><main id="app"></main>
 <script>
@@ -48,14 +50,24 @@ function render(){const todo=rows.filter(r=>r.status==='new'||r.status==='notifi
   app.innerHTML=`<header><h1>勘误审核</h1><span class="sub">待处理 ${todo.length} · 已处理 ${done.length}</span><span class="tabs"><button data-t="todo" aria-pressed="${tab==='todo'}">待处理</button><button data-t="done" aria-pressed="${tab==='done'}">已处理</button></span></header>`+
   (list.length?list.map(card).join(''):`<p class="empty">${tab==='todo'?'没有待处理的勘误':'还没有处理过的勘误'}</p>`);
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
-  app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(+b.dataset.id,b.dataset.act,b))}
+  app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(+b.dataset.id,b.dataset.act,b));
+  app.querySelectorAll('[data-shots]').forEach(b=>b.onclick=()=>shots(+b.dataset.shots,b))}
+async function shots(id,b){const box=document.getElementById('sh'+id);
+  if(box.dataset.on){box.innerHTML='';delete box.dataset.on;b.textContent='依据照片 '+box.dataset.n+' 张';return}
+  b.disabled=true;const old=b.textContent;b.textContent='正在取';
+  try{const j=await call('/api/admin/shots?id='+id);
+    box.dataset.n=j.shots.length;box.dataset.on='1';
+    box.innerHTML=j.shots.map((s,i)=>`<a href="${s}" target="_blank" rel="noopener"><img src="${s}" alt="依据照片 ${i+1}"></a>`).join('');
+    b.textContent='收起照片'}
+  catch(e){b.textContent=old;alert(e.message)}
+  b.disabled=false}
 function card(r){const ch=r.final||r.changes,open=r.status==='new'||r.status==='notified';
   const tr=Object.entries(r.changes).map(([f,v])=>{const to=(r.final&&r.final[f])?r.final[f].to:v.to;const editable=open&&f!=='color';
     return `<tr><td class="k">${NM[f]||f}</td><td class="from"><s>${val(f,v.from)||'（空）'}</s></td><td class="to">${editable?`<input data-f="${f}" data-id="${r.id}" value="${esc(f==='craft'?(to||[]).join('、'):to)}">`:val(f,to)}</td></tr>`}).join('');
   const img=r.obj_img?`<img src="/img/s/${esc(r.obj_img)}.webp" alt="" loading="lazy">`:'<img alt="">';
   const st=open?'':`<span class="st ${r.status}">${r.status==='accepted'?'已采纳':'已驳回'}${r.decided_by==='ai'?' · AI 判定':''}${r.applied_at?' · 已改进数据':''}</span>`;
   return `<article class="card">${img}<div><h3>${esc(r.obj_name||'其他问题')}${st}</h3><div class="meta">#${r.id} · ${fmt(r.created_at)}${r.who?' · '+esc(r.who)+(r.pub?'（愿意公开）':'（不公开）'):''}${r.contact?' · 联系：'+esc(r.contact):''}</div>
-  ${tr?`<table>${tr}</table>`:''}${r.note?`<div class="note">${esc(r.note)}</div>`:''}${r.evidence?`<div class="note">依据：${esc(r.evidence).replace(/(https?:\/\/[^\s，。]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</div>`:''}
+  ${tr?`<table>${tr}</table>`:''}${r.note?`<div class="note">${esc(r.note)}</div>`:''}${r.evidence?`<div class="note">依据：${esc(r.evidence).replace(/(https?:\/\/[^\s，。]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</div>`:''}${r.nshot?`<div class="note"><button class="b" data-shots="${r.id}">依据照片 ${r.nshot} 张</button><div class="shots" id="sh${r.id}"></div></div>`:''}
   ${r.ai_opinion?`<div class="note ai"><b>AI：${OP[r.ai_opinion]||esc(r.ai_opinion)}</b>　${esc(r.ai_reason||'')}</div>`:''}${r.decision_note?`<div class="note">${esc(r.decision_note)}</div>`:''}
   ${open?`<div class="acts"><button class="b gold" data-act="accept" data-id="${r.id}">采纳</button><button class="b zhu" data-act="reject" data-id="${r.id}">驳回</button></div>`:''}</div></article>`}
 async function act(id,a,btn){const r=rows.find(x=>x.id===id);btn.disabled=true;

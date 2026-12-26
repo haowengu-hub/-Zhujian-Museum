@@ -839,6 +839,16 @@ html{-webkit-tap-highlight-color:transparent}
 .kwf .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .kwf .ck{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:12.5px;cursor:pointer}
 .kwf .ck input{accent-color:var(--accent);width:16px;height:16px}
+.kwsh{display:grid;gap:8px}
+.kwsh .t{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+.kwadd{background:#0b0a08;border:1px dashed var(--line);border-radius:3px;color:var(--dim);font:inherit;font-size:13px;padding:7px 13px;cursor:pointer}
+.kwadd:hover{border-color:#6a5c4e;color:var(--paper)}
+.kwadd[disabled]{opacity:.45;cursor:default}
+.kwshs{display:flex;flex-wrap:wrap;gap:9px}
+.kwshs figure{position:relative;margin:0;width:78px;height:78px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#0b0a08}
+.kwshs img{width:100%;height:100%;object-fit:cover;display:block}
+.kwshs i{position:absolute;right:3px;top:3px;width:19px;height:19px;border-radius:50%;background:rgba(10,9,8,.84);color:#e8dfce;font-style:normal;font-size:13px;line-height:19px;text-align:center;cursor:pointer}
+.kwshs i:hover{background:var(--accent);color:#fff}
 .kwhp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .kwfoot{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2)}
 .kwfoot .err{color:#e07a62;font-size:13px;flex:1}
@@ -1820,7 +1830,8 @@ function render(){const o=st.o;
     (st.picking?`<div class="kwph"><canvas></canvas><div class="kwlp"><canvas width="96" height="96"></canvas><span></span></div><p>在照片上点一下，取到的颜色会加到上面。</p></div>`:''):'';
   body.innerHTML=`<h2>勘误</h2><p class="kwsub">哪里不对，直接在展签上改。</p>${head}${o?`<dl class="kwl">${rows}</dl>`:''}
   <div class="kwf"><label>其他<textarea class="kwnote" placeholder="${o?'别的问题，比如照片、介绍、展览名称':'哪里不对，写在这里'}">${esc(st.note||'')}</textarea></label>
-  <label>依据（选填）<input type="text" class="kwev" placeholder="展签照片、博物馆官网链接、书名页码都可以" value="${esc(st.ev||'')}"></label>
+  <label>依据（选填）<input type="text" class="kwev" placeholder="博物馆官网链接、书名页码，或展签上的原话" value="${esc(st.ev||'')}"></label>
+  <div class="kwsh"><div class="t"><button class="kwadd" type="button"${(st.shots||[]).length>=3?' disabled':''}>＋ 加照片</button><span>展签、官网截图都行，最多三张</span></div>${(st.shots||[]).length?`<div class="kwshs">${st.shots.map((s,k)=>`<figure><img src="${s}" alt="依据照片 ${k+1}"><i data-sd="${k}" title="去掉" role="button" tabindex="0">×</i></figure>`).join('')}</div>`:''}<input class="kwfile" type="file" accept="image/*" multiple hidden></div>
   <div class="row2"><label>署名（选填）<input type="text" class="kwwho" maxlength="30" placeholder="怎么称呼你" value="${esc(st.who||'')}"></label>
   <label>联系方式（选填）<input type="text" class="kwct" maxlength="120" placeholder="只有作者看得到" value="${esc(st.ct||'')}"></label></div>
   <label class="ck"><input type="checkbox" class="kwpub"${st.pub===false?'':' checked'}>被采纳后，在勘误致谢页公开我的署名</label>
@@ -1861,7 +1872,36 @@ function wire(){const g=s=>body.querySelector(s);
   const sw=g('.kwsw');if(sw)sw.onclick=e=>{const d=e.target.closest('[data-cd]'),u=e.target.closest('[data-cu]');
     if(d){const k=+d.dataset.cd;if(st.col[k].st==='add')st.col.splice(k,1);else st.col[k].st='gone';return render()}
     if(u){st.col[+u.dataset.cu].st='keep';return render()}
-    if(e.target.closest('.kwpick')){st.picking=!st.picking;render()}}}
+    if(e.target.closest('.kwpick')){st.picking=!st.picking;render()}}
+  shotsUI(g)}
+
+/* 加照片：在浏览器里先缩到长边 1600、压到 560KB 以内，再随勘误一起送出。
+   服务端只有 D1，没有对象存储，所以照片是连在这条勘误上的 base64，必须先压。 */
+async function shrink(file){
+  const bmp=await createImageBitmap(file);
+  const s=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const cv=document.createElement('canvas');
+  cv.width=Math.max(1,Math.round(bmp.width*s));cv.height=Math.max(1,Math.round(bmp.height*s));
+  cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  if(bmp.close)bmp.close();
+  for(const q of [.82,.7,.6,.5,.42]){const u=cv.toDataURL('image/jpeg',q);if(u.length<=560000)return u}
+  return null}
+function shotsUI(g){
+  const box=g('.kwshs');
+  if(box){const kill=e=>{const d=e.target.closest('[data-sd]');if(d){st.shots.splice(+d.dataset.sd,1);render()}};
+    box.onclick=kill;box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();kill(e)}}}
+  const add=g('.kwadd'),f=g('.kwfile');if(!add||!f)return;
+  add.onclick=()=>f.click();
+  f.onchange=async()=>{
+    st.shots=st.shots||[];
+    const files=[...f.files].slice(0,3-st.shots.length);f.value='';
+    if(!files.length){toast('最多三张');return}
+    add.disabled=true;add.textContent='正在处理';
+    for(const file of files){
+      if(!/^image\//.test(file.type)){toast('只能加图片');continue}
+      try{const u=await shrink(file);u?st.shots.push(u):toast('这张太大了，换一张小一点的')}
+      catch(e){toast('这张图读不了，换一张试试')}}
+    render()}}
 function wireVal(dd){const f=dd.dataset.f,u=dd.querySelector('[data-u]');if(u)u.onclick=()=>{st.v[f]=orig(f);dd.innerHTML=valBtn(f);wireVal(dd);sync()};
   const v=dd.querySelector('.kwv');if(v&&!v.onclick)v.onclick=()=>{render();body.querySelector(`dd[data-f="${f}"] .kwv`).click()}}
 
@@ -1887,7 +1927,7 @@ function photo(){const o=st.o,box=body.querySelector('.kwph'),cv=box.querySelect
 
 async function send(){sync();const b=body.querySelector('.kwgo'),err=body.querySelector('.err');if(!dirty())return;
   b.disabled=true;b.textContent='正在送出';err.textContent='';
-  const o=st.o,payload={key:o?o.key:'',name:o?o.name:'',img:o?o.cover[0]:'',changes:changes(),note:(st.note||'').trim(),evidence:(st.ev||'').trim(),who:(st.who||'').trim(),pub:st.pub!==false,contact:(st.ct||'').trim(),hp:body.querySelector('.kwhp').value,page:location.href.slice(0,200)};
+  const o=st.o,payload={key:o?o.key:'',name:o?o.name:'',img:o?o.cover[0]:'',changes:changes(),note:(st.note||'').trim(),evidence:(st.ev||'').trim(),who:(st.who||'').trim(),pub:st.pub!==false,contact:(st.ct||'').trim(),hp:body.querySelector('.kwhp').value,page:location.href.slice(0,200),shots:(st.shots||[])};
   try{const r=await fetch(API+'/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const j=await r.json().catch(()=>({}));
     if(!r.ok)throw Error(j.error||'没送出去，稍后再试');done()}
   catch(e){b.disabled=false;b.textContent='送出勘误';err.textContent=e instanceof TypeError?'没送出去，检查一下网络再试':e.message}}
