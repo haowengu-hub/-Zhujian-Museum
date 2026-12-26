@@ -634,6 +634,13 @@ body.home-on .top{display:none}
   .dhall .dh button b{font-size:clamp(15px,1vw,26px)}
   .dhall .dh button i{font-size:clamp(11px,.7vw,17px)}
 }
+@media(min-width:761px) and (max-width:1400px){
+  /* 这一档宽度三列排不下：大标题的字号是跟着视口高度走的，窗口变窄它一点不让位，
+     结果入口卡片被挤到一百来像素，题名压到图上、说明溢出卡片外。改成上下两行排。 */
+  .hid{--tf:min(clamp(56px,9.5vh,118px),7.4vw)}
+  .home .hin{grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3vh,44px) clamp(28px,3.5vw,72px)}
+  .home .hin>.doors{grid-column:1 / -1}
+}
 @media(max-width:760px){
   .top{padding-block:10px 8px}
   .top .brand span{font-size:13px}
